@@ -1,0 +1,19 @@
+# La progression survit à un redémarrage de l'app (sans effacer les données).
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: false
+    stopApp: true
+    arguments:
+      AppleLanguages: '(fr)'
+      AppleLocale: fr_FR
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 20000
+- tapOn:
+    id: worlds
+- waitForAnimationToEnd
+- assertVisible:
+    id: level-1-2
+- takeScreenshot: 11-progression-gardee
