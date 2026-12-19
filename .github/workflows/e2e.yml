@@ -10,6 +10,14 @@ on:
       android_url:
         description: Lien de l'APK Android
         required: false
+      scenarios:
+        description: Scénarios Maestro à lancer
+        required: false
+        default: e2e/flow-principal.yaml e2e/flow-persistance.yaml
+      suffixe:
+        description: Suffixe de la branche de captures (ex. -la-porte)
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -29,6 +37,11 @@ jobs:
           echo "UDID=$UDID" >> $GITHUB_ENV
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array fr-FR
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string fr_FR
+          xcrun simctl shutdown "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
       - name: Installer l'app
         run: |
           curl -L "${{ inputs.ios_url }}" -o app.tar.gz
@@ -37,7 +50,7 @@ jobs:
       - name: Scénarios
         run: |
           mkdir -p shots
-          maestro test e2e/flow-principal.yaml e2e/flow-persistance.yaml --test-output-dir=shots --format junit --output shots/rapport.xml
+          maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
       - name: Captures
         if: always()
         run: find shots ~/.maestro/tests -name '*.png' -exec cp {} shots/ \; 2>/dev/null || true
@@ -45,15 +58,15 @@ jobs:
         if: always()
         run: |
           cd shots
-          git init -q -b captures-ios
+          git init -q -b captures-ios${{ inputs.suffixe }}
           git config user.name "captures-bot"
           git config user.email "captures-bot@users.noreply.github.com"
           git add -A && git commit -qm "Captures ios (run ${{ github.run_id }})"
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures-ios
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures-ios${{ inputs.suffixe }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: captures-ios
+          name: captures-ios${{ inputs.suffixe }}
           path: shots
   android:
     if: inputs.android_url != ''
@@ -83,7 +96,7 @@ jobs:
             adb install -r app.apk
             adb shell cmd locale set-app-locales com.stevesaul.lesserrures --locales fr-FR || true
             mkdir -p shots
-            maestro test e2e/flow-principal.yaml e2e/flow-persistance.yaml --test-output-dir=shots --format junit --output shots/rapport.xml
+            maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
       - name: Captures
         if: always()
         run: find shots ~/.maestro/tests -name '*.png' -exec cp {} shots/ \; 2>/dev/null || true
@@ -91,13 +104,13 @@ jobs:
         if: always()
         run: |
           cd shots
-          git init -q -b captures-android
+          git init -q -b captures-android${{ inputs.suffixe }}
           git config user.name "captures-bot"
           git config user.email "captures-bot@users.noreply.github.com"
           git add -A && git commit -qm "Captures android (run ${{ github.run_id }})"
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures-android
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures-android${{ inputs.suffixe }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: captures-android
+          name: captures-android${{ inputs.suffixe }}
           path: shots

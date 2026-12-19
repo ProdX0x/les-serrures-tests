@@ -1,0 +1,23 @@
+appId: com.stevesaul.laporte
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 01-porte-sans-anneau
+- tapOn:
+    id: "scene"
+- waitForAnimationToEnd
+- takeScreenshot: 02-anneau-pose
+- tapOn:
+    id: "scene"
+- waitForAnimationToEnd
+- takeScreenshot: 03-anneau-tourne
+- tapOn:
+    id: "entrer"
+- assertVisible:
+    id: "titre-porte"
+- takeScreenshot: 04-bouton-entrer-ok
