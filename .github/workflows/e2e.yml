@@ -76,8 +76,12 @@ jobs:
           mkdir -p shots
           [ -d "${{ inputs.patch }}-natif" ] || exit 0
           BID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$(find app -name '*.app' -maxdepth 2 | head -1)/Info.plist")
+          xcrun simctl io "$UDID" recordVideo --codec h264 --force shots/demarrage.mp4 &
+          REC=$!
+          sleep 2
           xcrun simctl launch "$UDID" "$BID"
-          for i in 1 2 3 4; do sleep 0.25; xcrun simctl io "$UDID" screenshot "shots/demarrage-$i.png"; done
+          sleep 4
+          kill -INT $REC; wait $REC || true
           sleep 3; xcrun simctl terminate "$UDID" "$BID" || true
       - name: Scénarios
         env:
