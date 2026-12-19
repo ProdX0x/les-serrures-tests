@@ -1,0 +1,102 @@
+# Toucher sur les cases (niveau 1, croix activée) : chaque case voisine touchée déplace le cube d'un pas vers elle ;
+# une case non voisine ne fait rien. Positions mesurées sur la capture 03 (iPhone 16 Pro).
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: '(fr)'
+      AppleLocale: fr_FR
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 20000
+- tapOn:
+    id: settings
+- tapOn:
+    id: switch-dpad
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: play
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- waitForAnimationToEnd
+# case (2,0) : non voisine
+- tapOn:
+    point: 49.9%, 42.0%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 0 pas'
+# case (4,1) : non voisine
+- tapOn:
+    point: 82.8%, 49.6%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 0 pas'
+- takeScreenshot: 20-toucher-01
+# case (1,0) : droite
+- tapOn:
+    point: 33.5%, 42.0%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 1 pas'
+# case (1,1) : bas
+- tapOn:
+    point: 33.5%, 49.6%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 2 pas'
+# case (0,1) : gauche
+- tapOn:
+    point: 17.1%, 49.6%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 3 pas'
+# case (0,0) : haut
+- tapOn:
+    point: 17.1%, 42.0%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 4 pas'
+- takeScreenshot: 20-toucher-05
+# case (1,0) : droite
+- tapOn:
+    point: 33.5%, 42.0%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 5 pas'
+# case (1,1) : bas
+- tapOn:
+    point: 33.5%, 49.6%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 6 pas'
+# case (2,1) : droite
+- tapOn:
+    point: 49.9%, 49.6%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 7 pas'
+# case (3,1) : droite
+- tapOn:
+    point: 66.3%, 49.6%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 8 pas'
+# case (3,0) : haut
+- tapOn:
+    point: 66.3%, 42.0%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 9 pas'
+# case (4,0) : droite
+- tapOn:
+    point: 82.8%, 42.0%
+- waitForAnimationToEnd
+- assertVisible:
+    text: '.*· 10 pas'
+- takeScreenshot: 20-toucher-11
