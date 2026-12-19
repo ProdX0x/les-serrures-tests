@@ -1,0 +1,47 @@
+appId: com.stevesaul.laporte
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- takeScreenshot: accueil-app
+- pressKey: Home
+- waitForAnimationToEnd
+- takeScreenshot: ecran-iphone-1
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- takeScreenshot: ecran-iphone-2
+- swipe:
+    direction: LEFT
+- waitForAnimationToEnd
+- takeScreenshot: ecran-iphone-3
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/3"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte3-compteur-zero
+- tapOn:
