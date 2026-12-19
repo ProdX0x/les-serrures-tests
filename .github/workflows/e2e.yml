@@ -60,6 +60,7 @@ jobs:
         if: always()
         run: |
           cd shots
+          find . -type f -size +40M -delete
           git init -q -b captures-ios${{ inputs.suffixe }}
           git config user.name "captures-bot"
           git config user.email "captures-bot@users.noreply.github.com"
@@ -106,6 +107,7 @@ jobs:
         if: always()
         run: |
           cd shots
+          find . -type f -size +40M -delete
           git init -q -b captures-android${{ inputs.suffixe }}
           git config user.name "captures-bot"
           git config user.email "captures-bot@users.noreply.github.com"
