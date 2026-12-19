@@ -1,0 +1,47 @@
+appId: com.stevesaul.laporte
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 20000
+- openLink: "laporte://porte/2"
+- extendedWaitUntil:
+    visible:
+      id: "anneau-1"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 01-porte2-depart
+- tapOn:
+    id: "indice"
+- takeScreenshot: 02-indice
+- waitForAnimationToEnd
+- startRecording:
+    path: rotation-anneaux
+    optional: true
+- tapOn:
+    id: "anneau-1"
+- takeScreenshot: 03-anneau-exterieur-en-rotation
+- waitForAnimationToEnd
+- takeScreenshot: 04-apres-un-geste
+- tapOn:
+    id: "anneau-0"
+- waitForAnimationToEnd
+- tapOn:
+    id: "anneau-0"
+- waitForAnimationToEnd
+- tapOn:
+    id: "anneau-0"
+- waitForAnimationToEnd
+- takeScreenshot: 05-interieur-aligne
+- tapOn:
+    id: "anneau-1"
+- extendedWaitUntil:
+    visible:
+      id: "ouverte"
+    timeout: 10000
+- waitForAnimationToEnd
+- stopRecording:
+    optional: true
+- takeScreenshot: 06-porte-ouverte
