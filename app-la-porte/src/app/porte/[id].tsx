@@ -1,0 +1,699 @@
+import { Image } from 'expo-image';
+import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, useLocalSearchParams } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { PanResponder, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated, {
+  Easing,
+  type SharedValue,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import cal from '@/data/jeu-calage.json';
+import levels from '@/data/levels.json';
+import { disposer } from '@/domain/disposition';
+import { apply, bfs, hint, type LevelData, openLocks, prep } from '@/domain/engine';
+import { colors, fonts, jeu } from '@/theme';
+
+const IMG = {
+  fond: require('../../../assets/jeu/fond-serrure.jpg'),
+  moyeu: require('../../../assets/jeu/moyeu.png'),
+  verrou: require('../../../assets/jeu/verrou.png'),
+  interieur: require('../../../assets/jeu/anneau-interieur.png'),
+  exterieur: require('../../../assets/jeu/anneau-exterieur.png'),
+  poulie: require('../../../assets/jeu/poulie.png'),
+  courroie: require('../../../assets/jeu/courroie.png'),
+};
+const STEP = 45;
+const EASE = Easing.out(Easing.cubic);
+type Nom = 'interieur' | 'exterieur';
+const nomDe = (k: number): Nom => (k === 0 ? 'interieur' : 'exterieur');
+
+function Icone({ name, size, color }: { name: string; size: number; color: string }) {
+  return (
+    <SymbolView
+      name={name as never}
+      size={size}
+      tintColor={color}
+      fallback={<View style={{ width: size, height: size }} />}
+    />
+  );
+}
+
+/** Un anneau : ombre portée (code) + image détourée, qui tournent ensemble. */
+function AnneauJeu({ nom, deg, k }: { nom: Nom; deg: SharedValue<number>; k: number }) {
+  const a = cal.anneaux[nom];
+  const o = cal.ombre;
+  const st = useAnimatedStyle(() => ({ transform: [{ rotate: `${deg.value}deg` }] }));
+  const pos = {
+    position: 'absolute' as const,
+    left: (a.centre[0] - a.cote / 2) * k,
+    top: (a.centre[1] - a.cote / 2) * k,
+    width: a.cote * k,
+    height: a.cote * k,
+  };
+  return (
+    <Animated.View pointerEvents="none" style={[pos, st]}>
+      <Image
+        source={IMG[nom]}
+        style={[StyleSheet.absoluteFill, { opacity: o.opacite, transform: [{ translateY: o.decalageY * k }] }]}
+        tintColor={jeu.ombre}
+        blurRadius={o.flou * k}
+        contentFit="fill"
+      />
+      <Image source={IMG[nom]} style={StyleSheet.absoluteFill} contentFit="fill" />
+    </Animated.View>
+  );
+}
+
+const MAX_ANNEAUX = 6;
+const MAX_SERRURES = 4;
+
+type Point = { x: number; y: number };
+type Poulie = Point & { anneau: number };
+type Courroie = { a: Poulie; b: Poulie; croisee: boolean; menante: number };
+
+/** Une serrure : verrou, moyeu, lueur et ses anneaux, dans le cadre de la maîtresse mis à l'échelle. */
+function SerrureVue({
+  anneaux,
+  degs,
+  k,
+  cx,
+  cy,
+  rayon,
+  verrouY,
+  lueur,
+  s,
+}: {
+  anneaux: { i: number; k: number }[];
+  degs: SharedValue<number>[];
+  k: number;
+  cx: number;
+  cy: number;
+  rayon: number;
+  verrouY: SharedValue<number>;
+  lueur: SharedValue<number>;
+  s: number[];
+}) {
+  const frame = cal.cadre * k;
+  const [vx0, vy0, vx1, vy1] = cal.verrou;
+  const [mx0, my0, mx1, my1] = cal.moyeu;
+  const descente = cal.anneaux.exterieur.rayonExt - rayon; // verrou posé sur l'anneau le plus grand
+  const box = (x0: number, y0: number, x1: number, y1: number) => ({
+    position: 'absolute' as const,
+    left: x0 * k,
+    top: y0 * k,
+    width: (x1 - x0) * k,
+    height: (y1 - y0) * k,
+  });
+  const verrouSt = useAnimatedStyle(() => ({ transform: [{ translateY: verrouY.value * k }] }));
+  const lueurSt = useAnimatedStyle(() => ({ opacity: lueur.value }));
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        left: cx - cal.centre[0] * k,
+        top: cy - cal.centre[1] * k,
+        width: frame,
+        height: frame,
+      }}>
+      <Animated.View style={[box(vx0, vy0 + descente, vx1, vy1 + descente), verrouSt]}>
+        <Image source={IMG.verrou} style={StyleSheet.absoluteFill} contentFit="fill" />
+      </Animated.View>
+      <Image source={IMG.moyeu} style={box(mx0, my0, mx1, my1)} contentFit="fill" />
+      <Animated.View
+        style={[
+          styles.lueurMoyeu,
+          {
+            left: (cal.centre[0] - 95) * k,
+            top: (cal.centre[1] - 95) * k,
+            width: 190 * k,
+            height: 190 * k,
+            borderRadius: 95 * k,
+          },
+          lueurSt,
+        ]}
+      />
+      {anneaux.map((r) => (
+        <AnneauJeu key={r.i} nom={nomDe(r.k)} deg={degs[r.i]} k={k} />
+      ))}
+      {/* L'encoche qui est en haut s'éclaire. */}
+      {anneaux.map((r) => {
+        const a = cal.anneaux[nomDe(r.k)];
+        const h = (a.rayonExt - a.rayonInt) * k;
+        const l = Math.max(8, 14 * Math.min(1, k * 2.5));
+        return s[r.i] === 0 ? (
+          <View
+            key={`l${r.i}`}
+            style={[
+              styles.encoche,
+              { left: cal.centre[0] * k - l / 2, top: (cal.centre[1] - a.rayonExt) * k, width: l, height: h },
+            ]}
+          />
+        ) : null;
+      })}
+    </View>
+  );
+}
+
+/** Brin de courroie : la bande de cuir (image répétable) coupée à la longueur, tournée entre deux points. */
+function Brin({ p, q, epaisseur }: { p: Point; q: Point; epaisseur: number }) {
+  const dx = q.x - p.x;
+  const dy = q.y - p.y;
+  const len = Math.hypot(dx, dy);
+  const ech = epaisseur / cal.courroie.hauteur;
+  return (
+    <View
+      style={[
+        styles.brin,
+        {
+          left: (p.x + q.x) / 2 - len / 2,
+          top: (p.y + q.y) / 2 - epaisseur / 2,
+          width: len,
+          height: epaisseur,
+          transform: [{ rotate: `${Math.atan2(dy, dx)}rad` }],
+        },
+      ]}>
+      <View style={[styles.ombreBrin, { top: epaisseur * 0.3, borderRadius: epaisseur / 2 }]} />
+      <View style={[StyleSheet.absoluteFill, { overflow: 'hidden', borderRadius: epaisseur * 0.15 }]}>
+        <Image
+          source={IMG.courroie}
+          style={{ position: 'absolute', left: 0, top: 0, width: cal.courroie.longueur * ech, height: epaisseur }}
+          contentFit="fill"
+        />
+      </View>
+    </View>
+  );
+}
+
+/** Poulie (détourée de ton image) : vissée sur l'anneau, pattes dans l'axe du rayon. */
+function PoulieVue({ p, r, angle }: { p: Point; r: number; angle: number }) {
+  const cote = (cal.poulie.cote / cal.poulie.rayon) * r;
+  return (
+    <View
+      style={[
+        styles.poulie,
+        {
+          left: p.x - cote / 2,
+          top: p.y - cote / 2,
+          width: cote,
+          height: cote,
+          transform: [{ rotate: `${angle}rad` }],
+        },
+      ]}>
+      <Image
+        source={IMG.poulie}
+        style={[StyleSheet.absoluteFill, { opacity: 0.6, transform: [{ translateY: r * 0.12 }] }]}
+        tintColor="#000000"
+        blurRadius={Math.max(2, r * 0.15)}
+        contentFit="fill"
+      />
+      <Image source={IMG.poulie} style={StyleSheet.absoluteFill} contentFit="fill" />
+    </View>
+  );
+}
+
+/** Chevron doré : montre l'anneau qui entraîne (de a vers b). */
+function Chevron({ c, angle, taille }: { c: Point; angle: number; taille: number }) {
+  return (
+    <View
+      style={{
+        position: 'absolute',
+        left: c.x - taille / 2,
+        top: c.y - taille / 2,
+        width: taille,
+        height: taille,
+        transform: [{ rotate: `${angle}rad` }],
+      }}>
+      <View
+        style={[
+          styles.chevron,
+          { width: taille * 0.62, top: taille * 0.3, left: taille * 0.12, transform: [{ rotate: '38deg' }] },
+        ]}
+      />
+      <View
+        style={[
+          styles.chevron,
+          { width: taille * 0.62, top: taille * 0.62, left: taille * 0.12, transform: [{ rotate: '-38deg' }] },
+        ]}
+      />
+    </View>
+  );
+}
+
+export default function Porte() {
+  const { t } = useTranslation();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const n = Math.max(1, Math.min(levels.length, Number(id) || 1));
+  const L = useMemo(() => prep(levels[n - 1] as unknown as LevelData), [n]);
+  const { width: W, height: H } = useWindowDimensions();
+  const ins = useSafeAreaInsets();
+  const reduce = useReducedMotion();
+
+  const [s, setS] = useState<number[]>(L.start.slice());
+  const [gestes, setGestes] = useState(0);
+  const [gagne, setGagne] = useState(false);
+  const [aide, setAide] = useState<{ i: number; dir: 1 | -1 } | null>(null);
+  const dist = useRef<Int8Array | null>(null);
+
+  // Angles affichés (sens horaire, en degrés), continus pour que l'anneau tourne toujours par le plus court.
+  const d0 = useSharedValue(-(L.start[0] ?? 0) * STEP);
+  const d1 = useSharedValue(-(L.start[1] ?? 0) * STEP);
+  const d2 = useSharedValue(-(L.start[2] ?? 0) * STEP);
+  const d3 = useSharedValue(-(L.start[3] ?? 0) * STEP);
+  const d4 = useSharedValue(-(L.start[4] ?? 0) * STEP);
+  const d5 = useSharedValue(-(L.start[5] ?? 0) * STEP);
+  const degs = [d0, d1, d2, d3, d4, d5].slice(0, MAX_ANNEAUX);
+  const v0 = useSharedValue(0);
+  const v1 = useSharedValue(0);
+  const v2 = useSharedValue(0);
+  const v3 = useSharedValue(0);
+  const verrous = [v0, v1, v2, v3].slice(0, MAX_SERRURES);
+  const g0 = useSharedValue(0);
+  const g1 = useSharedValue(0);
+  const g2 = useSharedValue(0);
+  const g3 = useSharedValue(0);
+  const lueurs = [g0, g1, g2, g3].slice(0, MAX_SERRURES);
+  const aideOp = useSharedValue(0);
+
+  // Zone de jeu : sous le titre, au-dessus de la carte du bas.
+  const zoneHaut = ins.top + 118;
+  const zoneBas = H - Math.max(ins.bottom, 12) - 196;
+  const dispo = useMemo(() => disposer(cal, L.locks, W, H, zoneHaut, zoneBas), [L, W, H, zoneHaut, zoneBas]);
+  const k = dispo.k;
+  const serrureDe = (i: number) => dispo.serrures[L.rings[i].lock];
+  const rayonMilieu = (i: number) => {
+    const a = cal.anneaux[nomDe(L.rings[i].k)];
+    return (a.rayonInt + a.rayonExt) / 2;
+  };
+
+  // Courroies : une poulie sur chaque anneau relié, tournée vers l'autre serrure.
+  const courroies = useMemo<Courroie[]>(() => {
+    const vus: Record<string, number> = {};
+    const decal = [0, 0.4, -0.4, 0.8, -0.8];
+    return L.links.map(([a, b, m]) => {
+      const A = dispo.serrures[L.rings[a].lock];
+      const B = dispo.serrures[L.rings[b].lock];
+      const cle = [L.rings[a].lock, L.rings[b].lock].sort().join('-');
+      const o = decal[(vus[cle] = (vus[cle] ?? -1) + 1) % decal.length];
+      const th = Math.atan2(B.cy - A.cy, B.cx - A.cx);
+      const ra = rayonMilieu(a) * k;
+      const rb = rayonMilieu(b) * k;
+      return {
+        a: { x: A.cx + ra * Math.cos(th + o), y: A.cy + ra * Math.sin(th + o), anneau: a },
+        b: { x: B.cx + rb * Math.cos(th + Math.PI - o), y: B.cy + rb * Math.sin(th + Math.PI - o), anneau: b },
+        croisee: m < 0,
+        menante: a,
+      };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [L, dispo, k]);
+  const rPoulie = Math.max(8, cal.poulie.rayon * k);
+  const angleDe = (p: Poulie) => {
+    const S = serrureDe(p.anneau);
+    return Math.atan2(p.y - S.cy, p.x - S.cx);
+  };
+
+  const etat = useRef({ s, gagne });
+  const nbGestes = useRef(0);
+  etat.current = { s, gagne };
+
+  // Chaque serrure ouverte : son verrou remonte et son moyeu s'allume (et redescend si elle se referme).
+  useEffect(() => {
+    const o = openLocks(L, s);
+    o.forEach((ouv, j) => {
+      verrous[j].value = withTiming(ouv ? -cal.remonteeVerrou : 0, { duration: reduce ? 0 : 450, easing: EASE });
+      lueurs[j].value = withTiming(ouv ? 1 : 0, { duration: reduce ? 0 : 600 });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s]);
+
+  const tourner = (i: number, dir: 1 | -1) => {
+    if (etat.current.gagne) return;
+    const ns = apply(L, etat.current.s, i, dir);
+    etat.current.s = ns;
+    setS(ns);
+    setGestes((g) => g + 1);
+    nbGestes.current += 1;
+    setAide(null);
+    aideOp.value = 0;
+    // L'anneau touché tourne ; ceux qu'il entraîne suivent avec un léger retard (cause, puis effet).
+    L.moves[i].forEach((v, j) => {
+      if (v === 0) return;
+      const cible = degs[j].value - dir * v * STEP;
+      const anim = withTiming(cible, { duration: 230, easing: EASE });
+      degs[j].value = reduce ? cible : j === i ? anim : withDelay(140, anim);
+    });
+    void Haptics.selectionAsync().catch(() => undefined);
+    if (openLocks(L, ns).every(Boolean)) {
+      etat.current.gagne = true;
+      setGagne(true);
+      void Haptics.selectionAsync().catch(() => undefined);
+      // Les verrous remontent, puis la porte s'ouvre sur l'écran « Porte ouverte ».
+      const g = nbGestes.current;
+      setTimeout(() => router.replace(`/ouverte/${n}?g=${g}`), reduce ? 250 : 1000);
+    }
+  };
+
+  // Quel anneau est sous le doigt ? (le plus proche, avec une marge pour le doigt)
+  const anneauSous = (px: number, py: number): number | null => {
+    let best: number | null = null;
+    let e = Infinity;
+    L.rings.forEach((r, i) => {
+      const S = serrureDe(i);
+      const d = Math.hypot(px - S.cx, py - S.cy);
+      const a = cal.anneaux[nomDe(r.k)];
+      const ec = Math.abs(d - rayonMilieu(i) * k);
+      if (ec < ((a.rayonExt - a.rayonInt) / 2) * k + 16 && ec < e) {
+        e = ec;
+        best = i;
+      }
+    });
+    return best;
+  };
+
+  const geste = useRef<{ i: number; a0: number; acc: number; fait: boolean; c: Point } | null>(null);
+  const pan = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: (ev) => anneauSous(ev.nativeEvent.pageX, ev.nativeEvent.pageY) !== null,
+        onMoveShouldSetPanResponder: () => false,
+        onPanResponderGrant: (ev) => {
+          const { pageX: x, pageY: y } = ev.nativeEvent;
+          const i = anneauSous(x, y);
+          if (i === null) {
+            geste.current = null;
+            return;
+          }
+          const S = serrureDe(i);
+          geste.current = { i, a0: Math.atan2(y - S.cy, x - S.cx), acc: 0, fait: false, c: { x: S.cx, y: S.cy } };
+        },
+        onPanResponderMove: (ev) => {
+          const g = geste.current;
+          if (!g) return;
+          const { pageX: x, pageY: y } = ev.nativeEvent;
+          const a = Math.atan2(y - g.c.y, x - g.c.x);
+          let d = a - g.a0;
+          if (d > Math.PI) d -= 2 * Math.PI;
+          if (d < -Math.PI) d += 2 * Math.PI;
+          g.a0 = a;
+          g.acc += d;
+          const st = (Math.PI / 4) * 0.55;
+          while (g.acc > st) {
+            g.acc -= Math.PI / 4;
+            tourner(g.i, -1);
+            g.fait = true;
+          }
+          while (g.acc < -st) {
+            g.acc += Math.PI / 4;
+            tourner(g.i, 1);
+            g.fait = true;
+          }
+        },
+        onPanResponderRelease: () => {
+          const g = geste.current;
+          if (g && !g.fait) tourner(g.i, -1);
+          geste.current = null;
+        },
+        onPanResponderTerminate: () => {
+          geste.current = null;
+        },
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [W, H, k, dispo],
+  );
+
+  const demanderIndice = () => {
+    if (gagne) return;
+    if (!dist.current) dist.current = bfs(L);
+    const h = hint(L, etat.current.s, dist.current);
+    setAide(h);
+    aideOp.value = withRepeat(
+      withSequence(withTiming(1, { duration: 450 }), withTiming(0.35, { duration: 450 })),
+      3,
+      true,
+    );
+  };
+
+  const aideSt = useAnimatedStyle(() => ({ opacity: aideOp.value }));
+
+  const marqueur = (i: number) => {
+    const S = serrureDe(i);
+    const r = rayonMilieu(i) * k;
+    const c = L.locks.length === 1 ? 44 : 30;
+    return { position: 'absolute' as const, left: S.cx - r - c / 2, top: S.cy - c / 2, width: c, height: c };
+  };
+  const nomAnneau = (i: number) => {
+    const base = L.rings[i].k === 0 ? t('anneauInt') : t('anneauExt');
+    return L.locks.length === 1 ? base : `${base}, ${t('serrure', { n: L.rings[i].lock + 1 })}`;
+  };
+  const etatAnneau = (i: number) => (s[i] === 0 ? t('enHaut') : t('crans', { count: Math.min(s[i], L.K - s[i]) }));
+  const epaisseurBrin = Math.max(3.5, cal.courroie.epaisseur * k);
+
+  return (
+    <View style={styles.racine}>
+      <Image source={IMG.fond} style={StyleSheet.absoluteFill} contentFit="cover" />
+
+      <View style={StyleSheet.absoluteFill} {...pan.panHandlers}>
+        {dispo.serrures.map((S, j) => (
+          <SerrureVue
+            key={j}
+            anneaux={L.rings.map((r, i) => ({ i, k: r.k, lock: r.lock })).filter((r) => r.lock === j)}
+            degs={degs}
+            k={k}
+            cx={S.cx}
+            cy={S.cy}
+            rayon={S.rayon}
+            verrouY={verrous[j]}
+            lueur={lueurs[j]}
+            s={s}
+          />
+        ))}
+
+        {/* Courroies (provisoires, dessinées par le code) : droites = même sens, croisées = sens contraire. */}
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+          {courroies.map((c, li) => {
+            const dx = c.b.x - c.a.x;
+            const dy = c.b.y - c.a.y;
+            const len = Math.hypot(dx, dy);
+            const nx = (-dy / len) * rPoulie * cal.poulie.gorge;
+            const ny = (dx / len) * rPoulie * cal.poulie.gorge;
+            const sg = c.croisee ? -1 : 1;
+            return (
+              <View key={`c${li}`} style={StyleSheet.absoluteFill}>
+                <Brin
+                  p={{ x: c.a.x + nx, y: c.a.y + ny }}
+                  q={{ x: c.b.x + sg * nx, y: c.b.y + sg * ny }}
+                  epaisseur={epaisseurBrin}
+                />
+                <Brin
+                  p={{ x: c.a.x - nx, y: c.a.y - ny }}
+                  q={{ x: c.b.x - sg * nx, y: c.b.y - sg * ny }}
+                  epaisseur={epaisseurBrin}
+                />
+                <PoulieVue p={c.a} r={rPoulie} angle={angleDe(c.a)} />
+                <PoulieVue p={c.b} r={rPoulie} angle={angleDe(c.b)} />
+                <Chevron
+                  c={{ x: c.a.x + dx * (c.croisee ? 0.3 : 0.5), y: c.a.y + dy * (c.croisee ? 0.3 : 0.5) }}
+                  angle={Math.atan2(dy, dx)}
+                  taille={Math.max(14, rPoulie * 1.6)}
+                />
+              </View>
+            );
+          })}
+        </View>
+
+        {L.rings.map((_, i) => (
+          <View
+            key={`m${i}`}
+            testID={`anneau-${i}`}
+            accessible
+            accessibilityRole="adjustable"
+            accessibilityLabel={nomAnneau(i)}
+            accessibilityValue={{ text: etatAnneau(i) }}
+            accessibilityActions={[
+              { name: 'increment', label: t('tournerH') },
+              { name: 'decrement', label: t('tournerA') },
+            ]}
+            onAccessibilityAction={(e) => tourner(i, e.nativeEvent.actionName === 'increment' ? -1 : 1)}
+            style={marqueur(i)}
+          />
+        ))}
+        {aide ? (
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              styles.aide,
+              {
+                left: serrureDe(aide.i).cx + (rayonMilieu(aide.i) + 40) * k * 0.62 - 6,
+                top: serrureDe(aide.i).cy - (rayonMilieu(aide.i) + 40) * k * 0.86 - 20,
+              },
+              aideSt,
+            ]}>
+            <Icone name={aide.dir === -1 ? 'arrow.clockwise' : 'arrow.counterclockwise'} size={34} color={jeu.lueur} />
+          </Animated.View>
+        ) : null}
+      </View>
+
+      <View pointerEvents="box-none" style={[styles.entete, { paddingTop: ins.top + 6 }]}>
+        <Pressable
+          testID="retour"
+          accessibilityRole="button"
+          accessibilityLabel={t('retour')}
+          onPress={() => router.back()}
+          style={[styles.rond, { top: ins.top + 6 }]}>
+          <Icone name="arrow.left" size={18} color={colors.titre} />
+        </Pressable>
+        <Text style={styles.titre} accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.3}>
+          {t('porte', { n })} · {L.name}
+        </Text>
+        <View style={styles.filet}>
+          <View style={styles.trait} />
+          <View style={styles.arc} />
+          <View style={styles.trait} />
+        </View>
+      </View>
+
+      <View pointerEvents="box-none" style={[styles.bas, { paddingBottom: Math.max(ins.bottom, 12) + 10 }]}>
+        <View style={styles.carte}>
+          <Icone name="hand.draw" size={40} color={colors.ivoire} />
+          <View style={styles.separateur} />
+          <Text style={styles.carteTexte} maxFontSizeMultiplier={1.4}>
+            {t('glisse')}
+          </Text>
+        </View>
+        <View style={styles.ligne}>
+          <Pressable
+            testID="indice"
+            accessibilityRole="button"
+            onPress={demanderIndice}
+            hitSlop={12}
+            style={styles.indice}>
+            <Text style={styles.indiceTexte}>{t('indice')}</Text>
+          </Pressable>
+          <View style={styles.compteur} accessible accessibilityLabel={t('gestes', { count: gestes })}>
+            <Icone name="hand.tap" size={18} color={colors.or} />
+            <Text testID="compteur" style={styles.compteurTexte}>
+              {t('gestes', { count: gestes })}
+            </Text>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  racine: { flex: 1, backgroundColor: colors.nuit },
+  centre: { alignItems: 'center', justifyContent: 'center', gap: 12 },
+  entete: { position: 'absolute', left: 0, right: 0, top: 0, alignItems: 'center' },
+  rond: {
+    position: 'absolute',
+    left: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: jeu.bordVerre,
+    backgroundColor: jeu.verre,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  titre: { fontFamily: fonts.titre, fontSize: 30, color: colors.titre, marginTop: 52, paddingHorizontal: 20 },
+  filet: { flexDirection: 'row', alignItems: 'center', width: '64%', height: 14, marginTop: 2 },
+  trait: { flex: 1, height: 1, backgroundColor: colors.or, opacity: 0.8 },
+  arc: {
+    width: 22,
+    height: 11,
+    borderTopLeftRadius: 11,
+    borderTopRightRadius: 11,
+    borderWidth: 1,
+    borderBottomWidth: 0,
+    borderColor: colors.or,
+    marginBottom: 10,
+  },
+  lueurMoyeu: {
+    position: 'absolute',
+    backgroundColor: 'rgba(255,207,110,0.18)',
+    shadowColor: jeu.lueur,
+    shadowOpacity: 1,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  encoche: {
+    position: 'absolute',
+    borderRadius: 7,
+    backgroundColor: 'rgba(255,207,110,0.22)',
+    shadowColor: jeu.lueur,
+    shadowOpacity: 0.9,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 0 },
+  },
+  brin: { position: 'absolute' },
+  ombreBrin: { position: 'absolute', left: 1, right: 1, bottom: -2, backgroundColor: 'rgba(0,0,0,0.45)' },
+  poulie: { position: 'absolute' },
+  chevron: { position: 'absolute', height: 2.5, borderRadius: 1.5, backgroundColor: '#FFCF6E' },
+  aide: { position: 'absolute', width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  bas: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, gap: 18 },
+  carte: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    width: '86%',
+    minHeight: 96,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: jeu.bordVerre,
+    backgroundColor: jeu.verre,
+    paddingHorizontal: 28,
+    gap: 22,
+  },
+  separateur: { width: 1, alignSelf: 'stretch', marginVertical: 18, backgroundColor: jeu.bordVerre },
+  carteTexte: { flex: 1, fontFamily: fonts.texte, fontSize: 24, color: colors.titre, lineHeight: 28 },
+  ligne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  indice: { minHeight: 44, justifyContent: 'center' },
+  indiceTexte: { fontFamily: fonts.texte, fontSize: 22, color: colors.titre, textDecorationLine: 'underline' },
+  compteur: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 44,
+    paddingHorizontal: 18,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: jeu.bordVerre,
+    backgroundColor: jeu.verre,
+  },
+  compteurTexte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre },
+  voile: { backgroundColor: jeu.voile, alignItems: 'center', justifyContent: 'center', gap: 18, padding: 28 },
+  grandTitre: { fontFamily: fonts.titre, fontSize: 48, color: colors.titre },
+  texte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre, textAlign: 'center' },
+  boutonOmbre: {
+    borderRadius: 34,
+    shadowColor: jeu.ombre,
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+  },
+  bouton: {
+    minHeight: 64,
+    minWidth: 260,
+    borderRadius: 34,
+    borderWidth: 1.5,
+    borderColor: colors.or,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 28,
+  },
+  boutonTexte: { fontFamily: fonts.texte, fontSize: 30, color: colors.texteBouton },
+});

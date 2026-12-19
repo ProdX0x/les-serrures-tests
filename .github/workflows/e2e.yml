@@ -22,6 +22,14 @@ on:
         description: Dossier du dépôt à recopier dans l'app iOS (code JS et images), puis signature ad hoc
         required: false
         default: ''
+      testflight:
+        description: "Dossier de l'app à construire pour TestFlight (ex. app-la-porte), vide = rien"
+        required: false
+        default: ''
+      envoyer:
+        description: "oui = envoyer le build sur TestFlight après construction"
+        required: false
+        default: 'non'
 permissions:
   contents: write
 jobs:
@@ -154,3 +162,36 @@ jobs:
         with:
           name: captures-android${{ inputs.suffixe }}
           path: shots
+  testflight:
+    # Build iOS signé (identifiants stockés chez Expo), construit sur le Mac de GitHub, sans quota Expo.
+    if: inputs.testflight != ''
+    runs-on: macos-26
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ${{ inputs.testflight }}
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vérifier le jeton Expo
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::Secret EXPO_TOKEN absent"; exit 1; fi
+          npx -y eas-cli@latest whoami
+      - name: Choisir le Xcode le plus récent
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+      - name: Dépendances
+        run: npm ci
+      - name: Build iOS (local, profil production)
+        run: npx -y eas-cli@latest build --local -p ios --profile production --non-interactive --output "$RUNNER_TEMP/app.ipa"
+      - name: Envoi sur TestFlight
+        if: inputs.envoyer == 'oui'
+        run: npx -y eas-cli@latest submit -p ios --profile production --path "$RUNNER_TEMP/app.ipa" --non-interactive --wait
