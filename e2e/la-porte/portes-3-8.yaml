@@ -1,0 +1,383 @@
+appId: com.stevesaul.laporte
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- takeScreenshot: 00-accueil
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/3"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte3-depart
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/4"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte4-depart
+- startRecording:
+    path: porte4-courroies
+    optional: true
+- tapOn:
+    id: "anneau-1"
+- takeScreenshot: porte4-un-geste
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- stopRecording:
+    optional: true
+- waitForAnimationToEnd
+- takeScreenshot: porte4-ouverte
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/5"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte5-depart
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/6"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte6-depart
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/7"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte7-depart
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/8"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte8-depart
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: porte8-ouverte
