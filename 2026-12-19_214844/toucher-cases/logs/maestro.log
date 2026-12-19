@@ -1,0 +1,59 @@
+21:55:48.557 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+21:55:48.559 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+21:55:48.563 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+21:55:48.564 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+21:55:48.564 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.stevesaul.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) RUNNING
+21:55:48.565 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.lesserrures
+21:55:56.768 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.lesserrures
+21:55:56.768 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.lesserrures app during launch
+21:55:58.966 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.stevesaul.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) COMPLETED
+21:55:59.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: play is visible RUNNING
+21:56:03.681 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: play is visible COMPLETED
+21:56:03.814 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: settings RUNNING
+21:56:04.179 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Réglages, title=, value=, text=, hintText=, resource-id=settings, bounds=[328,66][378,116], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=328, y=66, width=50, height=50))
+21:56:07.682 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+21:56:07.691 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (353, 91) using hierarchy based logic for wait
+21:56:07.692 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:07.693 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:12.320 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:56:12.326 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: settings COMPLETED
+21:56:12.326 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: switch-dpad RUNNING
+21:56:12.687 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Croix de direction, title=, value=0, text=0, hintText=, resource-id=switch-dpad, bounds=[311,592][362,623], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=311, y=592, width=51, height=31))
+21:56:16.177 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+21:56:16.184 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (336, 607) using hierarchy based logic for wait
+21:56:16.185 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:16.186 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:20.557 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:56:20.557 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: switch-dpad COMPLETED
+21:56:20.557 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction in 400 ms RUNNING
+21:56:28.604 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction in 400 ms COMPLETED
+21:56:28.606 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+21:56:28.607 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+21:56:28.607 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:28.607 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:28.950 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:28.951 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:30.229 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+21:56:30.230 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: play RUNNING
+21:56:30.513 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Jouer, title=, value=, text=, hintText=, resource-id=play, bounds=[24,643][378,711], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=643, width=354, height=68))
+21:56:31.841 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via stabilised hierarchy (null settle after a scroll)
+21:56:32.091 [ INFO] maestro.Maestro.refreshElementUntilStable-Hkttul8: Element is still moving (null -> Bounds(x=24, y=643, width=354, height=68)). Waiting for its position to settle.
+21:56:32.644 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 677) using hierarchy based logic for wait
+21:56:32.644 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:32.644 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:33.641 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:56:33.642 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: play COMPLETED
+21:56:33.642 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: board is visible RUNNING
+21:56:34.356 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: board is visible COMPLETED
+21:56:34.356 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+21:56:34.357 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+21:56:34.357 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:34.357 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:34.577 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:56:34.578 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:35.187 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+21:56:35.188 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (49.9%, 42.0%) RUNNING
+21:56:35.197 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Invalid point value "49.9%, 42.0%": expected two whole-number coordinates like "x,y" or "x%,y%". If they come from variables, make sure the variables resolve to numbers.
+21:56:35.404 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:56:35.406 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:56:35.677 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (49.9%, 42.0%) FAILED

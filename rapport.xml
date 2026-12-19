@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="iPhone 16 Pro - iOS 18.5 - 30C6870E-AA68-44A7-B12E-03E531DF4DD1" tests="3" failures="1" time="340.153" timestamp="2026-12-19T21:51:01">
+    <testcase id="flow-principal" name="flow-principal" classname="flow-principal" file="e2e/flow-principal.yaml" time="261.54" timestamp="2026-12-19T21:51:02" status="SUCCESS"/>
+    <testcase id="flow-persistance" name="flow-persistance" classname="flow-persistance" file="e2e/flow-persistance.yaml" time="24.226" timestamp="2026-12-19T21:55:24" status="SUCCESS"/>
+    <testcase id="toucher-cases" name="toucher-cases" classname="toucher-cases" file="e2e/serrures/toucher-cases.yaml" time="53.572" timestamp="2026-12-19T21:55:48" status="ERROR">
+      <failure>Invalid point value "49.9%, 42.0%": expected two whole-number coordinates like "x,y" or "x%,y%". If they come from variables, make sure the variables resolve to numbers.</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
