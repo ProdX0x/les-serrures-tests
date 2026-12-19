@@ -55,7 +55,7 @@ jobs:
           maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
       - name: Captures
         if: always()
-        run: find shots ~/.maestro/tests -name '*.png' -exec cp {} shots/ \; 2>/dev/null || true
+        run: find shots ~/.maestro/tests \( -name "*.png" -o -name "*.mp4" \) -exec cp {} shots/ \; 2>/dev/null; cp ./*.mp4 shots/ 2>/dev/null || true
       - name: Publier les captures (branche captures-ios)
         if: always()
         run: |
@@ -101,7 +101,7 @@ jobs:
             maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
       - name: Captures
         if: always()
-        run: find shots ~/.maestro/tests -name '*.png' -exec cp {} shots/ \; 2>/dev/null || true
+        run: find shots ~/.maestro/tests \( -name "*.png" -o -name "*.mp4" \) -exec cp {} shots/ \; 2>/dev/null; cp ./*.mp4 shots/ 2>/dev/null || true
       - name: Publier les captures (branche captures-android)
         if: always()
         run: |
