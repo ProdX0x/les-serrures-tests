@@ -1,5 +1,5 @@
 # Toucher sur les cases (niveau 1, croix activée) : chaque case voisine touchée déplace le cube d'un pas vers elle ;
-# une case non voisine ne fait rien. Positions mesurées sur la capture 03 (iPhone 16 Pro).
+# une case non voisine ne fait rien. Positions en points, mesurées sur la capture 03 (iPhone 16 Pro, 402 × 874 pt).
 appId: com.stevesaul.lesserrures
 ---
 - launchApp:
@@ -27,75 +27,75 @@ appId: com.stevesaul.lesserrures
 - waitForAnimationToEnd
 # case (2,0) : non voisine
 - tapOn:
-    point: 49.9%, 42.0%
+    point: 201,367
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 0 pas'
 # case (4,1) : non voisine
 - tapOn:
-    point: 82.8%, 49.6%
+    point: 333,433
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 0 pas'
 - takeScreenshot: 20-toucher-01
 # case (1,0) : droite
 - tapOn:
-    point: 33.5%, 42.0%
+    point: 135,367
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 1 pas'
 # case (1,1) : bas
 - tapOn:
-    point: 33.5%, 49.6%
+    point: 135,433
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 2 pas'
 # case (0,1) : gauche
 - tapOn:
-    point: 17.1%, 49.6%
+    point: 69,433
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 3 pas'
 # case (0,0) : haut
 - tapOn:
-    point: 17.1%, 42.0%
+    point: 69,367
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 4 pas'
 - takeScreenshot: 20-toucher-05
 # case (1,0) : droite
 - tapOn:
-    point: 33.5%, 42.0%
+    point: 135,367
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 5 pas'
 # case (1,1) : bas
 - tapOn:
-    point: 33.5%, 49.6%
+    point: 135,433
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 6 pas'
 # case (2,1) : droite
 - tapOn:
-    point: 49.9%, 49.6%
+    point: 201,433
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 7 pas'
 # case (3,1) : droite
 - tapOn:
-    point: 66.3%, 49.6%
+    point: 267,433
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 8 pas'
 # case (3,0) : haut
 - tapOn:
-    point: 66.3%, 42.0%
+    point: 267,367
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 9 pas'
 # case (4,0) : droite
 - tapOn:
-    point: 82.8%, 42.0%
+    point: 333,367
 - waitForAnimationToEnd
 - assertVisible:
     text: '.*· 10 pas'
