@@ -18,6 +18,10 @@ on:
         description: Suffixe de la branche de captures (ex. -la-porte)
         required: false
         default: ''
+      patch:
+        description: Dossier du dépôt à recopier dans l'app iOS (code JS et images), puis signature ad hoc
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -46,7 +50,15 @@ jobs:
         run: |
           curl -L "${{ inputs.ios_url }}" -o app.tar.gz
           mkdir app && tar -xzf app.tar.gz -C app
-          xcrun simctl install "$UDID" "$(find app -name '*.app' -maxdepth 2 | head -1)"
+          APP="$(find app -name '*.app' -maxdepth 2 | head -1)"
+          if [ -n "${{ inputs.patch }}" ]; then
+            echo "Patch ${{ inputs.patch }} -> $APP"
+            ls -la "$APP" | head -40
+            cp -R "${{ inputs.patch }}/." "$APP/"
+            codesign --force --deep --sign - "$APP"
+            codesign --verify --verbose "$APP"
+          fi
+          xcrun simctl install "$UDID" "$APP"
       - name: Scénarios
         env:
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'

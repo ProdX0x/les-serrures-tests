@@ -1,0 +1,12 @@
+# Preuve : accueil illustré des Serrures (scène peinte + lanternes + lierre, anneaux par le code).
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 01-accueil-illustre
