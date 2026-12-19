@@ -274,6 +274,9 @@ export default function Porte() {
   const d4 = useSharedValue(-(L.start[4] ?? 0) * STEP);
   const d5 = useSharedValue(-(L.start[5] ?? 0) * STEP);
   const degs = [d0, d1, d2, d3, d4, d5].slice(0, MAX_ANNEAUX);
+  // Angle visé par chaque anneau, tenu côté JS : on ne part jamais de la valeur animée en cours,
+  // sinon des gestes rapides laissent l'anneau entre deux crans alors que le jeu le croit en place.
+  const cibles = useRef(L.rings.map((_, i) => -(L.start[i] ?? 0) * STEP));
   const v0 = useSharedValue(0);
   const v1 = useSharedValue(0);
   const v2 = useSharedValue(0);
@@ -350,7 +353,8 @@ export default function Porte() {
     // L'anneau touché tourne ; ceux qu'il entraîne suivent avec un léger retard (cause, puis effet).
     L.moves[i].forEach((v, j) => {
       if (v === 0) return;
-      const cible = degs[j].value - dir * v * STEP;
+      const cible = cibles.current[j] - dir * v * STEP;
+      cibles.current[j] = cible;
       const anim = withTiming(cible, { duration: 230, easing: EASE });
       degs[j].value = reduce ? cible : j === i ? anim : withDelay(140, anim);
     });
