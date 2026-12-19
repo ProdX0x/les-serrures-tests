@@ -7,6 +7,12 @@ appId: com.stevesaul.laporte
       id: "entrer"
     timeout: 20000
 - openLink: "laporte://porte/2"
+- tapOn:
+    text: "Ouvrir"
+    optional: true
+- tapOn:
+    text: "Open"
+    optional: true
 - extendedWaitUntil:
     visible:
       id: "anneau-1"
