@@ -41,13 +41,23 @@ appId: com.stevesaul.laporte
     id: "anneau-0"
 - waitForAnimationToEnd
 - takeScreenshot: 05-interieur-aligne
+- stopRecording:
+    optional: true
+- startRecording:
+    path: ouverture-porte
+    optional: true
 - tapOn:
     id: "anneau-1"
 - extendedWaitUntil:
     visible:
       id: "ouverte"
-    timeout: 10000
+    timeout: 15000
+- takeScreenshot: 06-ouverture-en-cours
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 15000
 - waitForAnimationToEnd
 - stopRecording:
     optional: true
-- takeScreenshot: 06-porte-ouverte
+- takeScreenshot: 07-porte-ouverte
