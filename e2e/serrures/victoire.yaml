@@ -1,0 +1,51 @@
+# Écran « Porte ouverte ! » illustré : vidéo de l'ouverture et captures pendant / après.
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: '(fr)'
+      AppleLocale: fr_FR
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 20000
+- tapOn:
+    id: settings
+- tapOn:
+    id: switch-dpad
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: play
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-down
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- startRecording:
+    path: ouverture-victoire
+    optional: true
+- tapOn:
+    id: dpad-right
+- takeScreenshot: 30-victoire-debut
+- extendedWaitUntil:
+    visible:
+      id: next
+    timeout: 10000
+- takeScreenshot: 31-victoire-pendant
+- waitForAnimationToEnd:
+    timeout: 5000
+- stopRecording:
+    optional: true
+- takeScreenshot: 32-victoire-fin
