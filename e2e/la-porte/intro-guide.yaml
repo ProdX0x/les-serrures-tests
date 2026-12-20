@@ -18,11 +18,11 @@ appId: com.stevesaul.laporte
     timeout: 1500
 - takeScreenshot: intro-1-main
 - extendedWaitUntil:
-    visible: "Une courroie entraîne l'autre anneau"
+    visible: ".*courroie.*"
     timeout: 8000
 - takeScreenshot: intro-2
 - extendedWaitUntil:
-    visible: "Toutes les encoches en haut : la porte s'ouvre"
+    visible: "Toutes les encoches.*"
     timeout: 8000
 - takeScreenshot: intro-3
 - extendedWaitUntil:

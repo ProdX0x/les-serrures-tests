@@ -48,8 +48,11 @@ export function disposer(
   const rayons = anneauxParSerrure.map((a) => rayonSerrure(cal, a));
   const rMax = Math.max(...rayons);
   if (n === 1) {
-    const k = (W * cal.diametreEcran) / (2 * rMax);
-    return { k, serrures: [{ cx: W / 2, cy: H * cal.centreEcranY, rayon: rayons[0] }] };
+    // Grande, au centre ; réduite seulement si le verrou toucherait le texte du haut.
+    const v = hauteVerrou(cal);
+    const k = Math.min((W * cal.diametreEcran) / (2 * rMax), (zoneBas - zoneHaut) / (2 * rMax + v));
+    const cy = Math.max(H * cal.centreEcranY, zoneHaut + (v + rMax) * k);
+    return { k, serrures: [{ cx: W / 2, cy, rayon: rayons[0] }] };
   }
   const h = zoneBas - zoneHaut;
   const pos: [number, number][] =
