@@ -1,0 +1,246 @@
+08:28:33.350 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+08:28:33.351 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+08:28:33.353 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+08:28:33.354 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+08:28:33.354 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.stevesaul.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) RUNNING
+08:28:33.354 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.lesserrures
+08:28:39.452 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.lesserrures
+08:28:39.453 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.lesserrures app during launch
+08:28:40.741 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.stevesaul.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) COMPLETED
+08:28:40.742 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: play is visible RUNNING
+08:28:44.403 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: play is visible COMPLETED
+08:28:44.407 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: settings RUNNING
+08:28:44.680 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Réglages, title=, value=, text=, hintText=, resource-id=settings, bounds=[330,66][378,114], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=330, y=66, width=48, height=48))
+08:28:45.467 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+08:28:45.470 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (354, 90) using hierarchy based logic for wait
+08:28:45.471 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:28:45.472 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:28:47.910 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:28:47.910 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: settings COMPLETED
+08:28:47.910 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: switch-dpad RUNNING
+08:28:48.161 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Croix de direction, title=, value=0, text=0, hintText=, resource-id=switch-dpad, bounds=[311,592][362,623], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=311, y=592, width=51, height=31))
+08:28:50.509 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+08:28:50.511 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (336, 607) using hierarchy based logic for wait
+08:28:50.511 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:28:50.512 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:28:53.273 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:28:53.273 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: switch-dpad COMPLETED
+08:28:53.274 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swiping in DOWN direction in 400 ms RUNNING
+08:29:01.201 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swiping in DOWN direction in 400 ms COMPLETED
+08:29:01.205 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:01.206 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:01.207 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:01.207 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:01.517 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:01.517 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:02.480 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:02.480 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: play RUNNING
+08:29:02.694 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Jouer, title=, value=, text=, hintText=, resource-id=play, bounds=[24,643][378,711], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=643, width=354, height=68))
+08:29:03.789 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via stabilised hierarchy (null settle after a scroll)
+08:29:03.986 [ INFO] maestro.Maestro.refreshElementUntilStable-Hkttul8: Element is still moving (null -> Bounds(x=24, y=643, width=354, height=68)). Waiting for its position to settle.
+08:29:04.431 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 677) using hierarchy based logic for wait
+08:29:04.431 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:04.431 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:06.456 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:06.456 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: play COMPLETED
+08:29:06.457 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: board is visible RUNNING
+08:29:06.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: board is visible COMPLETED
+08:29:06.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:06.673 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:06.673 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:06.673 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:06.918 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:06.918 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:07.664 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:07.665 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (201,367) RUNNING
+08:29:07.674 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 367) using hierarchy based logic for wait
+08:29:07.880 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:07.880 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:09.042 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:09.043 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (201,367) COMPLETED
+08:29:09.043 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:09.045 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:09.045 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:09.045 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:09.358 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:09.358 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:10.223 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:10.224 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 0 pas" is visible RUNNING
+08:29:10.459 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 0 pas" is visible COMPLETED
+08:29:10.460 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (333,433) RUNNING
+08:29:10.461 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (333, 433) using hierarchy based logic for wait
+08:29:10.662 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:10.662 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:11.861 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:11.863 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (333,433) COMPLETED
+08:29:11.863 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:11.864 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:11.864 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:11.864 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:12.274 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:12.275 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:13.241 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:13.241 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 0 pas" is visible RUNNING
+08:29:13.468 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 0 pas" is visible COMPLETED
+08:29:13.469 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 20-toucher-01 RUNNING
+08:29:13.474 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:29:13.475 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:13.627 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 20-toucher-01 COMPLETED
+08:29:13.627 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (135,367) RUNNING
+08:29:13.629 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (135, 367) using hierarchy based logic for wait
+08:29:13.811 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:13.811 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:14.789 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:14.789 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (135,367) COMPLETED
+08:29:14.789 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:14.790 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:14.790 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:14.790 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:15.020 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:15.020 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:15.711 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:15.711 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 1 pas" is visible RUNNING
+08:29:15.914 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 1 pas" is visible COMPLETED
+08:29:15.914 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (135,433) RUNNING
+08:29:15.915 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (135, 433) using hierarchy based logic for wait
+08:29:16.125 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:16.125 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:16.976 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:16.976 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (135,433) COMPLETED
+08:29:16.977 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:16.977 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:16.978 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:16.978 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:17.206 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:17.206 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:17.840 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:17.840 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 2 pas" is visible RUNNING
+08:29:18.063 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 2 pas" is visible COMPLETED
+08:29:18.064 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (69,433) RUNNING
+08:29:18.065 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (69, 433) using hierarchy based logic for wait
+08:29:18.277 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:18.277 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:19.158 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:19.158 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (69,433) COMPLETED
+08:29:19.159 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:19.192 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:19.193 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:19.193 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:19.476 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:19.476 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:20.503 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:20.503 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 3 pas" is visible RUNNING
+08:29:20.699 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 3 pas" is visible COMPLETED
+08:29:20.699 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (69,367) RUNNING
+08:29:20.700 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (69, 367) using hierarchy based logic for wait
+08:29:20.909 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:20.909 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:21.838 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:21.839 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (69,367) COMPLETED
+08:29:21.839 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:21.840 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:21.840 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:21.840 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:22.077 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:22.077 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:22.901 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:22.902 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 4 pas" is visible RUNNING
+08:29:23.164 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 4 pas" is visible COMPLETED
+08:29:23.164 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 20-toucher-05 RUNNING
+08:29:23.165 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:29:23.166 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:23.345 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 20-toucher-05 COMPLETED
+08:29:23.346 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (135,367) RUNNING
+08:29:23.347 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (135, 367) using hierarchy based logic for wait
+08:29:23.557 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:23.557 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:24.447 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:24.448 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (135,367) COMPLETED
+08:29:24.448 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:24.449 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:24.449 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:24.449 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:24.728 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:24.728 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:25.353 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:25.354 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 5 pas" is visible RUNNING
+08:29:25.558 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 5 pas" is visible COMPLETED
+08:29:25.559 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (135,433) RUNNING
+08:29:25.563 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (135, 433) using hierarchy based logic for wait
+08:29:25.777 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:25.777 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:26.651 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:26.651 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (135,433) COMPLETED
+08:29:26.651 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:26.652 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:26.652 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:26.652 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:26.880 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:26.880 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:27.815 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:27.816 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 6 pas" is visible RUNNING
+08:29:28.022 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 6 pas" is visible COMPLETED
+08:29:28.022 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (201,433) RUNNING
+08:29:28.023 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (201, 433) using hierarchy based logic for wait
+08:29:28.227 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:28.227 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:29.130 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:29.130 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (201,433) COMPLETED
+08:29:29.130 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:29.130 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:29.130 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:29.130 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:29.384 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:29.384 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:29.972 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:29.973 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 7 pas" is visible RUNNING
+08:29:30.177 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 7 pas" is visible COMPLETED
+08:29:30.178 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (267,433) RUNNING
+08:29:30.179 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (267, 433) using hierarchy based logic for wait
+08:29:30.358 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:30.359 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:31.382 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:31.408 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (267,433) COMPLETED
+08:29:31.408 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:31.409 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:31.409 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:31.409 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:31.677 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:31.677 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:32.465 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:32.466 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 8 pas" is visible RUNNING
+08:29:32.693 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 8 pas" is visible COMPLETED
+08:29:32.693 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (267,367) RUNNING
+08:29:32.694 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (267, 367) using hierarchy based logic for wait
+08:29:32.893 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:32.893 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:33.777 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:33.777 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (267,367) COMPLETED
+08:29:33.777 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:33.778 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:33.778 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:33.778 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:34.007 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:34.007 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:34.726 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:34.726 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 9 pas" is visible RUNNING
+08:29:34.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 9 pas" is visible COMPLETED
+08:29:34.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on point (333,367) RUNNING
+08:29:34.914 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (333, 367) using hierarchy based logic for wait
+08:29:35.113 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:35.113 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:35.973 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+08:29:35.973 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on point (333,367) COMPLETED
+08:29:35.973 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:29:35.974 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:29:35.974 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:35.974 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:36.194 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:29:36.194 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:36.961 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:29:36.963 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*· 10 pas" is visible RUNNING
+08:29:37.184 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*· 10 pas" is visible COMPLETED
+08:29:37.184 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 20-toucher-11 RUNNING
+08:29:37.185 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:29:37.186 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:29:37.348 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 20-toucher-11 COMPLETED
