@@ -133,7 +133,13 @@ export default function Accueil() {
 
       {/* Scène illustrée : cadre 2:3 commun, pleine largeur. Aucune image ne reçoit de toucher. */}
       <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, top: imgTop, width: W, height: imgH }}>
-        <Image source={porte} style={StyleSheet.absoluteFill} contentFit="fill" pointerEvents="none" onLoad={surScene} />
+        <Image
+          source={porte}
+          style={StyleSheet.absoluteFill}
+          contentFit="fill"
+          pointerEvents="none"
+          onLoad={surScene}
+        />
         <View pointerEvents="none" style={carre}>
           {calage.anneaux.map((an, i) => (
             <Anneau key={an.nom} source={IMAGES[an.nom]} angle={angles[i]} />
@@ -149,7 +155,7 @@ export default function Accueil() {
           colors={['transparent', calage.couleurBas]}
           style={[styles.fondu, { bottom: 0, height: calage.fonduBas }]}
         />
-        <Pressable testID="scene" accessibilityLabel="Anneaux" onPress={suivant} style={carre} />
+        <Pressable testID="scene" accessibilityLabel={t('anneaux')} onPress={suivant} style={carre} />
       </View>
 
       <View pointerEvents="box-none" style={[styles.haut, { paddingTop: ins.top + 8 }]}>
