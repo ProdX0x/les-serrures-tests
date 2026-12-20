@@ -1,0 +1,128 @@
+{
+  "app": { "name": "The Locks", "tagline": "Every door hides a rule" },
+  "home": {
+    "play": "Play",
+    "continue": "Continue",
+    "summary": "{{worlds}} worlds · {{levels}} doors",
+    "daily": "Door of the day",
+    "dailyDone": "Today's door is open",
+    "streak_one": "{{count}} day in a row",
+    "streak_other": "{{count}} days in a row",
+    "worlds": "Worlds",
+    "journal": "Book of keys",
+    "settings": "Settings"
+  },
+  "worlds": {
+    "title": "Worlds",
+    "world": "World {{n}}",
+    "stars": "{{got}} / {{max}}",
+    "locked": "Open 4 doors of the previous world",
+    "level": "Door {{n}}",
+    "levelLocked": "Door {{n}}, locked",
+    "levelStars": "Door {{n}}, {{count}} stars out of 3"
+  },
+  "world": {
+    "1": {
+      "name": "Light",
+      "goal": "Light every shape, then walk to the door.",
+      "first": "Swipe toward the shape to light it."
+    },
+    "2": {
+      "name": "Respect",
+      "goal": "A shape circled in red refuses to be touched. Wait until it changes its mind.",
+      "first": "Tap “Wait” to let one step pass."
+    },
+    "3": {
+      "name": "Link",
+      "goal": "Push a lit shape against another: linked, they shine forever.",
+      "first": "Light a shape, then walk into it to push it."
+    },
+    "4": {
+      "name": "Anchor",
+      "goal": "What is linked never moves again. Choose the spot well.",
+      "first": "Before linking, check where you can still go."
+    },
+    "5": { "name": "All together", "goal": "Every rule at once.", "first": "Look before your first step." }
+  },
+  "key": {
+    "1": {
+      "title": "Every lock at once",
+      "text": "The door of the mind has many locks. If you don't tend the first, it closes while you open the next."
+    },
+    "2": {
+      "title": "Never force",
+      "text": "“If you want to do something, first check that it harms no one.” No one opens another's door for them."
+    },
+    "3": {
+      "title": "Many minds",
+      "text": "“The power of one brain is great, but the power of many brains is infinite.” Alone, a light fades; linked, they hold."
+    },
+    "4": {
+      "title": "Every act has a sequel",
+      "text": "We are judged on a whole life, not on one moment. See where an act leads before you do it."
+    },
+    "5": {
+      "title": "The keys open together",
+      "text": "One key is not enough: all the locks open together, each one taken into account."
+    }
+  },
+  "play": {
+    "title": "World {{world}} · Door {{n}}",
+    "dailyTitle": "Door of the day",
+    "progress": "{{lit}} / {{total}} locks",
+    "steps_one": "{{count}} step",
+    "steps_other": "{{count}} steps",
+    "best": "Best: {{min}} steps",
+    "undo": "Undo",
+    "hint": "Hint",
+    "wait": "Wait",
+    "restart": "Restart",
+    "back": "Back",
+    "thinking": "Thinking…",
+    "noHint": "No way forward from here: undo or restart.",
+    "hurt": "That shape was refusing. Undo this step.",
+    "doorClosed": "Every shape must shine at the same time.",
+    "linked": "Linked: they will never fade.",
+    "refuse": "refuses",
+    "board": "Board. Swipe in a direction to move.",
+    "move": { "up": "Up", "down": "Down", "left": "Left", "right": "Right" }
+  },
+  "win": {
+    "title": "Door open!",
+    "steps_one": "{{count}} step",
+    "steps_other": "{{count}} steps",
+    "recordEqual": "Perfect path",
+    "recordNew": "New personal best",
+    "recordHint": "Best possible: {{min}} steps",
+    "next": "Next door",
+    "again": "Play again",
+    "home": "Home",
+    "keyFound": "Key found",
+    "allDone": "Every door is open."
+  },
+  "journal": {
+    "title": "Book of keys",
+    "empty": "Open your first door to find a key.",
+    "locked": "Key still hidden"
+  },
+  "settings": {
+    "title": "Settings",
+    "sound": "Sound",
+    "soundHint": "Gentle sounds, off at first.",
+    "haptics": "Vibration",
+    "dpad": "Direction pad",
+    "dpadHint": "In addition to swiping on the board.",
+    "reset": "Erase progress",
+    "resetConfirm": "All stars and keys will be erased.",
+    "resetDo": "Erase",
+    "cancel": "Cancel",
+    "about": "No ads, no account, no connection. Nothing leaves your phone.",
+    "version": "Version {{v}}"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "Your progress is safe.",
+    "retry": "Try again",
+    "notFound": "This door doesn't exist."
+  }
+}

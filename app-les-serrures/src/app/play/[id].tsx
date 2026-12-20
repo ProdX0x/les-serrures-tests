@@ -1,0 +1,327 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
+import { GestureDetector, useCompetingGestures, usePanGesture, useTapGesture } from 'react-native-gesture-handler';
+import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Board } from '@/components/game/Board';
+import { boardLayout, cellAt } from '@/components/game/boardLayout';
+import { DPad } from '@/components/game/DPad';
+import { LockPlate } from '@/components/game/LockPlate';
+import { WinOverlay } from '@/components/game/WinOverlay';
+import { AppText } from '@/components/ui/AppText';
+import { Backdrop } from '@/components/ui/Backdrop';
+import { PrimaryButton } from '@/components/ui/PrimaryButton';
+import type { IconName } from '@/components/ui/Icon';
+import { Cartouche, PlateButton } from '@/components/ui/Painted';
+import { RoundButton } from '@/components/ui/RoundButton';
+import { Stars } from '@/components/ui/Stars';
+import { getLevel, LEVELS } from '@/data';
+import { litCount, starsFor, type Dir, type LevelData } from '@/domain/engine';
+import { levelAfter, recordDaily, recordWin, type WinOutcome } from '@/domain/progress';
+import { getProgress, setProgress, updateSettings, useSettings } from '@/state/store';
+import { useGame } from '@/state/useGame';
+import { colors, fonts, spacing, touch } from '@/theme';
+
+const FLICK = 14;
+const dirOf = (dx: number, dy: number): Dir =>
+  Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
+
+export default function PlayScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const level = useMemo(() => (id ? getLevel(id) : undefined), [id]);
+  const { t } = useTranslation();
+  if (!level) {
+    return (
+      <View style={styles.center}>
+        <Backdrop />
+        <AppText variant="heading" align="center">
+          {t('error.notFound')}
+        </AppText>
+        <PrimaryButton label={t('win.home')} onPress={() => router.replace('/')} size="medium" />
+      </View>
+    );
+  }
+  // la clé force une partie neuve à chaque niveau
+  return <Game key={level.id} level={level} />;
+}
+
+function Game({ level }: { level: LevelData }) {
+  const { t } = useTranslation();
+  const settings = useSettings();
+  const reduce = useReducedMotion();
+  const g = useGame(level);
+  const [area, setArea] = useState({ w: 0, h: 0 });
+  const [plateW, setPlateW] = useState(0);
+  const [outcome, setOutcome] = useState<(WinOutcome & { steps: number; next: string | null }) | null>(null);
+  const isDaily = level.id.startsWith('daily-');
+  const worldLevels = LEVELS.filter((l) => l.world === level.world);
+  const n = worldLevels.findIndex((l) => l.id === level.id) + 1;
+  const hasRefusers = g.state.shapes.some((f) => f.refuser);
+  const firstOfWorld = n === 1 && !isDaily;
+
+  // Victoire : enregistrer la progression une seule fois
+  useEffect(() => {
+    if (g.state.status !== 'win' || outcome) return;
+    let p = getProgress();
+    const res = recordWin(p, level, g.state.step);
+    p = res.progress;
+    if (isDaily) p = recordDaily(p, level.id.slice(6));
+    setProgress(p);
+    const next = isDaily ? null : levelAfter(LEVELS, p, level.id);
+    const timer = setTimeout(() => setOutcome({ ...res, steps: g.state.step, next }), reduce ? 0 : 450);
+    return () => clearTimeout(timer);
+  }, [g.state.status, g.state.step, level, isDaily, outcome, reduce]);
+
+  // Annonce VoiceOver / TalkBack des événements importants
+  const message = messageFor(g.message, t);
+  useEffect(() => {
+    if (message) AccessibilityInfo.announceForAccessibility(message);
+  }, [message, g.event.nonce]);
+
+  // Gestes : glisser pour avancer (un pas par case parcourue), toucher une case voisine.
+  const origin = useRef({ x: 0, y: 0 });
+  const cellSize = area.w > 0 ? boardLayout(area.w, area.h, g.state.w, g.state.h).cell : 60;
+  const threshold = Math.max(24, cellSize * 0.55);
+  const stepped = useRef(false);
+  const step = useCallback((d: Dir) => g.move(d), [g]);
+
+  const pan = usePanGesture({
+    runOnJS: true,
+    minDistance: 10,
+    onActivate: () => {
+      origin.current = { x: 0, y: 0 };
+      stepped.current = false;
+    },
+    onUpdate: (e) => {
+      const dx = e.translationX - origin.current.x;
+      const dy = e.translationY - origin.current.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return;
+      origin.current = { x: e.translationX, y: e.translationY };
+      stepped.current = true;
+      step(dirOf(dx, dy));
+    },
+    // Un petit coup de doigt rapide compte aussi pour un pas.
+    onDeactivate: (e) => {
+      if (stepped.current) return;
+      const { translationX: dx, translationY: dy } = e;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < FLICK) return;
+      step(dirOf(dx, dy));
+    },
+  });
+  const tap = useTapGesture({
+    runOnJS: true,
+    onDeactivate: (e) => {
+      if (area.w === 0) return;
+      // case touchée (même géométrie que le dessin), par rapport au cube
+      const hit = cellAt(boardLayout(area.w, area.h, g.state.w, g.state.h), g.state.w, g.state.h, e.x, e.y);
+      if (!hit) return;
+      const ddx = hit[0] - g.state.cube[0];
+      const ddy = hit[1] - g.state.cube[1];
+      if (Math.abs(ddx) + Math.abs(ddy) !== 1) return;
+      step(ddx === 1 ? 'right' : ddx === -1 ? 'left' : ddy === 1 ? 'down' : 'up');
+    },
+  });
+  const gestures = useCompetingGestures(pan, tap);
+
+  const lit = litCount(g.state);
+  const total = g.state.shapes.length;
+  const potential = starsFor(level.min, Math.max(g.state.step, level.min));
+  const title = isDaily ? t('play.dailyTitle') : t('play.title', { world: level.world, n });
+  const goal =
+    message ?? (g.state.step === 0 && firstOfWorld ? t(`world.${level.world}.first`) : t(`world.${level.world}.goal`));
+
+  return (
+    <View style={styles.root}>
+      <Backdrop />
+      <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+        {/* en-tête */}
+        <View style={styles.header}>
+          <RoundButton
+            icon="back"
+            label={t('play.back')}
+            onPress={() => router.back()}
+            size={touch.min + 4}
+            testID="back"
+          />
+          <Cartouche height={touch.min + 4} style={styles.titlePill}>
+            <AppText
+              variant="label"
+              color="title"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              accessibilityRole="header"
+              style={styles.titleText}>
+              {title}
+            </AppText>
+          </Cartouche>
+          <RoundButton
+            icon={settings.sound ? 'speakerOn' : 'speakerOff'}
+            label={t('settings.sound')}
+            onPress={() => updateSettings({ sound: !settings.sound })}
+            size={touch.min + 4}
+            testID="sound"
+          />
+        </View>
+        <View style={styles.status}>
+          <Stars count={potential} size={26} potential />
+          <View
+            style={styles.plate}
+            onLayout={(e) => setPlateW(e.nativeEvent.layout.width)}
+            accessible
+            accessibilityLabel={t('play.progress', { lit, total })}>
+            {plateW > 0 ? <LockPlate shapes={g.state.shapes} width={plateW} height={PLATE_H} /> : null}
+          </View>
+          <AppText variant="label" color="title" accessibilityLiveRegion="polite">
+            {t('play.progress', { lit, total })} · {t('play.steps', { count: g.state.step })}
+          </AppText>
+        </View>
+
+        {/* plateau */}
+        <GestureDetector gesture={gestures}>
+          <View
+            style={styles.board}
+            onLayout={(e) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+            accessible
+            accessibilityLabel={t('play.board')}
+            accessibilityActions={(['up', 'down', 'left', 'right'] as const).map((d) => ({
+              name: d,
+              label: t(`play.move.${d}`),
+            }))}
+            onAccessibilityAction={(e) => step(e.nativeEvent.actionName as Dir)}
+            testID="board">
+            {area.w > 0 ? (
+              <Board state={g.state} prev={g.prev} event={g.event} width={area.w} height={area.h} hint={g.hint} />
+            ) : null}
+          </View>
+        </GestureDetector>
+
+        {/* message */}
+        <Animated.View key={goal} entering={reduce ? undefined : FadeIn.duration(220)}>
+          <Cartouche height={touch.min + 4} style={styles.message}>
+            <AppText variant="label" align="center" numberOfLines={3} color={g.message === 'hurt' ? 'danger' : 'text'}>
+              {g.hintState === 'thinking' ? t('play.thinking') : g.hintState === 'none' ? t('play.noHint') : goal}
+            </AppText>
+          </Cartouche>
+        </Animated.View>
+
+        {settings.dpad ? <DPad onMove={step} /> : null}
+
+        {/* actions : touches en relief, même famille que la croix */}
+        <View style={styles.actions}>
+          <ActionKey
+            icon="undo"
+            label={t('play.undo')}
+            onPress={g.undo}
+            disabled={!g.canUndo}
+            tone="slate"
+            testID="undo"
+          />
+          {hasRefusers ? (
+            <ActionKey
+              icon="wait"
+              label={t('play.wait')}
+              onPress={() => g.move('wait')}
+              tone={g.hint === 'wait' ? 'teal' : 'slate'}
+              testID="wait"
+            />
+          ) : null}
+          {g.state.status === 'hurt' ? (
+            <ActionKey icon="restart" label={t('play.restart')} onPress={g.restart} tone="slate" testID="restart" />
+          ) : (
+            <ActionKey icon="hint" label={t('play.hint')} onPress={g.askHint} tone="teal" testID="hint" />
+          )}
+        </View>
+      </SafeAreaView>
+
+      {outcome ? (
+        <WinOverlay
+          level={level}
+          steps={outcome.steps}
+          stars={outcome.stars}
+          record={outcome.record}
+          revealedKey={outcome.revealedKey}
+          total={total}
+          onNext={
+            outcome.next
+              ? () => router.replace({ pathname: '/play/[id]', params: { id: outcome.next as string } })
+              : null
+          }
+          onAgain={() => {
+            setOutcome(null);
+            g.restart();
+          }}
+          onHome={() => router.dismissTo('/')}
+        />
+      ) : null}
+    </View>
+  );
+}
+
+function ActionKey({
+  icon,
+  label,
+  onPress,
+  disabled,
+  tone,
+  testID,
+}: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  tone: 'teal' | 'slate';
+  testID: string;
+}) {
+  return (
+    <PlateButton
+      tone={tone === 'teal' ? 'court' : 'sombre'}
+      height={touch.comfortable}
+      icon={icon}
+      text={label}
+      label={label}
+      onPress={onPress}
+      disabled={disabled}
+      testID={testID}
+      style={styles.actionKey}
+    />
+  );
+}
+
+function messageFor(ev: ReturnType<typeof useGame>['message'], t: (k: string) => string): string | null {
+  switch (ev) {
+    case 'hurt':
+      return t('play.hurt');
+    case 'door':
+      return t('play.doorClosed');
+    case 'link':
+      return t('play.linked');
+    default:
+      return null;
+  }
+}
+
+const PLATE_H = 52;
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.background },
+  safe: { flex: 1, paddingHorizontal: spacing.lg },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xl, padding: spacing.xxl },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },
+  titlePill: { flex: 1, alignItems: 'center', paddingHorizontal: spacing.xl },
+  titleText: { fontFamily: fonts.title },
+  status: { alignItems: 'center', gap: spacing.sm, marginTop: spacing.md },
+  plate: { alignSelf: 'stretch', height: PLATE_H },
+  board: { flex: 1, marginVertical: spacing.sm },
+  message: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: spacing.md,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
+  },
+  actionKey: { flex: 1, maxWidth: 190 },
+  actionLabel: { fontSize: 18, lineHeight: 24 },
+});

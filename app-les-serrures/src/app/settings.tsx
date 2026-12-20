@@ -1,0 +1,87 @@
+import Constants from 'expo-constants';
+import { useTranslation } from 'react-i18next';
+import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { AppText } from '@/components/ui/AppText';
+import { Pressy } from '@/components/ui/Pressy';
+import { resetProgress, updateSettings, useSettings, type Settings } from '@/state/store';
+import { colors, palette, radii, spacing, touch } from '@/theme';
+
+export default function SettingsSheet() {
+  const { t } = useTranslation();
+  const s = useSettings();
+  const row = (key: keyof Settings, label: string, hint?: string) => (
+    <View style={styles.row}>
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{label}</AppText>
+        {hint ? (
+          <AppText variant="caption" color="textMuted">
+            {hint}
+          </AppText>
+        ) : null}
+      </View>
+      <Switch
+        value={s[key]}
+        onValueChange={(v) => updateSettings({ [key]: v })}
+        trackColor={{ true: colors.primary, false: colors.border }}
+        thumbColor={palette.white}
+        accessibilityLabel={label}
+        testID={`switch-${key}`}
+      />
+    </View>
+  );
+  return (
+    <ScrollView contentContainerStyle={styles.content} style={styles.sheet}>
+      <AppText variant="title" color="title">
+        {t('settings.title')}
+      </AppText>
+      <View style={styles.group}>
+        {row('sound', t('settings.sound'), t('settings.soundHint'))}
+        <View style={styles.sep} />
+        {row('haptics', t('settings.haptics'))}
+        <View style={styles.sep} />
+        {row('dpad', t('settings.dpad'), t('settings.dpadHint'))}
+      </View>
+      <Pressy
+        style={styles.danger}
+        accessibilityRole="button"
+        onPress={() =>
+          Alert.alert(t('settings.reset'), t('settings.resetConfirm'), [
+            { text: t('settings.cancel'), style: 'cancel' },
+            { text: t('settings.resetDo'), style: 'destructive', onPress: resetProgress },
+          ])
+        }>
+        <AppText variant="bodyStrong" color="danger">
+          {t('settings.reset')}
+        </AppText>
+      </Pressy>
+      <AppText variant="caption" color="textMuted" align="center">
+        {t('settings.about')}
+      </AppText>
+      <AppText variant="caption" color="textFaint" align="center">
+        {t('settings.version', { v: Constants.expoConfig?.version ?? '1.0.0' })}
+      </AppText>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  sheet: { backgroundColor: colors.surface },
+  content: { padding: spacing.xl, gap: spacing.lg },
+  group: { borderRadius: radii.lg, backgroundColor: colors.surfaceRaised, paddingHorizontal: spacing.lg },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: touch.comfortable + 8,
+    gap: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  sep: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
+  flex: { flex: 1 },
+  danger: {
+    minHeight: touch.comfortable,
+    borderRadius: radii.lg,
+    backgroundColor: colors.surfaceRaised,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

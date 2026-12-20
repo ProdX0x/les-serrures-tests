@@ -1,0 +1,44 @@
+<!doctype html><html><head><style>html,body{margin:0;padding:0;background:transparent}svg{display:block}</style></head><body>
+<svg id="s" width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#15303F"/><stop offset="0.6" stop-color="#0A1720"/><stop offset="1" stop-color="#060E15"/></radialGradient>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA2A8"/><stop offset="0.5" stop-color="#5A636A"/><stop offset="1" stop-color="#2A3238"/></linearGradient>
+ <linearGradient id="woodL" x1="0" x2="1"><stop offset="0" stop-color="#3A2410"/><stop offset="0.6" stop-color="#6B4521"/><stop offset="1" stop-color="#A8743A"/></linearGradient>
+ <linearGradient id="woodR" x1="0" x2="1"><stop offset="0" stop-color="#A8743A"/><stop offset="0.4" stop-color="#6B4521"/><stop offset="1" stop-color="#3A2410"/></linearGradient>
+ <linearGradient id="slit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset="1" stop-color="#F0B54A"/></linearGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD580" stop-opacity="0.9"/><stop offset="1" stop-color="#F0B54A" stop-opacity="0"/></radialGradient>
+ <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+ <clipPath id="door"><path d="M332 860 V470 A180 180 0 0 1 692 470 V860 Z"/></clipPath>
+</defs>
+<g id="bgL"><rect width="1024" height="1024" fill="url(#bg)"/></g>
+<g id="fg">
+ <!-- halo -->
+ <circle cx="512" cy="560" r="330" fill="url(#glow)" opacity="0.55"/>
+ <!-- arc de pierre -->
+ <path d="M262 880 V470 A250 250 0 0 1 762 470 V880 H692 V470 A180 180 0 0 0 332 470 V880 Z" fill="url(#stone)"/>
+ <g stroke="#2A3238" stroke-width="6" opacity="0.8">
+  <line x1="262" y1="600" x2="332" y2="600"/><line x1="262" y1="740" x2="332" y2="740"/>
+  <line x1="692" y1="600" x2="762" y2="600"/><line x1="692" y1="740" x2="762" y2="740"/>
+  <line x1="290" y1="350" x2="350" y2="385"/><line x1="734" y1="350" x2="674" y2="385"/>
+  <line x1="390" y1="255" x2="420" y2="310"/><line x1="634" y1="255" x2="604" y2="310"/>
+  <line x1="512" y1="220" x2="512" y2="290"/>
+ </g>
+ <!-- battants entrouverts -->
+ <g clip-path="url(#door)">
+  <rect x="332" y="290" width="360" height="570" fill="#060E15"/>
+  <rect x="332" y="290" width="168" height="570" fill="url(#woodL)"/>
+  <rect x="524" y="290" width="168" height="570" fill="url(#woodR)"/>
+  <g fill="#D9A85E"><rect x="332" y="560" width="168" height="18"/><rect x="524" y="560" width="168" height="18"/><rect x="332" y="740" width="168" height="18"/><rect x="524" y="740" width="168" height="18"/></g>
+  <rect x="496" y="290" width="32" height="570" fill="#FFD580" filter="url(#blur)"/>
+  <rect x="500" y="290" width="24" height="570" fill="url(#slit)"/>
+ </g>
+ <path d="M332 860 V470 A180 180 0 0 1 692 470 V860" fill="none" stroke="#D9A85E" stroke-width="10"/>
+ <!-- serrure lumineuse -->
+ <circle cx="512" cy="520" r="58" fill="none" stroke="#FFD580" stroke-width="34" filter="url(#blur)" opacity="0.9"/>
+ <circle cx="512" cy="520" r="58" fill="#0A1720" stroke="#FFD580" stroke-width="16"/>
+ <circle cx="512" cy="508" r="14" fill="#FFD580"/><path d="M503 512 L497 552 H527 L521 512 Z" fill="#FFD580"/>
+ <!-- seuil -->
+ <rect x="232" y="870" width="560" height="26" rx="6" fill="#4A535A"/>
+</g>
+</svg></body></html>

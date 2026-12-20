@@ -1,0 +1,92 @@
+# Scénario principal : premier lancement, victoire garantie au niveau 1, porte ouverte, mondes, carnet, réglages.
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: '(fr)'
+      AppleLocale: fr_FR
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 01-accueil
+# Croix de direction activée pour un test déterministe (le glisser est testé à part)
+- tapOn:
+    id: settings
+- waitForAnimationToEnd
+- takeScreenshot: 02-reglages
+- tapOn:
+    id: switch-dpad
+- tapOn:
+    id: switch-sound
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: play
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- takeScreenshot: 03-plateau-depart
+# Un vrai glisser vers la droite : le cube avance d'une case
+- swipe:
+    start: 50%, 50%
+    end: 66%, 50%
+    duration: 400
+- tapOn:
+    id: dpad-right
+- takeScreenshot: 04-forme-allumee
+- tapOn:
+    id: dpad-down
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- extendedWaitUntil:
+    visible:
+      id: next
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 05-porte-ouverte
+- tapOn:
+    id: next
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- takeScreenshot: 06-niveau-2
+- tapOn:
+    id: hint
+- waitForAnimationToEnd
+- takeScreenshot: 07-indice
+- tapOn:
+    id: back
+- extendedWaitUntil:
+    visible:
+      id: worlds
+    timeout: 10000
+- tapOn:
+    id: worlds
+- waitForAnimationToEnd
+- takeScreenshot: 08-mondes
+- tapOn:
+    id: back
+- tapOn:
+    id: journal
+- waitForAnimationToEnd
+- takeScreenshot: 09-carnet
+- tapOn:
+    id: back
+- tapOn:
+    id: daily
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- takeScreenshot: 10-porte-du-jour

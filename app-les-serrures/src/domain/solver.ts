@@ -1,0 +1,44 @@
+import { ALL_MOVES, applyMove, cloneState, type GameState, type Move, refuseModulo, stateKey } from './engine';
+
+export interface SolveResult {
+  /** Plus court chemin vers la victoire, ou null si aucun (dans la limite d'états). */
+  path: Move[] | null;
+  /** Nombre d'états explorés. */
+  explored: number;
+  /** La limite d'états a été atteinte avant de conclure. */
+  truncated: boolean;
+}
+
+/**
+ * Recherche en largeur du plus court chemin depuis un état donné.
+ * Les états « blessé » et les gestes sans effet sont écartés.
+ */
+export function solve(start: GameState, limit = 400_000): SolveResult {
+  if (start.status === 'win') return { path: [], explored: 0, truncated: false };
+  if (start.status !== 'play') return { path: null, explored: 0, truncated: false };
+  const mod = refuseModulo(start);
+  const states: GameState[] = [cloneState(start)];
+  const parent: number[] = [-1];
+  const via: (Move | null)[] = [null];
+  const seen = new Map<string, number>([[stateKey(start, mod), 0]]);
+  for (let q = 0; q < states.length; q++) {
+    for (const m of ALL_MOVES) {
+      const next = cloneState(states[q]);
+      const ev = applyMove(next, m);
+      if (ev === 'blocked' || ev === 'door' || ev === 'hurt') continue;
+      if (next.status === 'win') {
+        const path: Move[] = [m];
+        for (let i = q; i > 0; i = parent[i]) path.unshift(via[i] as Move);
+        return { path, explored: states.length, truncated: false };
+      }
+      const k = stateKey(next, mod);
+      if (seen.has(k)) continue;
+      if (states.length >= limit) return { path: null, explored: states.length, truncated: true };
+      seen.set(k, states.length);
+      states.push(next);
+      parent.push(q);
+      via.push(m);
+    }
+  }
+  return { path: null, explored: states.length, truncated: false };
+}

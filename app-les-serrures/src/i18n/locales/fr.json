@@ -1,0 +1,128 @@
+{
+  "app": { "name": "Les Serrures", "tagline": "Chaque porte cache une règle" },
+  "home": {
+    "play": "Jouer",
+    "continue": "Continuer",
+    "summary": "{{worlds}} mondes · {{levels}} portes",
+    "daily": "Porte du jour",
+    "dailyDone": "Porte du jour ouverte",
+    "streak_one": "{{count}} jour de suite",
+    "streak_other": "{{count}} jours de suite",
+    "worlds": "Mondes",
+    "journal": "Carnet des clés",
+    "settings": "Réglages"
+  },
+  "worlds": {
+    "title": "Mondes",
+    "world": "Monde {{n}}",
+    "stars": "{{got}} / {{max}}",
+    "locked": "Ouvrez 4 portes du monde précédent",
+    "level": "Porte {{n}}",
+    "levelLocked": "Porte {{n}}, fermée",
+    "levelStars": "Porte {{n}}, {{count}} étoiles sur 3"
+  },
+  "world": {
+    "1": {
+      "name": "Allumer",
+      "goal": "Allume toutes les formes, puis va à la porte.",
+      "first": "Glisse le doigt vers la forme pour l'allumer."
+    },
+    "2": {
+      "name": "Respecter",
+      "goal": "Une forme cerclée de rouge refuse d'être touchée. Attends qu'elle change d'avis.",
+      "first": "Touche « Attendre » pour laisser passer un pas."
+    },
+    "3": {
+      "name": "Relier",
+      "goal": "Pousse une forme allumée contre une autre : reliées, elles brillent pour toujours.",
+      "first": "Allume une forme, puis avance contre elle pour la pousser."
+    },
+    "4": {
+      "name": "Ancrer",
+      "goal": "Ce qui est relié ne bouge plus. Choisis bien l'endroit.",
+      "first": "Avant de relier, regarde où tu pourras encore passer."
+    },
+    "5": { "name": "Toutes ensemble", "goal": "Toutes les règles à la fois.", "first": "Observe avant le premier pas." }
+  },
+  "key": {
+    "1": {
+      "title": "Toutes les serrures en même temps",
+      "text": "La porte de l'esprit a plusieurs serrures. Si l'on n'entretient pas la première, elle se referme pendant qu'on ouvre la suivante."
+    },
+    "2": {
+      "title": "Ne pas forcer",
+      "text": "« Si tu as envie de faire quelque chose, regarde d'abord si cela ne fait de mal à personne. » Personne n'ouvre la porte d'un autre à sa place."
+    },
+    "3": {
+      "title": "Plusieurs esprits",
+      "text": "« Le pouvoir d'un cerveau est grand, mais le pouvoir de plusieurs cerveaux est infini. » Seule, une lumière s'éteint ; reliées, elles tiennent."
+    },
+    "4": {
+      "title": "Chaque geste a une suite",
+      "text": "On est jugé sur l'ensemble de sa vie, pas sur un instant. Regarde où mène un acte avant de le faire."
+    },
+    "5": {
+      "title": "Les clés s'ouvrent ensemble",
+      "text": "Une seule clé ne suffit pas : toutes les serrures s'ouvrent ensemble, en tenant compte de chacune."
+    }
+  },
+  "play": {
+    "title": "Monde {{world}} · Porte {{n}}",
+    "dailyTitle": "Porte du jour",
+    "progress": "{{lit}} / {{total}} serrures",
+    "steps_one": "{{count}} pas",
+    "steps_other": "{{count}} pas",
+    "best": "Record : {{min}} pas",
+    "undo": "Annuler",
+    "hint": "Indice",
+    "wait": "Attendre",
+    "restart": "Recommencer",
+    "back": "Retour",
+    "thinking": "Je cherche…",
+    "noHint": "Plus de chemin d'ici : annule ou recommence.",
+    "hurt": "Cette forme refusait. Annule ce pas.",
+    "doorClosed": "Toutes les formes doivent briller en même temps.",
+    "linked": "Reliées : elles ne s'éteindront plus.",
+    "refuse": "refuse",
+    "board": "Plateau. Glisse dans une direction pour avancer.",
+    "move": { "up": "Haut", "down": "Bas", "left": "Gauche", "right": "Droite" }
+  },
+  "win": {
+    "title": "Porte ouverte !",
+    "steps_one": "{{count}} pas",
+    "steps_other": "{{count}} pas",
+    "recordEqual": "Chemin parfait",
+    "recordNew": "Nouveau record personnel",
+    "recordHint": "Record possible : {{min}} pas",
+    "next": "Porte suivante",
+    "again": "Rejouer",
+    "home": "Accueil",
+    "keyFound": "Clé trouvée",
+    "allDone": "Toutes les portes sont ouvertes."
+  },
+  "journal": {
+    "title": "Carnet des clés",
+    "empty": "Ouvre ta première porte pour trouver une clé.",
+    "locked": "Clé encore cachée"
+  },
+  "settings": {
+    "title": "Réglages",
+    "sound": "Son",
+    "soundHint": "Des sons doux, coupés au départ.",
+    "haptics": "Vibrations",
+    "dpad": "Croix de direction",
+    "dpadHint": "En plus du glisser sur le plateau.",
+    "reset": "Effacer la progression",
+    "resetConfirm": "Toutes les étoiles et les clés seront effacées.",
+    "resetDo": "Effacer",
+    "cancel": "Annuler",
+    "about": "Sans pub, sans compte, sans connexion. Rien ne quitte ton téléphone.",
+    "version": "Version {{v}}"
+  },
+  "error": {
+    "title": "Un souci est survenu",
+    "body": "Ta progression est en sécurité.",
+    "retry": "Réessayer",
+    "notFound": "Cette porte n'existe pas."
+  }
+}
