@@ -29,7 +29,11 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <Stack
         screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.nuit }, animation: 'fade' }}
-      />
+      >
+        {/* Sur l'écran de jeu, glisser le doigt sert aux anneaux : pas de geste « retour » d'iOS
+            (sinon l'écran entier suit le doigt vers la droite). Le bouton ← reste là pour revenir. */}
+        <Stack.Screen name="porte/[id]" options={{ gestureEnabled: false, fullScreenGestureEnabled: false }} />
+      </Stack>
     </>
   );
 }

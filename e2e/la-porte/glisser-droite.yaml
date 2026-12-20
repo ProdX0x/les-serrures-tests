@@ -1,0 +1,37 @@
+appId: com.stevesaul.laporte
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- tapOn:
+    id: "entrer"
+- extendedWaitUntil:
+    visible:
+      id: "anneau-0"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte1-avant
+# Glisser vers la droite depuis le milieu (hors anneau), puis depuis le bord gauche
+- swipe:
+    start: 30%, 86%
+    end: 95%, 86%
+    duration: 900
+- waitForAnimationToEnd
+- takeScreenshot: porte1-apres-glisser-milieu
+- assertVisible:
+    id: "anneau-0"
+- assertNotVisible:
+    id: "entrer"
+- swipe:
+    start: 1%, 60%
+    end: 90%, 60%
+    duration: 900
+- waitForAnimationToEnd
+- takeScreenshot: porte1-apres-glisser-bord
+- assertVisible:
+    id: "anneau-0"
+- assertNotVisible:
+    id: "entrer"
