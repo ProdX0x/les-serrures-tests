@@ -1,5 +1,12 @@
 # Versions
 
+## v1.0.1 (20/12, envoyée sur TestFlight avec l'accord de Stéphane)
+
+- Choc : le plateau ne tremble plus ; élan du cube, seule la pièce touchée (mur, forme, porte) tremble ; vibration gardée ; Reduce Motion = éclat doré.
+- Impasse signalée après chaque geste (solveur en arrière-plan, plafond 60 000 états) : message rouge, Annuler illuminé, Recommencer, son et vibration distincts ; le geste reste permis.
+- Carnet des souvenirs (remplace le carnet des clés) : par monde « Ce que j'ai appris » (règle + mini-animation) et « La clé » ; page écrite à la 1re utilisation réelle de la règle ; icône livre sur le plateau qui ouvre le carnet en volet.
+- Porte refusée : les serrures éteintes clignotent.
+
 ## v1.0.0 (en cours, non publiée)
 
 - Première version de l'app mobile : 5 mondes, 32 portes, Porte du jour, carnet des clés.
