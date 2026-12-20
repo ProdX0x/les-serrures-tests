@@ -1,0 +1,37 @@
+appId: com.stevesaul.laporte
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 20000
+- openLink: "laporte://porte/1"
+- runFlow:
+    when:
+      visible: "Ouvrir"
+    commands:
+      - tapOn: "Ouvrir"
+- extendedWaitUntil:
+    visible:
+      id: "anneau-0"
+    timeout: 10000
+- startRecording:
+    path: ouverture-battants
+    optional: true
+- openLink: "laporte://ouverte/2?g=5"
+- runFlow:
+    when:
+      visible: "Ouvrir"
+    commands:
+      - tapOn: "Ouvrir"
+- takeScreenshot: 01-debut
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 15000
+- takeScreenshot: 02-mi-course
+- waitForAnimationToEnd
+- stopRecording:
+    optional: true
+- takeScreenshot: 03-porte-ouverte
