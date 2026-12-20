@@ -14,6 +14,18 @@ export interface SolveResult {
  * Les états « blessé » et les gestes sans effet sont écartés.
  */
 export function solve(start: GameState, limit = 400_000): SolveResult {
+  const it = solveSteps(start, limit, Infinity);
+  for (;;) {
+    const r = it.next();
+    if (r.done) return r.value;
+  }
+}
+
+/**
+ * Même recherche, découpée en tranches : le générateur rend la main tous les `slice` états
+ * explorés, pour que l'écran reste fluide pendant un long calcul.
+ */
+export function* solveSteps(start: GameState, limit = 400_000, slice = 2_000): Generator<void, SolveResult, void> {
   if (start.status === 'win') return { path: [], explored: 0, truncated: false };
   if (start.status !== 'play') return { path: null, explored: 0, truncated: false };
   const mod = refuseModulo(start);
@@ -22,6 +34,7 @@ export function solve(start: GameState, limit = 400_000): SolveResult {
   const via: (Move | null)[] = [null];
   const seen = new Map<string, number>([[stateKey(start, mod), 0]]);
   for (let q = 0; q < states.length; q++) {
+    if (q > 0 && q % slice === 0) yield;
     for (const m of ALL_MOVES) {
       const next = cloneState(states[q]);
       const ev = applyMove(next, m);

@@ -133,5 +133,13 @@ const sounds: Record<string, Float32Array> = {};
   [523.3, 659.3, 784, 1046.5].forEach((f, i) => bell(o, f, 0.25 + i * 0.13, 0.5, 1.8));
   sounds.win = normalize(o, 0.6);
 }
+{
+  // impasse : deux cloches graves qui descendent, distinctes du choc contre un mur
+  const o = buf(1.6);
+  thud(o, 0, 0.6, 0.2, 0.04, 60);
+  bell(o, 196, 0.02, 0.5, 1.2);
+  bell(o, 146.8, 0.32, 0.6, 1.4);
+  sounds.dead = normalize(o, 0.4);
+}
 for (const [k, v] of Object.entries(sounds)) writeFileSync(`assets/sounds/${k}.wav`, wav(v));
 console.log(Object.keys(sounds).join(', '));

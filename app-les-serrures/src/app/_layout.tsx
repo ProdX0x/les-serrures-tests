@@ -38,6 +38,16 @@ export default function RootLayout() {
         <Stack.Screen name="worlds" options={{ animation: 'default' }} />
         <Stack.Screen name="journal" options={{ animation: 'default' }} />
         <Stack.Screen
+          name="memories"
+          options={{
+            presentation: 'formSheet',
+            sheetAllowedDetents: [0.75, 1],
+            sheetGrabberVisible: true,
+            sheetCornerRadius: 28,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        />
+        <Stack.Screen
           name="settings"
           options={{
             presentation: 'formSheet',

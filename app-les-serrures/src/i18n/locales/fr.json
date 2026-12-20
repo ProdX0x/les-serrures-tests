@@ -1,5 +1,8 @@
 {
-  "app": { "name": "Les Serrures", "tagline": "Chaque porte cache une règle" },
+  "app": {
+    "name": "Les Serrures",
+    "tagline": "Chaque porte cache une règle"
+  },
   "home": {
     "play": "Jouer",
     "continue": "Continuer",
@@ -9,7 +12,7 @@
     "streak_one": "{{count}} jour de suite",
     "streak_other": "{{count}} jours de suite",
     "worlds": "Mondes",
-    "journal": "Carnet des clés",
+    "journal": "Souvenirs",
     "settings": "Réglages"
   },
   "worlds": {
@@ -42,7 +45,11 @@
       "goal": "Ce qui est relié ne bouge plus. Choisis bien l'endroit.",
       "first": "Avant de relier, regarde où tu pourras encore passer."
     },
-    "5": { "name": "Toutes ensemble", "goal": "Toutes les règles à la fois.", "first": "Observe avant le premier pas." }
+    "5": {
+      "name": "Toutes ensemble",
+      "goal": "Toutes les règles à la fois.",
+      "first": "Observe avant le premier pas."
+    }
   },
   "key": {
     "1": {
@@ -85,7 +92,14 @@
     "linked": "Reliées : elles ne s'éteindront plus.",
     "refuse": "refuse",
     "board": "Plateau. Glisse dans une direction pour avancer.",
-    "move": { "up": "Haut", "down": "Bas", "left": "Gauche", "right": "Droite" }
+    "move": {
+      "up": "Haut",
+      "down": "Bas",
+      "left": "Gauche",
+      "right": "Droite"
+    },
+    "dead": "Impasse : la porte ne peut plus être atteinte. Annule ou recommence.",
+    "memory": "Nouveau souvenir dans le carnet."
   },
   "win": {
     "title": "Porte ouverte !",
@@ -101,7 +115,7 @@
     "allDone": "Toutes les portes sont ouvertes."
   },
   "journal": {
-    "title": "Carnet des clés",
+    "title": "Carnet des souvenirs",
     "empty": "Ouvre ta première porte pour trouver une clé.",
     "locked": "Clé encore cachée"
   },
@@ -124,5 +138,21 @@
     "body": "Ta progression est en sécurité.",
     "retry": "Réessayer",
     "notFound": "Cette porte n'existe pas."
+  },
+  "memories": {
+    "open": "Carnet des souvenirs",
+    "title": "Carnet des souvenirs",
+    "learned": "Ce que j'ai appris",
+    "key": "La clé",
+    "veiled": "Pas encore vécu. Continue à jouer.",
+    "empty": "Joue ta première porte : ce que tu comprends s'écrit ici.",
+    "close": "Fermer"
+  },
+  "rule": {
+    "1": "Avance contre une forme pour l'allumer. Elle s'éteint au bout de quelques pas : l'anneau doré montre le temps qui lui reste. La porte s'ouvre quand toutes brillent en même temps.",
+    "2": "Une forme cerclée de rouge refuse d'être touchée. Les points sous elle comptent les pas avant qu'elle change d'avis. « Attendre » laisse passer un pas sans bouger.",
+    "3": "Pousse une forme allumée contre une autre forme allumée : reliées par un fil de lumière, elles brillent pour toujours.",
+    "4": "Une forme reliée ne bouge plus jamais. Avant de relier, vérifie que le chemin vers la porte reste libre.",
+    "5": "Allumer, respecter, relier, ancrer : tout compte à la fois. Observe avant le premier pas."
   }
 }

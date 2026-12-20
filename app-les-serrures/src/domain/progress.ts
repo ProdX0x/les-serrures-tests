@@ -12,6 +12,8 @@ export interface Progress {
   levels: Record<string, LevelRecord>;
   /** Mondes dont la clé a déjà été révélée (carnet). */
   keys: number[];
+  /** Mondes dont la règle a été comprise en jouant (carnet des souvenirs). */
+  rules: number[];
   daily: { done: string[]; streak: number; lastDate: string | null };
 }
 
@@ -19,6 +21,7 @@ export const EMPTY_PROGRESS: Progress = {
   version: 1,
   levels: {},
   keys: [],
+  rules: [],
   daily: { done: [], streak: 0, lastDate: null },
 };
 
@@ -118,12 +121,23 @@ export function migrateProgress(raw: unknown): Progress {
     version: 1,
     levels: r.levels && typeof r.levels === 'object' ? r.levels : {},
     keys: Array.isArray(r.keys) ? r.keys.filter((k) => typeof k === 'number') : [],
+    rules: Array.isArray(r.rules) ? r.rules.filter((k) => typeof k === 'number') : [],
     daily: {
       done: Array.isArray(r.daily?.done) ? r.daily.done : [],
       streak: typeof r.daily?.streak === 'number' ? r.daily.streak : 0,
       lastDate: typeof r.daily?.lastDate === 'string' ? r.daily.lastDate : null,
     },
   };
+}
+
+/**
+ * Note une règle comprise. Renvoie la même progression si elle était déjà connue.
+ * Une victoire dans un monde vaut compréhension de ses règles et de celles d'avant.
+ */
+export function learnRules(p: Progress, worlds: readonly number[]): Progress {
+  const add = worlds.filter((w) => w >= 1 && !p.rules.includes(w));
+  if (!add.length) return p;
+  return { ...p, rules: [...p.rules, ...add].sort((a, b) => a - b) };
 }
 
 export function localDateString(d: Date): string {

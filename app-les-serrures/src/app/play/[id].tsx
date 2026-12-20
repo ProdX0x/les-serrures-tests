@@ -19,7 +19,7 @@ import { RoundButton } from '@/components/ui/RoundButton';
 import { Stars } from '@/components/ui/Stars';
 import { getLevel, LEVELS } from '@/data';
 import { litCount, starsFor, type Dir, type LevelData } from '@/domain/engine';
-import { levelAfter, recordDaily, recordWin, type WinOutcome } from '@/domain/progress';
+import { learnRules, levelAfter, recordDaily, recordWin, type WinOutcome } from '@/domain/progress';
 import { getProgress, setProgress, updateSettings, useSettings } from '@/state/store';
 import { useGame } from '@/state/useGame';
 import { colors, fonts, spacing, touch } from '@/theme';
@@ -68,6 +68,11 @@ function Game({ level }: { level: LevelData }) {
     const res = recordWin(p, level, g.state.step);
     p = res.progress;
     if (isDaily) p = recordDaily(p, level.id.slice(6));
+    else
+      p = learnRules(
+        p,
+        Array.from({ length: level.world }, (_, i) => i + 1),
+      );
     setProgress(p);
     const next = isDaily ? null : levelAfter(LEVELS, p, level.id);
     const timer = setTimeout(() => setOutcome({ ...res, steps: g.state.step, next }), reduce ? 0 : 450);
@@ -79,6 +84,9 @@ function Game({ level }: { level: LevelData }) {
   useEffect(() => {
     if (message) AccessibilityInfo.announceForAccessibility(message);
   }, [message, g.event.nonce]);
+  useEffect(() => {
+    if (g.dead) AccessibilityInfo.announceForAccessibility(t('play.dead'));
+  }, [g.dead, t]);
 
   // Gestes : glisser pour avancer (un pas par case parcourue), toucher une case voisine.
   const origin = useRef({ x: 0, y: 0 });
@@ -129,8 +137,12 @@ function Game({ level }: { level: LevelData }) {
   const total = g.state.shapes.length;
   const potential = starsFor(level.min, Math.max(g.state.step, level.min));
   const title = isDaily ? t('play.dailyTitle') : t('play.title', { world: level.world, n });
-  const goal =
-    message ?? (g.state.step === 0 && firstOfWorld ? t(`world.${level.world}.first`) : t(`world.${level.world}.goal`));
+  const goal = g.dead
+    ? t('play.dead')
+    : g.memory
+      ? t('play.memory')
+      : (message ??
+        (g.state.step === 0 && firstOfWorld ? t(`world.${level.world}.first`) : t(`world.${level.world}.goal`)));
 
   return (
     <View style={styles.root}>
@@ -157,6 +169,13 @@ function Game({ level }: { level: LevelData }) {
             </AppText>
           </Cartouche>
           <RoundButton
+            icon="book"
+            label={t('memories.open')}
+            onPress={() => router.push('/memories')}
+            size={touch.min + 4}
+            testID="memories"
+          />
+          <RoundButton
             icon={settings.sound ? 'speakerOn' : 'speakerOff'}
             label={t('settings.sound')}
             onPress={() => updateSettings({ sound: !settings.sound })}
@@ -171,7 +190,14 @@ function Game({ level }: { level: LevelData }) {
             onLayout={(e) => setPlateW(e.nativeEvent.layout.width)}
             accessible
             accessibilityLabel={t('play.progress', { lit, total })}>
-            {plateW > 0 ? <LockPlate shapes={g.state.shapes} width={plateW} height={PLATE_H} /> : null}
+            {plateW > 0 ? (
+              <LockPlate
+                shapes={g.state.shapes}
+                width={plateW}
+                height={PLATE_H}
+                blink={g.event.kind === 'door' ? g.event.nonce : 0}
+              />
+            ) : null}
           </View>
           <AppText variant="label" color="title" accessibilityLiveRegion="polite">
             {t('play.progress', { lit, total })} · {t('play.steps', { count: g.state.step })}
@@ -200,7 +226,11 @@ function Game({ level }: { level: LevelData }) {
         {/* message */}
         <Animated.View key={goal} entering={reduce ? undefined : FadeIn.duration(220)}>
           <Cartouche height={touch.min + 4} style={styles.message}>
-            <AppText variant="label" align="center" numberOfLines={3} color={g.message === 'hurt' ? 'danger' : 'text'}>
+            <AppText
+              variant="label"
+              align="center"
+              numberOfLines={3}
+              color={g.message === 'hurt' || g.dead ? 'danger' : 'text'}>
               {g.hintState === 'thinking' ? t('play.thinking') : g.hintState === 'none' ? t('play.noHint') : goal}
             </AppText>
           </Cartouche>
@@ -215,7 +245,7 @@ function Game({ level }: { level: LevelData }) {
             label={t('play.undo')}
             onPress={g.undo}
             disabled={!g.canUndo}
-            tone="slate"
+            tone={g.dead ? 'teal' : 'slate'}
             testID="undo"
           />
           {hasRefusers ? (
@@ -227,7 +257,7 @@ function Game({ level }: { level: LevelData }) {
               testID="wait"
             />
           ) : null}
-          {g.state.status === 'hurt' ? (
+          {g.state.status === 'hurt' || g.dead ? (
             <ActionKey icon="restart" label={t('play.restart')} onPress={g.restart} tone="slate" testID="restart" />
           ) : (
             <ActionKey icon="hint" label={t('play.hint')} onPress={g.askHint} tone="teal" testID="hint" />

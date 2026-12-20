@@ -1,0 +1,81 @@
+# Lot 1.0.1 : choc localisé (vidéo), porte qui refuse, souvenir écrit, carnet en volet.
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: '(fr)'
+      AppleLocale: fr_FR
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 01-accueil
+- tapOn:
+    id: settings
+- tapOn:
+    id: switch-dpad
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: play
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- waitForAnimationToEnd
+- startRecording: choc-et-porte
+# le cube bute contre le bord du plateau : seul le cube fait un petit élan
+- tapOn:
+    id: dpad-up
+- extendedWaitUntil:
+    visible:
+      id: pause
+    timeout: 700
+    optional: true
+- tapOn:
+    id: dpad-left
+- extendedWaitUntil:
+    visible:
+      id: pause
+    timeout: 700
+    optional: true
+# vers la porte sans avoir allumé la forme : la porte tremble, la serrure éteinte clignote
+- tapOn:
+    id: dpad-down
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- tapOn:
+    id: dpad-right
+- takeScreenshot: 02-porte-refusee
+- extendedWaitUntil:
+    visible:
+      id: pause
+    timeout: 1000
+    optional: true
+- stopRecording
+# première forme allumée : la règle « Allumer » s'écrit dans le carnet
+- tapOn:
+    id: dpad-up
+- tapOn:
+    id: dpad-left
+- waitForAnimationToEnd
+- takeScreenshot: 03-souvenir-ecrit
+- tapOn:
+    id: memories
+- waitForAnimationToEnd
+- startRecording: carnet-volet
+- takeScreenshot: 04-carnet-volet
+- extendedWaitUntil:
+    visible:
+      id: pause
+    timeout: 3000
+    optional: true
+- stopRecording
+- takeScreenshot: 05-carnet-volet-suite

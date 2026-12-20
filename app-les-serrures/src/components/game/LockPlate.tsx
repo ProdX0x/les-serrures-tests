@@ -1,5 +1,6 @@
 import { BlurMask, Canvas, Group, LinearGradient, Path, RoundedRect, vec } from '@shopify/react-native-skia';
-import { memo, useMemo } from 'react';
+import { memo, useEffect, useMemo } from 'react';
+import { useDerivedValue, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { isLit, type Shape } from '@/domain/engine';
 import { colors, palette } from '@/theme';
 import { shapeKind, shapePath } from './geometry';
@@ -8,7 +9,30 @@ import { shapeKind, shapePath } from './geometry';
  * La plaque de la porte : une serrure par forme du plateau.
  * Chaque forme allumée sur le plateau allume sa serrure ici, pour relier le geste au but.
  */
-function LockPlateImpl({ shapes, width, height }: { shapes: Shape[]; width: number; height: number }) {
+function LockPlateImpl({
+  shapes,
+  width,
+  height,
+  blink = 0,
+}: {
+  shapes: Shape[];
+  width: number;
+  height: number;
+  /** Change de valeur quand la porte refuse : les serrures encore éteintes clignotent. */
+  blink?: number;
+}) {
+  const b = useSharedValue(0);
+  useEffect(() => {
+    if (!blink) return;
+    b.value = withSequence(
+      withTiming(1, { duration: 120 }),
+      withTiming(0, { duration: 160 }),
+      withTiming(1, { duration: 120 }),
+      withTiming(0, { duration: 220 }),
+    );
+  }, [blink, b]);
+  const offOpacity = useDerivedValue(() => 0.5 + b.value * 0.5);
+  const blinkOn = useDerivedValue(() => b.value * 0.8);
   const n = shapes.length;
   const slot = Math.min(height * 0.9, (width * 0.8) / Math.max(n, 1));
   const pw = slot * n + slot * 0.6;
@@ -48,8 +72,18 @@ function LockPlateImpl({ shapes, width, height }: { shapes: Shape[]; width: numb
               style="stroke"
               strokeWidth={Math.max(2, r * 0.22)}
               strokeJoin="round"
-              opacity={lit ? 1 : 0.5}
+              opacity={lit ? 1 : offOpacity}
             />
+            {lit ? null : (
+              <Path
+                path={paths[i]}
+                color={colors.shapeOn}
+                style="stroke"
+                strokeWidth={Math.max(2, r * 0.22)}
+                strokeJoin="round"
+                opacity={blinkOn}
+              />
+            )}
           </Group>
         );
       })}

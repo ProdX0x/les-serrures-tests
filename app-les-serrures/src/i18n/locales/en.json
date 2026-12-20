@@ -1,5 +1,8 @@
 {
-  "app": { "name": "The Locks", "tagline": "Every door hides a rule" },
+  "app": {
+    "name": "The Locks",
+    "tagline": "Every door hides a rule"
+  },
   "home": {
     "play": "Play",
     "continue": "Continue",
@@ -9,7 +12,7 @@
     "streak_one": "{{count}} day in a row",
     "streak_other": "{{count}} days in a row",
     "worlds": "Worlds",
-    "journal": "Book of keys",
+    "journal": "Memories",
     "settings": "Settings"
   },
   "worlds": {
@@ -42,7 +45,11 @@
       "goal": "What is linked never moves again. Choose the spot well.",
       "first": "Before linking, check where you can still go."
     },
-    "5": { "name": "All together", "goal": "Every rule at once.", "first": "Look before your first step." }
+    "5": {
+      "name": "All together",
+      "goal": "Every rule at once.",
+      "first": "Look before your first step."
+    }
   },
   "key": {
     "1": {
@@ -85,7 +92,14 @@
     "linked": "Linked: they will never fade.",
     "refuse": "refuses",
     "board": "Board. Swipe in a direction to move.",
-    "move": { "up": "Up", "down": "Down", "left": "Left", "right": "Right" }
+    "move": {
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right"
+    },
+    "dead": "Dead end: the door can no longer be reached. Undo or start over.",
+    "memory": "New memory in the notebook."
   },
   "win": {
     "title": "Door open!",
@@ -101,7 +115,7 @@
     "allDone": "Every door is open."
   },
   "journal": {
-    "title": "Book of keys",
+    "title": "Notebook of memories",
     "empty": "Open your first door to find a key.",
     "locked": "Key still hidden"
   },
@@ -124,5 +138,21 @@
     "body": "Your progress is safe.",
     "retry": "Try again",
     "notFound": "This door doesn't exist."
+  },
+  "memories": {
+    "open": "Notebook of memories",
+    "title": "Notebook of memories",
+    "learned": "What I learned",
+    "key": "The key",
+    "veiled": "Not lived yet. Keep playing.",
+    "empty": "Play your first door: what you understand is written here.",
+    "close": "Close"
+  },
+  "rule": {
+    "1": "Walk into a shape to light it. It fades after a few steps: the golden ring shows the time it has left. The door opens when all of them shine at once.",
+    "2": "A shape circled in red refuses to be touched. The dots below it count the steps before it changes its mind. “Wait” lets one step pass without moving.",
+    "3": "Push a lit shape against another lit shape: joined by a thread of light, they shine forever.",
+    "4": "A linked shape never moves again. Before linking, check that the way to the door stays clear.",
+    "5": "Light, respect, link, anchor: everything counts at once. Look before your first step."
   }
 }

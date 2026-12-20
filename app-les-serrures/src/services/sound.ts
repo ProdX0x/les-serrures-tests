@@ -10,6 +10,7 @@ const SOURCES = {
   tap: require('@/assets/sounds/tap.wav'),
   wait: require('@/assets/sounds/wait.wav'),
   win: require('@/assets/sounds/win.wav'),
+  dead: require('@/assets/sounds/dead.wav'),
 } as const;
 
 export type SoundName = keyof typeof SOURCES;

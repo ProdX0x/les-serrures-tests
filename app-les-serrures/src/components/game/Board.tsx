@@ -33,6 +33,7 @@ import {
   isLit,
   refuses,
   stepsUntilMoodChange,
+  type Dir,
   type GameState,
   type Move,
   type MoveEvent,
@@ -48,6 +49,31 @@ export interface BoardEvent {
   nonce: number;
   /** Forme concernée (allumée, poussée, blessée), ou -1. */
   shape: number;
+  /** Direction du geste (null pour « attendre » ou une annulation). */
+  dir: Dir | null;
+}
+
+/** Ce que le cube a heurté, pour ne faire trembler que cette pièce. */
+type Knock =
+  | { kind: 'wall'; x: number; y: number }
+  | { kind: 'shape'; index: number }
+  | { kind: 'door' }
+  | { kind: 'edge' }
+  | null;
+
+const DIR_VEC: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+
+function knockOf(state: GameState, event: BoardEvent): Knock {
+  if (event.kind === 'door') return { kind: 'door' };
+  if (event.kind === 'hurt') return event.shape >= 0 ? { kind: 'shape', index: event.shape } : null;
+  if (event.kind !== 'blocked' || !event.dir) return null;
+  if (event.shape >= 0) return { kind: 'shape', index: event.shape };
+  const [dx, dy] = DIR_VEC[event.dir];
+  const x = state.cube[0] + dx;
+  const y = state.cube[1] + dy;
+  if (x < 0 || y < 0 || x >= state.w || y >= state.h) return { kind: 'edge' };
+  if (state.walls[y]?.[x]) return { kind: 'wall', x, y };
+  return { kind: 'edge' };
 }
 
 interface Props {
@@ -66,12 +92,21 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
   // t : progression de l'animation du dernier geste (0 → 1)
   const t = useSharedValue(1);
   const pulse = useSharedValue(0);
-  const shake = useSharedValue(0);
+  // tremblement de la seule pièce heurtée, élan du cube vers l'obstacle, éclat si « Réduire les animations »
+  const knock = useSharedValue(0);
+  const bump = useSharedValue(0);
+  const flash = useSharedValue(0);
   const breathe = useSharedValue(0);
+
+  const hit = useMemo(() => knockOf(state, event), [event.nonce]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (reduce) {
       t.value = 1;
+      if (hit) {
+        flash.value = 1;
+        flash.value = withTiming(0, { duration: motion.normal + 200 });
+      }
       return;
     }
     t.value = 0;
@@ -80,15 +115,21 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
       pulse.value = 0;
       pulse.value = withTiming(1, { duration: motion.normal + 120, easing: Easing.out(Easing.quad) });
     }
-    if (event.kind === 'blocked' || event.kind === 'door' || event.kind === 'hurt') {
-      shake.value = withSequence(
+    if (hit) {
+      knock.value = withSequence(
         withTiming(1, { duration: 40 }),
         withTiming(-1, { duration: 60 }),
         withTiming(0.5, { duration: 50 }),
         withTiming(0, { duration: 50 }),
       );
+      if (event.dir && event.kind !== 'hurt') {
+        bump.value = withSequence(
+          withTiming(1, { duration: 70, easing: Easing.out(Easing.quad) }),
+          withTiming(0, { duration: 130, easing: Easing.inOut(Easing.quad) }),
+        );
+      }
     }
-  }, [event.nonce, event.kind, reduce, t, pulse, shake]);
+  }, [event.nonce, event.kind, event.dir, hit, reduce, t, pulse, knock, bump, flash]);
 
   useEffect(() => {
     if (reduce) return;
@@ -100,7 +141,19 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
 
   const doorOpenable = allLit(state);
   const cubeFrom = prev && prev.status !== 'hurt' ? prev.cube : state.cube;
-  const shakeX = useDerivedValue(() => [{ translateX: shake.value * cell * 0.08 }]);
+  const knockX = useDerivedValue(() => [{ translateX: knock.value * cell * 0.07 }]);
+  const still: { translateX: number }[] = [{ translateX: 0 }];
+  const bumpVec: [number, number] = event.dir && event.kind !== 'hurt' && hit ? DIR_VEC[event.dir] : [0, 0];
+  // centre de la case heurtée (éclat en mode « Réduire les animations »)
+  const flashCell: [number, number] | null = !hit
+    ? null
+    : hit.kind === 'door'
+      ? state.door
+      : hit.kind === 'wall'
+        ? [hit.x, hit.y]
+        : hit.kind === 'shape'
+          ? [state.shapes[hit.index]?.x ?? 0, state.shapes[hit.index]?.y ?? 0]
+          : null;
   // épaisseur de la bande métallique du cadre peint
   const band = pad * 0.66;
   const inner = useMemo(
@@ -158,7 +211,7 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
           </>
         )}
 
-        <Group transform={shakeX}>
+        <Group>
           <Group transform={[{ translateX: pad }, { translateY: pad }]}>
             {/* dalles */}
             {art.dalles ? (
@@ -229,19 +282,25 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
             <Links state={state} cell={cell} breathe={breathe} />
 
             {/* porte */}
-            <DoorTile
-              x={state.door[0] * cell}
-              y={state.door[1] * cell}
-              cell={cell}
-              open={doorOpenable}
-              breathe={breathe}
-              won={state.status === 'win'}
-              image={art.porte}
-            />
+            <Group
+              transform={hit?.kind === 'door' ? knockX : still}
+              origin={vec(state.door[0] * cell + cell / 2, state.door[1] * cell + cell / 2)}>
+              <DoorTile
+                x={state.door[0] * cell}
+                y={state.door[1] * cell}
+                cell={cell}
+                open={doorOpenable}
+                breathe={breathe}
+                won={state.status === 'win'}
+                image={art.porte}
+              />
+            </Group>
 
             {/* murs : blocs de pierre */}
             {static_.walls.map((r) => (
-              <Group key={r.key}>
+              <Group
+                key={r.key}
+                transform={hit?.kind === 'wall' && hit.x * cell === r.x && hit.y * cell === r.y ? knockX : still}>
                 {art.blocs ? (
                   <StoneBlock
                     x={r.x}
@@ -297,8 +356,22 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
                 popped={event.shape === i}
                 breathe={breathe}
                 hurt={state.status === 'hurt' && state.hurt === i}
+                knock={hit?.kind === 'shape' && hit.index === i ? knock : null}
               />
             ))}
+
+            {/* éclat sur la pièce heurtée, à la place du tremblement */}
+            {reduce && flashCell ? (
+              <RoundedRect
+                x={flashCell[0] * cell + 3}
+                y={flashCell[1] * cell + 3}
+                width={cell - 6}
+                height={cell - 6}
+                r={cell * 0.14}
+                color={colors.goldHalo}
+                opacity={flash}
+              />
+            ) : null}
 
             {/* le cube */}
             {state.status !== 'win' ? (
@@ -310,6 +383,9 @@ function BoardImpl({ state, prev, event, width, height, hint }: Props) {
                 cell={cell}
                 t={t}
                 image={art.cube}
+                bump={bump}
+                bumpX={bumpVec[0]}
+                bumpY={bumpVec[1]}
               />
             ) : null}
           </Group>
@@ -438,6 +514,9 @@ function Cube({
   cell,
   t,
   image,
+  bump,
+  bumpX,
+  bumpY,
 }: {
   fromX: number;
   fromY: number;
@@ -446,19 +525,24 @@ function Cube({
   cell: number;
   t: SharedValue<number>;
   image: SkImage | null;
+  bump: SharedValue<number>;
+  bumpX: number;
+  bumpY: number;
 }) {
   const transform = useDerivedValue(() => {
     const k = t.value;
-    const x = (fromX + (toX - fromX) * k) * cell + cell / 2;
-    const y = (fromY + (toY - fromY) * k) * cell + cell / 2;
+    const b = bump.value * cell * 0.14;
+    const x = (fromX + (toX - fromX) * k) * cell + cell / 2 + bumpX * b;
+    const y = (fromY + (toY - fromY) * k) * cell + cell / 2 + bumpY * b;
     const hop = Math.sin(k * Math.PI) * cell * 0.08;
     return [{ translateX: x }, { translateY: y - hop }];
   });
   // l'ombre reste au sol pendant le petit saut, et rétrécit un peu
   const ground = useDerivedValue(() => {
     const k = t.value;
-    const x = (fromX + (toX - fromX) * k) * cell + cell / 2;
-    const y = (fromY + (toY - fromY) * k) * cell + cell / 2;
+    const b = bump.value * cell * 0.14;
+    const x = (fromX + (toX - fromX) * k) * cell + cell / 2 + bumpX * b;
+    const y = (fromY + (toY - fromY) * k) * cell + cell / 2 + bumpY * b;
     return [{ translateX: x }, { translateY: y }, { scale: 1 - Math.sin(k * Math.PI) * 0.15 }];
   });
   const s = cell * 0.3;
@@ -559,9 +643,11 @@ interface ShapeNodeProps {
   popped: boolean;
   breathe: SharedValue<number>;
   hurt: boolean;
+  /** Tremblement quand le cube heurte cette forme, sinon null. */
+  knock: SharedValue<number> | null;
 }
 
-function ShapeNode({ index, shape, from, state, cell, t, pulse, popped, breathe, hurt }: ShapeNodeProps) {
+function ShapeNode({ index, shape, from, state, cell, t, pulse, popped, breathe, hurt, knock }: ShapeNodeProps) {
   const r = cell * 0.28;
   const path = useMemo(() => shapePath(shapeKind(index), r), [index, r]);
   const lit = isLit(shape);
@@ -574,7 +660,8 @@ function ShapeNode({ index, shape, from, state, cell, t, pulse, popped, breathe,
     const x = (from.x + (shape.x - from.x) * k) * cell + cell / 2;
     const y = (from.y + (shape.y - from.y) * k) * cell + cell / 2;
     const pop = popped ? 1 + Math.sin(pulse.value * Math.PI) * 0.22 : 1;
-    return [{ translateX: x }, { translateY: y }, { scale: pop }];
+    const jolt = knock ? knock.value * cell * 0.07 : 0;
+    return [{ translateX: x + jolt }, { translateY: y }, { scale: pop }];
   });
   const glowOpacity = useDerivedValue(() => (lit ? 0.55 + breathe.value * 0.35 : 0));
   const refuseOpacity = useDerivedValue(() => 0.55 + breathe.value * 0.45);

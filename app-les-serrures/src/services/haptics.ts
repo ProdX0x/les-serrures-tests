@@ -6,7 +6,7 @@ export function setHapticsEnabled(on: boolean) {
   enabled = on;
 }
 
-export type HapticKind = 'step' | 'light' | 'link' | 'blocked' | 'hurt' | 'win' | 'tap';
+export type HapticKind = 'step' | 'light' | 'link' | 'blocked' | 'hurt' | 'win' | 'tap' | 'dead';
 
 /** Retour tactile léger. Le réglage système « Vibrations » est respecté par le téléphone lui-même. */
 export function haptic(kind: HapticKind) {
@@ -24,6 +24,8 @@ export function haptic(kind: HapticKind) {
         return Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft);
       case 'hurt':
         return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      case 'dead':
+        return Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
       case 'win':
         return Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
