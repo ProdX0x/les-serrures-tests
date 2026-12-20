@@ -1,0 +1,9 @@
+appId: com.stevesaul.laporte
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: accueil-retouche
