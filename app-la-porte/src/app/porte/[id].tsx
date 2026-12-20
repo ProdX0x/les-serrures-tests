@@ -303,7 +303,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   const lueurs = [g0, g1, g2, g3].slice(0, MAX_SERRURES);
 
   // Zone de jeu : sous le titre, au-dessus de la carte du bas.
-  const zoneHaut = ins.top + (scene ? 150 : 118); // l'intro a une légende sur deux lignes
+  const zoneHaut = ins.top + (scene ? 205 : 118); // l'intro a une légende sur deux lignes
   const zoneBas = H - Math.max(ins.bottom, 12) - 96;
   const dispo = useMemo(() => disposer(cal, L.locks, W, H, zoneHaut, zoneBas), [L, W, H, zoneHaut, zoneBas]);
   const k = dispo.k;
