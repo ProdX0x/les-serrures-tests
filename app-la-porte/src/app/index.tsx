@@ -2,9 +2,9 @@ import { Image } from 'expo-image';
 import { FONDU_DEMARRAGE, accueilPret } from '@/services/demarrage';
 import { ecrirePrefs, lirePrefs } from '@/services/preferences';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -18,6 +18,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import calage from '@/data/accueil-calage.json';
+import levels from '@/data/levels.json';
+import { nbOuvertes, prochainePorte, type Records } from '@/domain/progression';
 import { colors, fonts } from '@/theme';
 
 const porte = require('../../assets/accueil/porte-sans-anneaux.png');
@@ -58,6 +60,15 @@ function Anneau({ source, angle }: { source: number; angle: SharedValue<number> 
 
 export default function Accueil() {
   const { t } = useTranslation();
+  // Progression relue à chaque retour sur l'accueil.
+  const [records, setRecords] = useState<Records>({});
+  useFocusEffect(
+    useCallback(() => {
+      void lirePrefs().then((p) => setRecords(p.records ?? {}));
+    }, []),
+  );
+  const total = levels.length;
+  const ouvertes = nbOuvertes(records, total);
   const { width: W } = useWindowDimensions();
   const ins = useSafeAreaInsets();
   const reduce = useReducedMotion();
@@ -153,7 +164,7 @@ export default function Accueil() {
         <View style={styles.ligne}>
           <View style={styles.tiret} />
           <Text style={styles.sousTitre} maxFontSizeMultiplier={1.4}>
-            {t('sousTitre')}
+            {ouvertes === 0 ? t('sousTitre') : t('ouvertes', { n: ouvertes, total })}
           </Text>
           <View style={styles.tiret} />
         </View>
@@ -163,10 +174,13 @@ export default function Accueil() {
           accessibilityLabel={t('entrer')}
           onPress={() => {
             void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
-            // Premier passage : la courte intro animée, ensuite directement la porte 1.
+            // Premier passage : la courte intro animée. Ensuite : la prochaine porte à ouvrir,
+            // ou la liste des portes quand toutes sont ouvertes.
             void lirePrefs().then((p) => {
-              if (p.introVue) router.push('/porte/1');
-              else {
+              if (p.introVue) {
+                const suivante = prochainePorte(p.records ?? {}, total);
+                router.push(suivante ? `/porte/${suivante}` : '/portes');
+              } else {
                 void ecrirePrefs({ introVue: true });
                 router.push('/porte/1?demo=1');
               }
@@ -185,6 +199,18 @@ export default function Accueil() {
             </Text>
           </LinearGradient>
         </Pressable>
+        {ouvertes > 0 ? (
+          <Pressable
+            testID="choisir"
+            accessibilityRole="button"
+            hitSlop={10}
+            onPress={() => router.push('/portes')}
+            style={styles.choisir}>
+            <Text style={styles.choisirTexte} maxFontSizeMultiplier={1.4}>
+              {t('choisir')}
+            </Text>
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );
@@ -211,6 +237,8 @@ const styles = StyleSheet.create({
   ligne: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 28 },
   tiret: { width: 36, height: 1, backgroundColor: colors.or, opacity: 0.7 },
   sousTitre: { fontFamily: fonts.texte, fontSize: 24, color: colors.titre },
+  choisir: { minHeight: 44, justifyContent: 'center', marginTop: -10 },
+  choisirTexte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre, textDecorationLine: 'underline' },
   boutonOmbre: {
     borderRadius: 34,
     shadowColor: '#000',

@@ -2,7 +2,9 @@
 // Sur le web : localStorage. Si rien n'est disponible : mémoire seulement, sans erreur.
 import { Platform } from 'react-native';
 
-type Prefs = { introVue?: boolean };
+import { avecRecord, type Records } from '@/domain/progression';
+
+type Prefs = { introVue?: boolean; records?: Records };
 let cache: Prefs | null = null;
 const NOM = 'preferences.json';
 
@@ -40,4 +42,10 @@ export async function ecrirePrefs(p: Partial<Prefs>): Promise<void> {
   } catch {
     // Préférence non gardée : l'intro se rejouera au prochain lancement, rien de grave.
   }
+}
+
+/** Note une porte ouverte (meilleur nombre de gestes gardé). */
+export async function enregistrerPorte(n: number, gestes: number): Promise<void> {
+  const p = await lirePrefs();
+  await ecrirePrefs({ records: avecRecord(p.records ?? {}, n, gestes) });
 }

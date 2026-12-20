@@ -1,0 +1,60 @@
+appId: com.stevesaul.laporte
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- takeScreenshot: accueil-neuf
+- tapOn:
+    id: "entrer"
+- tapOn:
+    id: "passer"
+- extendedWaitUntil:
+    visible:
+      id: "anneau-0"
+    timeout: 8000
+- repeat:
+    times: 10
+    while:
+      notVisible:
+        id: "ouverte"
+    commands:
+      - tapOn:
+          id: "anneau-0"
+      - waitForAnimationToEnd:
+          timeout: 600
+- extendedWaitUntil:
+    visible:
+      id: "ouverte"
+    timeout: 10000
+- takeScreenshot: porte1-ouverte
+# On quitte l'app et on la rouvre : la progression doit être là
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "1 / 8 portes ouvertes"
+    timeout: 30000
+- takeScreenshot: accueil-reouverte
+- tapOn:
+    id: "entrer"
+- extendedWaitUntil:
+    visible: "Porte 2.*"
+    timeout: 8000
+- takeScreenshot: reprise-porte2
+- tapOn:
+    id: "retour"
+- tapOn:
+    id: "choisir"
+- extendedWaitUntil:
+    visible:
+      id: "porte-2"
+    timeout: 8000
+- takeScreenshot: les-portes
+- tapOn:
+    id: "porte-1"
+- extendedWaitUntil:
+    visible: "Porte 1.*"
+    timeout: 8000
+- takeScreenshot: rejouer-porte1

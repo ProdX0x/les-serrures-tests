@@ -20,6 +20,7 @@ import cal from '@/data/jeu-calage.json';
 import intro from '@/data/intro.json';
 import levels from '@/data/levels.json';
 import { MainGuide } from '@/components/MainGuide';
+import { enregistrerPorte } from '@/services/preferences';
 import { disposer } from '@/domain/disposition';
 import { apply, bfs, hint, type LevelData, openLocks, prep } from '@/domain/engine';
 import { colors, fonts, jeu } from '@/theme';
@@ -377,7 +378,10 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
       void Haptics.selectionAsync().catch(() => undefined);
       // Les verrous remontent, puis la porte s'ouvre sur l'écran « Porte ouverte ».
       const g = nbGestes.current;
-      if (!scene) setTimeout(() => router.replace(`/ouverte/${n}?g=${g}`), reduce ? 250 : 1000);
+      if (!scene) {
+        void enregistrerPorte(n, g);
+        setTimeout(() => router.replace(`/ouverte/${n}?g=${g}`), reduce ? 250 : 1000);
+      }
     }
   };
 
