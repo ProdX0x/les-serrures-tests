@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import cal from '@/data/ouverte-calage.json';
 import levels from '@/data/levels.json';
 import { colors, fonts } from '@/theme';
+import { BattantPerspective } from '@/components/BattantPerspective';
 
 const IMG = {
   fond: require('../../../assets/ouverte/fond-ouvert.jpg'),
@@ -57,38 +58,6 @@ const rect = (b: number[], k: number) => ({
   height: (b[3] - b[1]) * k,
 });
 
-/**
- * Battant fermé qui pivote sur ses gonds : il se resserre vers le gond (sans 3D ni transformOrigin,
- * qui ne s'affichaient pas sur iPhone), puis la version peinte « ouverte » prend le relais en fondu.
- */
-function Battant({
-  source,
-  boite,
-  k,
-  cote,
-  avance,
-  opacite,
-}: {
-  source: number;
-  boite: number[];
-  k: number;
-  cote: 'g' | 'd';
-  avance: SharedValue<number>;
-  opacite: SharedValue<number>;
-}) {
-  const w = (boite[2] - boite[0]) * k;
-  const st = useAnimatedStyle(() => {
-    const e = 1 - (1 - cal.largeurFinale) * avance.value;
-    const dx = ((1 - e) * w) / 2;
-    return { opacity: opacite.value, transform: [{ translateX: cote === 'g' ? -dx : dx }, { scaleX: e }] };
-  });
-  return (
-    <Animated.View pointerEvents="none" style={[rect(boite, k), st]}>
-      <Image source={source} style={StyleSheet.absoluteFill} contentFit="fill" />
-    </Animated.View>
-  );
-}
-
 export default function PorteOuverte() {
   const { t } = useTranslation();
   const { id, g } = useLocalSearchParams<{ id: string; g?: string }>();
@@ -109,7 +78,7 @@ export default function PorteOuverte() {
 
   const T = cal.temps;
   const nuit = useSharedValue(1); // scène d'accueil, porte fermée
-  const avance = useSharedValue(0);
+  const angle = useSharedValue(0); // ouverture des battants, en degrés
   const fermes = useSharedValue(1);
   const ouverts = useSharedValue(0);
   const titre = useSharedValue(0);
@@ -119,15 +88,20 @@ export default function PorteOuverte() {
   useEffect(() => {
     if (reduce) {
       nuit.value = 0;
-      avance.value = 1;
-      fermes.value = 0;
-      [ouverts, titre, citation, bas].forEach((v) => (v.value = 1));
+      angle.value = cal.angleFinal;
+      if (cal.peintsALaFin) {
+        fermes.value = 0;
+        ouverts.value = 1;
+      }
+      [titre, citation, bas].forEach((v) => (v.value = 1));
       return;
     }
     nuit.value = withDelay(T.lumiere[0], withTiming(0, { duration: T.lumiere[1], easing: DOUX }));
-    avance.value = withDelay(T.battants[0], withTiming(1, { duration: T.battants[1], easing: DOUX }));
-    fermes.value = withDelay(T.fondu[0], withTiming(0, { duration: T.fondu[1] }));
-    ouverts.value = withDelay(T.fondu[0], withTiming(1, { duration: T.fondu[1] }));
+    angle.value = withDelay(T.battants[0], withTiming(cal.angleFinal, { duration: T.battants[1], easing: DOUX }));
+    if (cal.peintsALaFin) {
+      fermes.value = withDelay(T.fondu[0], withTiming(0, { duration: T.fondu[1] }));
+      ouverts.value = withDelay(T.fondu[0], withTiming(1, { duration: T.fondu[1] }));
+    }
     titre.value = withDelay(T.titre, withTiming(1, { duration: 600, easing: SORTIE }));
     citation.value = withDelay(T.citation, withTiming(1, { duration: 700, easing: SORTIE }));
     bas.value = withDelay(T.bas, withTiming(1, { duration: 600, easing: SORTIE }));
@@ -166,8 +140,19 @@ export default function PorteOuverte() {
           <Image source={IMG.ouvertG} style={rect(cal.ouverts.gauche, k)} contentFit="fill" />
           <Image source={IMG.ouvertD} style={rect(cal.ouverts.droit, k)} contentFit="fill" />
         </Animated.View>
-        <Battant source={IMG.fermeG} boite={cal.fermes.gauche} k={k} cote="g" avance={avance} opacite={fermes} />
-        <Battant source={IMG.fermeD} boite={cal.fermes.droit} k={k} cote="d" avance={avance} opacite={fermes} />
+        {(['g', 'd'] as const).map((c) => (
+          <BattantPerspective
+            key={c}
+            source={c === 'g' ? IMG.fermeG : IMG.fermeD}
+            boite={c === 'g' ? cal.fermes.gauche : cal.fermes.droit}
+            k={k}
+            cote={c}
+            angle={angle}
+            opacite={fermes}
+            p={cal.perspective}
+            bandes={cal.bandes}
+          />
+        ))}
         <LinearGradient
           colors={[cal.couleurHaut, 'transparent']}
           style={[styles.fondu, { top: 0, height: cal.fonduHaut }]}
