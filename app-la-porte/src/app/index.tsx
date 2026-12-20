@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { FONDU_DEMARRAGE, accueilPret } from '@/services/demarrage';
+import { ecrirePrefs, lirePrefs } from '@/services/preferences';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -162,7 +163,14 @@ export default function Accueil() {
           accessibilityLabel={t('entrer')}
           onPress={() => {
             void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
-            router.push('/porte/1');
+            // Premier passage : la courte intro animée, ensuite directement la porte 1.
+            void lirePrefs().then((p) => {
+              if (p.introVue) router.push('/porte/1');
+              else {
+                void ecrirePrefs({ introVue: true });
+                router.push('/porte/1?demo=1');
+              }
+            });
           }}
           style={({ pressed }) => [
             styles.boutonOmbre,

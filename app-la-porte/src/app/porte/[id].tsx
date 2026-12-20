@@ -13,13 +13,13 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withDelay,
-  withRepeat,
-  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import cal from '@/data/jeu-calage.json';
+import intro from '@/data/intro.json';
 import levels from '@/data/levels.json';
+import { MainGuide } from '@/components/MainGuide';
 import { disposer } from '@/domain/disposition';
 import { apply, bfs, hint, type LevelData, openLocks, prep } from '@/domain/engine';
 import { colors, fonts, jeu } from '@/theme';
@@ -251,11 +251,25 @@ function Chevron({ c, angle, taille }: { c: Point; angle: number; taille: number
   );
 }
 
-export default function Porte() {
+// Une clé par porte et par scène d'intro : changer de scène remonte l'écran à neuf.
+export default function PorteRoute() {
+  const { id, demo } = useLocalSearchParams<{ id: string; demo?: string }>();
+  return <Porte key={`${id}-${demo ?? ''}`} id={id} demo={demo} />;
+}
+
+// Après combien de temps sans geste la main revient aider (portes 1 à 3 seulement).
+const HESITATION_MS = 5000;
+const PORTES_GUIDEES = 3;
+
+function Porte({ id, demo }: { id: string; demo?: string }) {
   const { t } = useTranslation();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const scene = demo ? Math.max(1, Math.min(intro.length, Number(demo) || 1)) : 0; // 0 = vraie porte
   const n = Math.max(1, Math.min(levels.length, Number(id) || 1));
-  const L = useMemo(() => prep(levels[n - 1] as unknown as LevelData), [n]);
+  const L = useMemo(
+    () => prep((scene ? intro[scene - 1] : levels[n - 1]) as unknown as LevelData),
+    [n, scene],
+  );
+  const [legende, setLegende] = useState(scene ? `intro${scene}` : '');
   const { width: W, height: H } = useWindowDimensions();
   const ins = useSafeAreaInsets();
   const reduce = useReducedMotion();
@@ -287,11 +301,10 @@ export default function Porte() {
   const g2 = useSharedValue(0);
   const g3 = useSharedValue(0);
   const lueurs = [g0, g1, g2, g3].slice(0, MAX_SERRURES);
-  const aideOp = useSharedValue(0);
 
   // Zone de jeu : sous le titre, au-dessus de la carte du bas.
   const zoneHaut = ins.top + 118;
-  const zoneBas = H - Math.max(ins.bottom, 12) - 196;
+  const zoneBas = H - Math.max(ins.bottom, 12) - 96;
   const dispo = useMemo(() => disposer(cal, L.locks, W, H, zoneHaut, zoneBas), [L, W, H, zoneHaut, zoneBas]);
   const k = dispo.k;
   const serrureDe = (i: number) => dispo.serrures[L.rings[i].lock];
@@ -349,7 +362,6 @@ export default function Porte() {
     setGestes((g) => g + 1);
     nbGestes.current += 1;
     setAide(null);
-    aideOp.value = 0;
     // L'anneau touché tourne ; ceux qu'il entraîne suivent avec un léger retard (cause, puis effet).
     L.moves[i].forEach((v, j) => {
       if (v === 0) return;
@@ -365,7 +377,7 @@ export default function Porte() {
       void Haptics.selectionAsync().catch(() => undefined);
       // Les verrous remontent, puis la porte s'ouvre sur l'écran « Porte ouverte ».
       const g = nbGestes.current;
-      setTimeout(() => router.replace(`/ouverte/${n}?g=${g}`), reduce ? 250 : 1000);
+      if (!scene) setTimeout(() => router.replace(`/ouverte/${n}?g=${g}`), reduce ? 250 : 1000);
     }
   };
 
@@ -437,19 +449,49 @@ export default function Porte() {
     [W, H, k, dispo],
   );
 
-  const demanderIndice = () => {
-    if (gagne) return;
+  // La main montre le prochain bon geste (calculé par le solveur) et reste jusqu'au geste suivant.
+  const montrerGeste = () => {
+    if (etat.current.gagne) return;
     if (!dist.current) dist.current = bfs(L);
-    const h = hint(L, etat.current.s, dist.current);
-    setAide(h);
-    aideOp.value = withRepeat(
-      withSequence(withTiming(1, { duration: 450 }), withTiming(0.35, { duration: 450 })),
-      3,
-      true,
-    );
+    setAide(hint(L, etat.current.s, dist.current));
   };
+  const demanderIndice = montrerGeste;
 
-  const aideSt = useAnimatedStyle(() => ({ opacity: aideOp.value }));
+  // Portes 1 à 3 : la main apparaît d'elle-même au tout début de la porte 1,
+  // puis chaque fois que le joueur hésite.
+  useEffect(() => {
+    if (scene || gagne || n > PORTES_GUIDEES) return;
+    const delai = n === 1 && gestes === 0 ? 900 : HESITATION_MS;
+    const minuterie = setTimeout(montrerGeste, delai);
+    return () => clearTimeout(minuterie);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gestes, gagne, n, scene]);
+
+  // Intro : la main fait elle-même les bons gestes, la légende explique, puis on enchaîne.
+  useEffect(() => {
+    if (!scene) return;
+    if (!dist.current) dist.current = bfs(L);
+    const minuteries: ReturnType<typeof setTimeout>[] = [];
+    let ms = 700;
+    let etatDemo = L.start.slice();
+    while (!openLocks(L, etatDemo).every(Boolean)) {
+      const h = hint(L, etatDemo, dist.current);
+      if (!h) break;
+      minuteries.push(setTimeout(() => setAide(h), ms));
+      minuteries.push(setTimeout(() => tourner(h.i, h.dir), ms + 1150));
+      etatDemo = apply(L, etatDemo, h.i, h.dir);
+      ms += 1750;
+    }
+    if (scene < intro.length) {
+      minuteries.push(setTimeout(() => router.replace(`/porte/1?demo=${scene + 1}`), ms + 900));
+    } else {
+      minuteries.push(setTimeout(() => setLegende('intro3'), ms + 300));
+      minuteries.push(setTimeout(() => router.replace('/porte/1'), ms + 2600));
+    }
+    return () => minuteries.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scene]);
+
 
   const marqueur = (i: number) => {
     const S = serrureDe(i);
@@ -468,7 +510,7 @@ export default function Porte() {
     <View style={styles.racine}>
       <Image source={IMG.fond} style={StyleSheet.absoluteFill} contentFit="cover" />
 
-      <View style={StyleSheet.absoluteFill} {...pan.panHandlers}>
+      <View style={StyleSheet.absoluteFill} {...(scene ? {} : pan.panHandlers)}>
         {dispo.serrures.map((S, j) => (
           <SerrureVue
             key={j}
@@ -534,33 +576,44 @@ export default function Porte() {
           />
         ))}
         {aide ? (
-          <Animated.View
-            pointerEvents="none"
-            style={[
-              styles.aide,
-              {
-                left: serrureDe(aide.i).cx + (rayonMilieu(aide.i) + 40) * k * 0.62 - 6,
-                top: serrureDe(aide.i).cy - (rayonMilieu(aide.i) + 40) * k * 0.86 - 20,
-              },
-              aideSt,
-            ]}>
-            <Icone name={aide.dir === -1 ? 'arrow.clockwise' : 'arrow.counterclockwise'} size={34} color={jeu.lueur} />
-          </Animated.View>
+          <MainGuide
+            cx={serrureDe(aide.i).cx}
+            cy={serrureDe(aide.i).cy}
+            r={rayonMilieu(aide.i) * k}
+            dir={aide.dir}
+          />
         ) : null}
       </View>
 
       <View pointerEvents="box-none" style={[styles.entete, { paddingTop: ins.top + 6 }]}>
-        <Pressable
-          testID="retour"
-          accessibilityRole="button"
-          accessibilityLabel={t('retour')}
-          onPress={() => router.back()}
-          style={[styles.rond, { top: ins.top + 6 }]}>
-          <Icone name="arrow.left" size={18} color={colors.titre} />
-        </Pressable>
-        <Text style={styles.titre} accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.3}>
-          {t('porte', { n })} · {L.name}
-        </Text>
+        {scene ? (
+          <Pressable
+            testID="passer"
+            accessibilityRole="button"
+            onPress={() => router.replace('/porte/1')}
+            hitSlop={10}
+            style={[styles.passer, { top: ins.top + 6 }]}>
+            <Text style={styles.passerTexte}>{t('passer')}</Text>
+          </Pressable>
+        ) : (
+          <Pressable
+            testID="retour"
+            accessibilityRole="button"
+            accessibilityLabel={t('retour')}
+            onPress={() => router.back()}
+            style={[styles.rond, { top: ins.top + 6 }]}>
+            <Icone name="arrow.left" size={18} color={colors.titre} />
+          </Pressable>
+        )}
+        {scene ? (
+          <Text testID="legende" style={styles.legende} accessibilityRole="header" maxFontSizeMultiplier={1.3}>
+            {t(legende)}
+          </Text>
+        ) : (
+          <Text style={styles.titre} accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.3}>
+            {t('porte', { n })} · {L.name}
+          </Text>
+        )}
         <View style={styles.filet}>
           <View style={styles.trait} />
           <View style={styles.arc} />
@@ -568,31 +621,24 @@ export default function Porte() {
         </View>
       </View>
 
-      <View pointerEvents="box-none" style={[styles.bas, { paddingBottom: Math.max(ins.bottom, 12) + 10 }]}>
-        <View style={styles.carte}>
-          <Icone name="hand.draw" size={40} color={colors.ivoire} />
-          <View style={styles.separateur} />
-          <Text style={styles.carteTexte} maxFontSizeMultiplier={1.4}>
-            {t('glisse')}
-          </Text>
-        </View>
-        <View style={styles.ligne}>
-          <Pressable
-            testID="indice"
-            accessibilityRole="button"
-            onPress={demanderIndice}
-            hitSlop={12}
-            style={styles.indice}>
-            <Text style={styles.indiceTexte}>{t('indice')}</Text>
-          </Pressable>
-          <View style={styles.compteur} accessible accessibilityLabel={t('gestes', { count: gestes })}>
-            <Icone name="hand.tap" size={18} color={colors.or} />
-            <Text testID="compteur" style={styles.compteurTexte}>
+      {scene ? null : (
+        <View pointerEvents="box-none" style={[styles.bas, { paddingBottom: Math.max(ins.bottom, 12) + 10 }]}>
+          <View style={styles.ligne}>
+            <Pressable
+              testID="indice"
+              accessibilityRole="button"
+              onPress={demanderIndice}
+              hitSlop={12}
+              style={styles.indice}>
+              <Text style={styles.indiceTexte}>{t('indice')}</Text>
+            </Pressable>
+            {/* Simple compteur, sans cadre : ce n'est pas un bouton. */}
+            <Text testID="compteur" style={styles.compteurTexte} accessibilityLabel={t('gestes', { count: gestes })}>
               {t('gestes', { count: gestes })}
             </Text>
           </View>
         </View>
-      </View>
+      )}
     </View>
   );
 }
@@ -647,38 +693,22 @@ const styles = StyleSheet.create({
   ombreBrin: { position: 'absolute', left: 1, right: 1, bottom: -2, backgroundColor: 'rgba(0,0,0,0.45)' },
   poulie: { position: 'absolute' },
   chevron: { position: 'absolute', height: 2.5, borderRadius: 1.5, backgroundColor: '#FFCF6E' },
-  aide: { position: 'absolute', width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   bas: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, gap: 18 },
-  carte: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'center',
-    width: '86%',
-    minHeight: 96,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: jeu.bordVerre,
-    backgroundColor: jeu.verre,
-    paddingHorizontal: 28,
-    gap: 22,
-  },
-  separateur: { width: 1, alignSelf: 'stretch', marginVertical: 18, backgroundColor: jeu.bordVerre },
-  carteTexte: { flex: 1, fontFamily: fonts.texte, fontSize: 24, color: colors.titre, lineHeight: 28 },
   ligne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   indice: { minHeight: 44, justifyContent: 'center' },
   indiceTexte: { fontFamily: fonts.texte, fontSize: 22, color: colors.titre, textDecorationLine: 'underline' },
-  compteur: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    minHeight: 44,
-    paddingHorizontal: 18,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: jeu.bordVerre,
-    backgroundColor: jeu.verre,
+  compteurTexte: { fontFamily: fonts.texte, fontSize: 19, color: colors.titre, opacity: 0.7 },
+  passer: { position: 'absolute', right: 20, minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
+  passerTexte: { fontFamily: fonts.texte, fontSize: 20, color: colors.titre, textDecorationLine: 'underline' },
+  legende: {
+    fontFamily: fonts.titre,
+    fontSize: 28,
+    lineHeight: 34,
+    color: colors.titre,
+    textAlign: 'center',
+    marginTop: 64,
+    paddingHorizontal: 28,
   },
-  compteurTexte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre },
   voile: { backgroundColor: jeu.voile, alignItems: 'center', justifyContent: 'center', gap: 18, padding: 28 },
   grandTitre: { fontFamily: fonts.titre, fontSize: 48, color: colors.titre },
   texte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre, textAlign: 'center' },
