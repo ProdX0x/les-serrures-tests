@@ -20,8 +20,10 @@ appId: com.stevesaul.lesserrures
 - waitForAnimationToEnd
 - tapOn:
     id: switch-dpad
+    retryTapIfNoChange: false
 - tapOn:
     id: switch-sound
+    retryTapIfNoChange: false
 - swipe:
     direction: DOWN
 - waitForAnimationToEnd
