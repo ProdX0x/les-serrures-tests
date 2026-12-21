@@ -1,5 +1,11 @@
 # Versions
 
+## v1.0.2 (21/12, validée par Stéphane, envoyée sur TestFlight)
+
+- Plateau : ligne d'étoiles retirée (elles ne bougeaient pas en jeu et doublonnaient l'écran de victoire) ; « n / 3 serrures » retiré (la plaque des formes le montre déjà).
+- Compteur : « N pas », plus « record : N pas » quand la porte a déjà été ouverte.
+- La place libérée revient au plateau.
+
 ## v1.0.1 (20/12, envoyée sur TestFlight avec l'accord de Stéphane)
 
 - Choc : le plateau ne tremble plus ; élan du cube, seule la pièce touchée (mur, forme, porte) tremble ; vibration gardée ; Reduce Motion = éclat doré.
