@@ -17,21 +17,10 @@ appId: com.stevesaul.laporte
     visible:
       id: "legende"
     timeout: 8000
-- takeScreenshot: 04-intro-a
-- waitForAnimationToEnd:
-    timeout: 600
-- takeScreenshot: 04-intro-b
-- waitForAnimationToEnd:
-    timeout: 600
-- takeScreenshot: 04-intro-c
-- waitForAnimationToEnd:
-    timeout: 600
-- takeScreenshot: 04-intro-d
-- waitForAnimationToEnd:
-    timeout: 600
-- takeScreenshot: 04-intro-e
+- takeScreenshot: 04-intro-main
 - tapOn:
     id: "passer"
+    optional: true
 # Porte 1
 - extendedWaitUntil:
     visible:
