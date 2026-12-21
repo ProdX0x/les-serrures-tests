@@ -15,6 +15,11 @@ appId: com.stevesaul.lesserrures
 # Croix de direction activée pour un test déterministe (le glisser est testé à part)
 - tapOn:
     id: settings
+- extendedWaitUntil:
+    visible:
+      id: switch-dpad
+    timeout: 10000
+- waitForAnimationToEnd
 - tapOn:
     id: switch-dpad
     retryTapIfNoChange: false

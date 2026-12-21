@@ -14,6 +14,11 @@ appId: com.stevesaul.lesserrures
 - takeScreenshot: 01-accueil
 - tapOn:
     id: settings
+- extendedWaitUntil:
+    visible:
+      id: switch-dpad
+    timeout: 10000
+- waitForAnimationToEnd
 - tapOn:
     id: switch-dpad
     retryTapIfNoChange: false
