@@ -15,15 +15,14 @@ appId: com.stevesaul.lesserrures
 # Croix de direction activée pour un test déterministe (le glisser est testé à part)
 - tapOn:
     id: settings
-- waitForAnimationToEnd
-- takeScreenshot: 02-reglages
-- waitForAnimationToEnd
 - tapOn:
     id: switch-dpad
     retryTapIfNoChange: false
 - tapOn:
     id: switch-sound
     retryTapIfNoChange: false
+- waitForAnimationToEnd
+- takeScreenshot: 02-reglages
 - swipe:
     direction: DOWN
 - waitForAnimationToEnd
