@@ -266,10 +266,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   const { t } = useTranslation();
   const scene = demo ? Math.max(1, Math.min(intro.length, Number(demo) || 1)) : 0; // 0 = vraie porte
   const n = Math.max(1, Math.min(levels.length, Number(id) || 1));
-  const L = useMemo(
-    () => prep((scene ? intro[scene - 1] : levels[n - 1]) as unknown as LevelData),
-    [n, scene],
-  );
+  const L = useMemo(() => prep((scene ? intro[scene - 1] : levels[n - 1]) as unknown as LevelData), [n, scene]);
   const [legende, setLegende] = useState(scene ? `intro${scene}` : '');
   const { width: W, height: H } = useWindowDimensions();
   const ins = useSafeAreaInsets();
@@ -496,7 +493,6 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scene]);
 
-
   const marqueur = (i: number) => {
     const S = serrureDe(i);
     const r = rayonMilieu(i) * k;
@@ -580,12 +576,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
           />
         ))}
         {aide ? (
-          <MainGuide
-            cx={serrureDe(aide.i).cx}
-            cy={serrureDe(aide.i).cy}
-            r={rayonMilieu(aide.i) * k}
-            dir={aide.dir}
-          />
+          <MainGuide cx={serrureDe(aide.i).cx} cy={serrureDe(aide.i).cy} r={rayonMilieu(aide.i) * k} dir={aide.dir} />
         ) : null}
       </View>
 
@@ -615,7 +606,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
           </Text>
         ) : (
           <Text style={styles.titre} accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1.3}>
-            {t('porte', { n })} · {L.name}
+            {t('porte', { n })} · {t(`nomsPortes.${n}`)}
           </Text>
         )}
         <View style={styles.filet}>

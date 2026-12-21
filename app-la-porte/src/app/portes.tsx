@@ -65,7 +65,7 @@ export default function Portes() {
                 testID={`porte-${n}`}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !libre }}
-                accessibilityLabel={`${t('porte', { n })}, ${L.name}, ${etat}`}
+                accessibilityLabel={`${t('porte', { n })}, ${t(`nomsPortes.${n}`)}, ${etat}`}
                 disabled={!libre}
                 onPress={() => router.push(`/porte/${n}`)}
                 style={({ pressed }) => [
@@ -86,7 +86,7 @@ export default function Portes() {
                   ) : null}
                 </View>
                 <Text style={styles.nom} numberOfLines={2} maxFontSizeMultiplier={1.3}>
-                  {L.name}
+                  {t(`nomsPortes.${n}`)}
                 </Text>
                 <Text style={[styles.etat, n === prochaine && { color: jeu.lueur }]} maxFontSizeMultiplier={1.3}>
                   {etat}
