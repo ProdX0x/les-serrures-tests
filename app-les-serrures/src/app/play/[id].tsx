@@ -16,11 +16,10 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import type { IconName } from '@/components/ui/Icon';
 import { Cartouche, PlateButton } from '@/components/ui/Painted';
 import { RoundButton } from '@/components/ui/RoundButton';
-import { Stars } from '@/components/ui/Stars';
 import { getLevel, LEVELS } from '@/data';
-import { litCount, starsFor, type Dir, type LevelData } from '@/domain/engine';
+import { litCount, type Dir, type LevelData } from '@/domain/engine';
 import { learnRules, levelAfter, recordDaily, recordWin, type WinOutcome } from '@/domain/progress';
-import { getProgress, setProgress, updateSettings, useSettings } from '@/state/store';
+import { getProgress, setProgress, updateSettings, useProgress, useSettings } from '@/state/store';
 import { useGame } from '@/state/useGame';
 import { colors, fonts, spacing, touch } from '@/theme';
 
@@ -52,6 +51,7 @@ function Game({ level }: { level: LevelData }) {
   const settings = useSettings();
   const reduce = useReducedMotion();
   const g = useGame(level);
+  const progress = useProgress();
   const [area, setArea] = useState({ w: 0, h: 0 });
   const [plateW, setPlateW] = useState(0);
   const [outcome, setOutcome] = useState<(WinOutcome & { steps: number; next: string | null }) | null>(null);
@@ -135,7 +135,7 @@ function Game({ level }: { level: LevelData }) {
 
   const lit = litCount(g.state);
   const total = g.state.shapes.length;
-  const potential = starsFor(level.min, Math.max(g.state.step, level.min));
+  const best = progress.levels[level.id]?.best;
   const title = isDaily ? t('play.dailyTitle') : t('play.title', { world: level.world, n });
   const goal = g.dead
     ? t('play.dead')
@@ -184,7 +184,6 @@ function Game({ level }: { level: LevelData }) {
           />
         </View>
         <View style={styles.status}>
-          <Stars count={potential} size={26} potential />
           <View
             style={styles.plate}
             onLayout={(e) => setPlateW(e.nativeEvent.layout.width)}
@@ -200,7 +199,8 @@ function Game({ level }: { level: LevelData }) {
             ) : null}
           </View>
           <AppText variant="label" color="title" accessibilityLiveRegion="polite">
-            {t('play.progress', { lit, total })} · {t('play.steps', { count: g.state.step })}
+            {t('play.steps', { count: g.state.step })}
+            {best ? ` · ${t('play.record', { best })}` : ''}
           </AppText>
         </View>
 
