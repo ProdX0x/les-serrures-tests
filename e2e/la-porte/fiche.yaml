@@ -108,6 +108,21 @@ appId: com.stevesaul.laporte
             visible: "Open"
           commands:
             - tapOn: "Open"
+      - runFlow:
+          when:
+            visible: "Abrir"
+          commands:
+            - tapOn: "Abrir"
+      - runFlow:
+          when:
+            visible: "開く"
+          commands:
+            - tapOn: "開く"
+      - runFlow:
+          when:
+            visible: "열기"
+          commands:
+            - tapOn: "열기"
       - extendedWaitUntil:
           visible:
             id: "anneau-2"
@@ -130,6 +145,21 @@ appId: com.stevesaul.laporte
             visible: "Open"
           commands:
             - tapOn: "Open"
+      - runFlow:
+          when:
+            visible: "Abrir"
+          commands:
+            - tapOn: "Abrir"
+      - runFlow:
+          when:
+            visible: "開く"
+          commands:
+            - tapOn: "開く"
+      - runFlow:
+          when:
+            visible: "열기"
+          commands:
+            - tapOn: "열기"
       - extendedWaitUntil:
           visible:
             id: "porte-4"
