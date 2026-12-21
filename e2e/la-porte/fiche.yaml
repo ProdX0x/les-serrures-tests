@@ -1,0 +1,140 @@
+appId: com.stevesaul.laporte
+# Captures de la fiche App Store (même scénario en français et en anglais : pas de texte visible testé)
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 01-accueil
+# Intro : la main guidée montre le geste
+- tapOn:
+    id: "entrer"
+- extendedWaitUntil:
+    visible:
+      id: "legende"
+    timeout: 8000
+- waitForAnimationToEnd:
+    timeout: 2200
+- takeScreenshot: 04-intro-main
+- tapOn:
+    id: "passer"
+# Porte 1
+- extendedWaitUntil:
+    visible:
+      id: "anneau-0"
+    timeout: 8000
+- repeat:
+    times: 10
+    while:
+      notVisible:
+        id: "ouverte"
+    commands:
+      - tapOn:
+          id: "anneau-0"
+      - waitForAnimationToEnd:
+          timeout: 600
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 15000
+# Porte 2
+- tapOn:
+    id: "suivante"
+- extendedWaitUntil:
+    visible:
+      id: "anneau-1"
+    timeout: 10000
+- tapOn:
+    id: "anneau-1"
+- waitForAnimationToEnd:
+    timeout: 800
+- tapOn:
+    id: "anneau-0"
+- waitForAnimationToEnd:
+    timeout: 800
+- tapOn:
+    id: "anneau-0"
+- waitForAnimationToEnd:
+    timeout: 800
+- tapOn:
+    id: "anneau-0"
+- waitForAnimationToEnd:
+    timeout: 800
+- tapOn:
+    id: "anneau-1"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 15000
+# Porte 3 : on garde l'écran « Porte ouverte » avec sa citation
+- tapOn:
+    id: "suivante"
+- extendedWaitUntil:
+    visible:
+      id: "anneau-0"
+    timeout: 10000
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 03-porte-ouverte
+# Porte 6 en jeu (trois serrures reliées)
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/6"
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-2"
+          timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 02-porte6-en-jeu
+# Les portes : 3 ouvertes, la 4e à ouvrir
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://portes"
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "porte-4"
+          timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 2000
+- takeScreenshot: 05-les-portes

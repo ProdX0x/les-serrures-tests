@@ -30,6 +30,14 @@ on:
         description: "oui = envoyer le build sur TestFlight après construction"
         required: false
         default: 'non'
+      appareil:
+        description: "Simulateur iOS (nom exact, ex. iPhone 16 Pro Max), vide = premier iPhone 16"
+        required: false
+        default: ''
+      langue:
+        description: "Langue du simulateur (ex. fr-FR, en-US)"
+        required: false
+        default: 'fr-FR'
 permissions:
   contents: write
 jobs:
@@ -45,15 +53,19 @@ jobs:
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Démarrer un iPhone 16
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for r in d for x in d[r] if x['name'].startswith('iPhone 16') and 'iOS' in r))")
+          export APPAREIL="${{ inputs.appareil }}"
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import os,sys,json;a=os.environ.get('APPAREIL','');d=json.load(sys.stdin)['devices'];print(next(x['udid'] for r in d for x in d[r] if (x['name']==a if a else x['name'].startswith('iPhone 16')) and 'iOS' in r))")
           echo "UDID=$UDID" >> $GITHUB_ENV
           PREF="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Preferences/.GlobalPreferences.plist"
           mkdir -p "$(dirname "$PREF")"
           [ -f "$PREF" ] || plutil -create xml1 "$PREF"
-          plutil -replace AppleLanguages -json '["fr-FR"]' "$PREF"
-          plutil -replace AppleLocale -string fr_FR "$PREF"
+          LANGUE="${{ inputs.langue || 'fr-FR' }}"
+          plutil -replace AppleLanguages -json "[\"$LANGUE\"]" "$PREF"
+          plutil -replace AppleLocale -string "${LANGUE/-/_}" "$PREF"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
+          # Barre d'état propre (9:41, batterie pleine) pour les captures de la fiche App Store
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
       - name: Installer l'app
         run: |
           curl -L "${{ inputs.ios_url }}" -o app.tar.gz
