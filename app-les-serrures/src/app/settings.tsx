@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Pressy } from '@/components/ui/Pressy';
+import { openPrivacyPolicy } from '@/services/links';
 import { resetProgress, updateSettings, useSettings, type Settings } from '@/state/store';
 import { colors, palette, radii, spacing, touch } from '@/theme';
 
@@ -42,7 +43,7 @@ export default function SettingsSheet() {
         {row('dpad', t('settings.dpad'), t('settings.dpadHint'))}
       </View>
       <Pressy
-        style={styles.danger}
+        style={styles.action}
         accessibilityRole="button"
         onPress={() =>
           Alert.alert(t('settings.reset'), t('settings.resetConfirm'), [
@@ -52,6 +53,16 @@ export default function SettingsSheet() {
         }>
         <AppText variant="bodyStrong" color="danger">
           {t('settings.reset')}
+        </AppText>
+      </Pressy>
+      <Pressy
+        style={styles.action}
+        accessibilityRole="link"
+        accessibilityHint={t('settings.privacyHint')}
+        onPress={openPrivacyPolicy}
+        testID="privacy">
+        <AppText variant="bodyStrong" color="title">
+          {t('settings.privacy')}
         </AppText>
       </Pressy>
       <AppText variant="caption" color="textMuted" align="center">
@@ -77,7 +88,7 @@ const styles = StyleSheet.create({
   },
   sep: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   flex: { flex: 1 },
-  danger: {
+  action: {
     minHeight: touch.comfortable,
     borderRadius: radii.lg,
     backgroundColor: colors.surfaceRaised,
