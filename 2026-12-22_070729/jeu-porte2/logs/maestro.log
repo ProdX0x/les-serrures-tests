@@ -1,0 +1,162 @@
+07:11:10.560 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+07:11:10.561 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+07:11:10.561 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+07:11:10.561 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+07:11:10.561 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.stevesaul.laporte" with clear state RUNNING
+07:11:10.562 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.laporte
+07:11:13.561 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.laporte
+07:11:13.561 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.laporte app during launch
+07:11:13.637 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.stevesaul.laporte" with clear state COMPLETED
+07:11:13.638 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: entrer is visible RUNNING
+07:11:17.589 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: entrer is visible COMPLETED
+07:11:17.591 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+07:11:17.593 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://porte/2 RUNNING
+07:11:17.595 [ INFO] maestro.Maestro.openLink: Opening link laporte://porte/2 for app: com.stevesaul.laporte with autoVerify config as false
+07:11:19.619 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://porte/2 COMPLETED
+07:11:19.619 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:11:19.620 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:11:19.620 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:11:19.620 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:20.584 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:11:20.584 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:21.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:11:21.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+07:11:30.171 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+07:11:30.172 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+07:11:30.177 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+07:11:31.869 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+07:11:31.869 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+07:11:31.869 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-1 is visible RUNNING
+07:11:33.486 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-1 is visible COMPLETED
+07:11:33.486 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+07:11:33.487 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:11:33.488 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:11:33.488 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:11:33.488 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:35.843 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:11:35.843 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:38.976 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:11:38.977 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-porte2-depart RUNNING
+07:11:38.977 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:11:38.979 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:42.160 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-porte2-depart COMPLETED
+07:11:42.160 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: indice RUNNING
+07:11:42.874 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Hint, hintText=, ignoreBoundsFiltering=false, resource-id=indice, clickable=true, bounds=[58,2195][168,2311], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Hint, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[58,2216][168,2288], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=58, y=2195, width=110, height=116))
+07:11:44.541 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:11:44.543 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (113, 2253) using hierarchy based logic for wait
+07:11:47.366 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: indice COMPLETED
+07:11:47.367 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 02-indice RUNNING
+07:11:47.369 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:11:47.370 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:49.614 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 02-indice COMPLETED
+07:11:49.615 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:11:49.615 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:11:49.615 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:11:49.615 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:51.936 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:11:51.936 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:11:54.629 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:11:54.630 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Start recording rotation-anneaux RUNNING
+07:11:54.632 [ INFO] maestro.Maestro.startScreenRecording: Starting screen recording
+07:11:54.632 [ INFO] maestro.Maestro.startScreenRecording: Starting screen recording
+07:11:55.723 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Start recording rotation-anneaux COMPLETED
+07:11:55.724 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+07:11:58.504 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Outer ring, notch 2 steps from the top, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[24,1070][140,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=1070, width=116, height=116))
+07:12:00.093 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:12:00.095 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (82, 1128) using hierarchy based logic for wait
+07:12:01.802 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:12:01.802 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+07:12:01.803 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 03-anneau-exterieur-en-rotation RUNNING
+07:12:01.803 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:12:01.804 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:02.652 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 03-anneau-exterieur-en-rotation COMPLETED
+07:12:02.652 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:12:02.653 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:12:02.653 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:02.653 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:03.641 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:03.642 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:04.802 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:12:04.803 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 04-apres-un-geste RUNNING
+07:12:04.803 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:12:04.804 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:07.081 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 04-apres-un-geste COMPLETED
+07:12:07.081 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+07:12:09.746 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Inner ring, notch 3 steps from the top, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[230,1070][346,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=1070, width=116, height=116))
+07:12:13.646 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:12:13.648 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (288, 1128) using hierarchy based logic for wait
+07:12:15.299 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:12:15.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+07:12:15.299 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:12:15.300 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:12:15.300 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:15.300 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:16.202 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:16.202 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:17.287 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:12:17.288 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+07:12:17.316 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Inner ring, notch 2 steps from the top, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[230,1070][346,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=1070, width=116, height=116))
+07:12:18.498 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:12:18.499 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (288, 1128) using hierarchy based logic for wait
+07:12:19.583 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:12:19.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+07:12:19.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:12:19.584 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:12:19.584 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:19.584 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:20.542 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:20.542 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:21.657 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:12:21.657 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+07:12:21.688 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Inner ring, notch 1 step from the top, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[230,1070][346,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=1070, width=116, height=116))
+07:12:22.871 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:12:22.872 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (288, 1128) using hierarchy based logic for wait
+07:12:23.961 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:12:23.962 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+07:12:23.962 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:12:23.962 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:12:23.962 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:23.962 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:25.002 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:25.002 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:26.070 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:12:26.070 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 05-interieur-aligne RUNNING
+07:12:26.071 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:12:26.071 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:26.852 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 05-interieur-aligne COMPLETED
+07:12:26.852 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop recording RUNNING
+07:12:26.852 [ INFO] maestro.Maestro.close: Stopping screen recording
+07:12:30.251 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop recording COMPLETED
+07:12:30.251 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Start recording ouverture-porte RUNNING
+07:12:30.252 [ INFO] maestro.Maestro.startScreenRecording: Starting screen recording
+07:12:30.252 [ INFO] maestro.Maestro.startScreenRecording: Starting screen recording
+07:12:30.545 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Start recording ouverture-porte COMPLETED
+07:12:30.545 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+07:12:32.521 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Outer ring, notch 1 step from the top, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[24,1070][140,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=1070, width=116, height=116))
+07:12:34.106 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+07:12:34.107 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (82, 1128) using hierarchy based logic for wait
+07:12:35.888 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+07:12:35.889 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+07:12:35.889 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: ouverte is visible RUNNING
+07:12:40.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: ouverte is visible COMPLETED
+07:12:40.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 06-ouverture-en-cours RUNNING
+07:12:40.914 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:12:40.914 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:41.951 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 06-ouverture-en-cours COMPLETED
+07:12:41.952 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: suivante is visible RUNNING
+07:12:42.147 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: suivante is visible COMPLETED
+07:12:42.147 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+07:12:42.148 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+07:12:42.148 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:42.148 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:43.240 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+07:12:43.240 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:44.511 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+07:12:44.511 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop recording RUNNING
+07:12:44.511 [ INFO] maestro.Maestro.close: Stopping screen recording
+07:12:47.717 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop recording COMPLETED
+07:12:47.717 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 07-porte-ouverte RUNNING
+07:12:47.718 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+07:12:47.718 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+07:12:48.692 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 07-porte-ouverte COMPLETED
+07:12:48.692 [ INFO] maestro.Maestro.close: Stopping screen recording

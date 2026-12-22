@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="8" failures="2" time="1126.034" timestamp="2026-12-22T07:07:55">
+    <testcase id="accueil-anneaux" name="accueil-anneaux" classname="accueil-anneaux" file="e2e/la-porte/accueil-anneaux.yaml" time="93.014" timestamp="2026-12-22T07:07:55" status="SUCCESS"/>
+    <testcase id="intro-guide" name="intro-guide" classname="intro-guide" file="e2e/la-porte/intro-guide.yaml" time="101.45" timestamp="2026-12-22T07:09:28" status="SUCCESS"/>
+    <testcase id="jeu-porte2" name="jeu-porte2" classname="jeu-porte2" file="e2e/la-porte/jeu-porte2.yaml" time="101.474" timestamp="2026-12-22T07:11:10" status="SUCCESS"/>
+    <testcase id="portes-3-8" name="portes-3-8" classname="portes-3-8" file="e2e/la-porte/portes-3-8.yaml" time="450.501" timestamp="2026-12-22T07:12:51" status="SUCCESS"/>
+    <testcase id="battants" name="battants" classname="battants" file="e2e/la-porte/battants.yaml" time="46.548" timestamp="2026-12-22T07:20:22" status="SUCCESS"/>
+    <testcase id="glisser-droite" name="glisser-droite" classname="glisser-droite" file="e2e/la-porte/glisser-droite.yaml" time="76.487" timestamp="2026-12-22T07:21:08" status="ERROR">
+      <failure>Assertion is false: id: anneau-0 is visible</failure>
+    </testcase>
+    <testcase id="progression" name="progression" classname="progression" file="e2e/la-porte/progression.yaml" time="98.494" timestamp="2026-12-22T07:22:25" status="ERROR">
+      <failure>Assertion is false: "1 / 8 portes ouvertes" is visible</failure>
+    </testcase>
+    <testcase id="fiche" name="fiche" classname="fiche" file="e2e/la-porte/fiche.yaml" time="157.939" timestamp="2026-12-22T07:24:03" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
