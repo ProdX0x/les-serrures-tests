@@ -1,5 +1,10 @@
 # Versions
 
+## v1.0.4 (22/12, accord TestFlight de Stéphane)
+
+- Réglages : ligne « Confidentialité » qui ouvre la politique de confidentialité dans un navigateur intégré (règle Apple 5.1.1), lisible par VoiceOver (rôle lien + indice).
+- Construite avec Xcode 27.3 (SDK iOS 27).
+
 ## v1.0.3 (22/12, envoyée sur TestFlight avec l'accord de Stéphane)
 
 - Construite avec Xcode 27.3 (SDK iOS 27, exigé par Apple à partir d'avril 2027) ; scénarios complets verts sur iPhone simulé.
