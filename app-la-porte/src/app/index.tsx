@@ -3,6 +3,7 @@ import { FONDU_DEMARRAGE, accueilPret } from '@/services/demarrage';
 import { ecrirePrefs, lirePrefs } from '@/services/preferences';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -166,6 +167,22 @@ export default function Accueil() {
         <Filet largeur={W * 0.4} />
       </View>
 
+      {/* À propos : discret, dans le coin, pour ne pas concurrencer « Entrer ». */}
+      <Pressable
+        testID="a-propos"
+        accessibilityRole="button"
+        accessibilityLabel={t('aPropos')}
+        hitSlop={8}
+        onPress={() => router.push('/a-propos')}
+        style={[styles.info, { top: ins.top + 4 }]}>
+        <SymbolView
+          name={{ ios: 'info.circle', android: 'info', web: 'info' }}
+          size={22}
+          tintColor={colors.titre}
+          fallback={<View />}
+        />
+      </Pressable>
+
       <View pointerEvents="box-none" style={[styles.bas, { paddingBottom: Math.max(ins.bottom, 12) + 18 }]}>
         <View style={styles.ligne}>
           <View style={styles.tiret} />
@@ -224,6 +241,7 @@ export default function Accueil() {
 
 const styles = StyleSheet.create({
   racine: { flex: 1, backgroundColor: colors.nuit },
+  info: { position: 'absolute', right: 10, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: 0.75 },
   fondu: { position: 'absolute', left: 0, right: 0 },
   haut: { position: 'absolute', left: 0, right: 0, top: 0, alignItems: 'center' },
   titre: { fontFamily: fonts.titre, fontSize: 58, lineHeight: 64, color: colors.titre, textAlign: 'center' },

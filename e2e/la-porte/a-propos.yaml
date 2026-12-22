@@ -1,0 +1,33 @@
+appId: com.stevesaul.laporte
+---
+# Écran « À propos » : ouvert depuis le coin de l'accueil, liens Confidentialité et Assistance (règle 5.1.1 d'Apple).
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: a-propos-01-accueil-bouton
+- tapOn:
+    id: "a-propos"
+- extendedWaitUntil:
+    visible:
+      id: "a-propos-titre"
+    timeout: 8000
+- assertVisible:
+    id: "lien-confidentialite"
+- assertVisible:
+    id: "lien-assistance"
+- takeScreenshot: a-propos-02-ecran
+- tapOn:
+    id: "retour"
+- assertVisible:
+    id: "entrer"
+- tapOn:
+    id: "a-propos"
+- tapOn:
+    id: "lien-confidentialite"
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: a-propos-03-lien-confidentialite
