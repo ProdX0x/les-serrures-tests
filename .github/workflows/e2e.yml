@@ -50,6 +50,10 @@ on:
         description: "Dossier de l'app à construire en APK sur la machine Linux (remplace android_url), vide = rien"
         required: false
         default: ''
+      android_api:
+        description: "Niveau d'API de l'émulateur Android (ex. 30 = Android 11), vide = 36 si construit, sinon 34"
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -206,7 +210,7 @@ jobs:
       - name: Émulateur Android et scénarios
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ inputs.construire_android != '' && 36 || 34 }}
+          api-level: ${{ inputs.android_api != '' && inputs.android_api || (inputs.construire_android != '' && 36 || 34) }}
           arch: x86_64
           target: google_apis
           profile: pixel_7
@@ -235,6 +239,11 @@ jobs:
         with:
           name: captures-android${{ inputs.suffixe }}
           path: shots
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.construire_android != ''
+        with:
+          name: apk${{ inputs.suffixe }}
+          path: app.apk
   testflight:
     # Build iOS signé (identifiants stockés chez Expo), construit sur le Mac de GitHub, sans quota Expo.
     if: inputs.testflight != ''
