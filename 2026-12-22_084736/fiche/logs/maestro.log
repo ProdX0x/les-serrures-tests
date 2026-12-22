@@ -1,0 +1,304 @@
+09:03:22.747 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+09:03:22.747 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+09:03:22.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+09:03:22.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+09:03:22.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.stevesaul.laporte" with clear state RUNNING
+09:03:22.751 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.laporte
+09:03:25.386 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.laporte
+09:03:25.386 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.laporte app during launch
+09:03:25.525 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.stevesaul.laporte" with clear state COMPLETED
+09:03:25.526 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: entrer is visible RUNNING
+09:03:29.855 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: entrer is visible COMPLETED
+09:03:29.855 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 3000 ms RUNNING
+09:03:29.857 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 3000
+09:03:29.857 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:03:29.857 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:31.467 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:03:31.467 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:32.937 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 3000 ms COMPLETED
+09:03:32.937 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-accueil RUNNING
+09:03:32.937 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:03:32.937 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:33.975 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-accueil COMPLETED
+09:03:33.975 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: entrer RUNNING
+09:03:34.033 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Entrer, hintText=, ignoreBoundsFiltering=false, resource-id=entrer, clickable=true, bounds=[184,2122][896,2290], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[184,2122][896,2290], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[188,2126][892,2286], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Entrer, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[424,2151][655,2261], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=184, y=2122, width=712, height=168))
+09:03:35.225 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:03:35.226 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2206) using hierarchy based logic for wait
+09:03:40.565 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:03:40.565 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: entrer COMPLETED
+09:03:40.565 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: legende is visible RUNNING
+09:03:43.323 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: legende is visible COMPLETED
+09:03:43.323 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 04-intro-main RUNNING
+09:03:43.323 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:03:43.324 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:44.235 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 04-intro-main COMPLETED
+09:03:44.235 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on (Optional) id: passer RUNNING
+09:03:44.320 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Passer, hintText=, ignoreBoundsFiltering=false, resource-id=passer, clickable=true, bounds=[869,152][1028,267], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Passer, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[884,176][1011,242], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=869, y=152, width=159, height=115))
+09:03:45.510 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:03:45.511 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (948, 209) using hierarchy based logic for wait
+09:03:46.373 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:03:46.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on (Optional) id: passer COMPLETED
+09:03:46.373 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-0 is visible RUNNING
+09:03:46.432 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-0 is visible COMPLETED
+09:03:46.432 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Repeat while id: ouverte is not visible (up to 10 times) RUNNING
+09:03:48.585 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:03:50.247 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 3 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[47,1070][162,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=47, y=1070, width=115, height=116))
+09:03:52.530 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:03:52.531 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (104, 1128) using hierarchy based logic for wait
+09:03:53.755 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:03:53.755 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:03:53.755 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 600 ms RUNNING
+09:03:53.756 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 600
+09:03:53.756 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:03:53.756 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:54.709 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:03:54.709 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:55.756 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 600 ms COMPLETED
+09:03:56.370 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Tap on id: anneau-0 PENDING
+09:03:56.370 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Wait for animation to end within 600 ms PENDING
+09:03:56.370 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:03:56.429 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 4 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[47,1070][162,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=47, y=1070, width=115, height=116))
+09:03:57.612 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:03:57.613 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (104, 1128) using hierarchy based logic for wait
+09:03:58.824 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:03:58.825 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:03:58.825 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 600 ms RUNNING
+09:03:58.825 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 600
+09:03:58.825 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:03:58.825 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:03:59.848 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:03:59.848 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:01.060 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 600 ms COMPLETED
+09:04:01.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Tap on id: anneau-0 PENDING
+09:04:01.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Wait for animation to end within 600 ms PENDING
+09:04:01.671 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:04:01.727 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 3 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[47,1070][162,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=47, y=1070, width=115, height=116))
+09:04:06.574 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:06.575 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (104, 1128) using hierarchy based logic for wait
+09:04:07.802 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:07.802 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:04:07.802 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 600 ms RUNNING
+09:04:07.803 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 600
+09:04:07.803 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:07.803 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:08.753 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:08.753 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:09.777 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 600 ms COMPLETED
+09:04:10.340 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Tap on id: anneau-0 PENDING
+09:04:10.340 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Wait for animation to end within 600 ms PENDING
+09:04:10.340 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:04:10.403 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 2 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[47,1070][162,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=47, y=1070, width=115, height=116))
+09:04:11.586 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:11.586 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (104, 1128) using hierarchy based logic for wait
+09:04:12.712 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:12.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:04:12.712 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 600 ms RUNNING
+09:04:12.713 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 600
+09:04:12.713 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:12.713 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:13.660 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:13.660 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:14.798 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 600 ms COMPLETED
+09:04:15.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Tap on id: anneau-0 PENDING
+09:04:15.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandReset: Wait for animation to end within 600 ms PENDING
+09:04:15.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:04:15.418 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 1 cran du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[47,1070][162,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=47, y=1070, width=115, height=116))
+09:04:16.602 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:16.602 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (104, 1128) using hierarchy based logic for wait
+09:04:21.948 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:21.949 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:04:21.949 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 600 ms RUNNING
+09:04:21.949 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 600
+09:04:21.949 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:21.949 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:23.052 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:23.052 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:24.279 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 600 ms COMPLETED
+09:04:31.406 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Repeat while id: ouverte is not visible (up to 10 times) COMPLETED
+09:04:31.406 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: suivante is visible RUNNING
+09:04:31.621 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: suivante is visible COMPLETED
+09:04:31.621 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: suivante RUNNING
+09:04:31.773 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Porte suivante, hintText=, ignoreBoundsFiltering=false, resource-id=suivante, clickable=true, bounds=[140,2122][940,2290], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[140,2122][940,2290], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Porte suivante, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[318,2157][760,2254], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=140, y=2122, width=800, height=168))
+09:04:33.074 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:33.075 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2206) using hierarchy based logic for wait
+09:04:34.293 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:34.293 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: suivante COMPLETED
+09:04:34.293 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-1 is visible RUNNING
+09:04:34.347 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-1 is visible COMPLETED
+09:04:34.347 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+09:04:34.405 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau extérieur, encoche à 2 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[24,1070][140,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=1070, width=116, height=116))
+09:04:35.610 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:35.610 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (82, 1128) using hierarchy based logic for wait
+09:04:36.724 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:36.724 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+09:04:36.724 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 800 ms RUNNING
+09:04:36.725 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 800
+09:04:36.725 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:36.725 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:37.630 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:37.631 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:38.627 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 800 ms COMPLETED
+09:04:38.627 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:04:39.113 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 3 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[230,1070][346,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=1070, width=116, height=116))
+09:04:40.277 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:40.278 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (288, 1128) using hierarchy based logic for wait
+09:04:41.605 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:41.605 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:04:41.605 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 800 ms RUNNING
+09:04:41.605 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 800
+09:04:41.605 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:41.605 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:42.529 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:42.529 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:43.527 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 800 ms COMPLETED
+09:04:43.527 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:04:43.555 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 2 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[230,1070][346,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=1070, width=116, height=116))
+09:04:44.741 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:44.742 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (288, 1128) using hierarchy based logic for wait
+09:04:46.057 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:46.057 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:04:46.057 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 800 ms RUNNING
+09:04:46.058 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 800
+09:04:46.058 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:46.058 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:47.039 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:47.039 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:48.120 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 800 ms COMPLETED
+09:04:48.120 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:04:48.140 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, encoche à 1 cran du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[230,1070][346,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=1070, width=116, height=116))
+09:04:49.323 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:49.324 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (288, 1128) using hierarchy based logic for wait
+09:04:50.615 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:50.616 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:04:50.616 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 800 ms RUNNING
+09:04:50.616 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 800
+09:04:50.616 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:50.616 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:51.559 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:04:51.559 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:04:52.672 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 800 ms COMPLETED
+09:04:52.672 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+09:04:52.705 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau extérieur, encoche à 1 cran du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[24,1070][140,1186], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=24, y=1070, width=116, height=116))
+09:04:53.889 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:04:53.889 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (82, 1128) using hierarchy based logic for wait
+09:04:59.334 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:04:59.335 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+09:04:59.335 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: suivante is visible RUNNING
+09:04:59.492 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: suivante is visible COMPLETED
+09:04:59.492 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: suivante RUNNING
+09:04:59.684 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Porte suivante, hintText=, ignoreBoundsFiltering=false, resource-id=suivante, clickable=true, bounds=[140,2122][940,2290], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[140,2122][940,2290], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Porte suivante, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[318,2157][760,2254], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=140, y=2122, width=800, height=168))
+09:05:01.298 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:05:01.299 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2206) using hierarchy based logic for wait
+09:05:02.441 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:05:02.441 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: suivante COMPLETED
+09:05:02.441 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-0 is visible RUNNING
+09:05:02.504 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-0 is visible COMPLETED
+09:05:02.504 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:05:02.572 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 1, encoche à 3 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[232,862][310,940], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=232, y=862, width=78, height=78))
+09:05:03.766 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:05:03.767 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (271, 901) using hierarchy based logic for wait
+09:05:05.122 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:05:05.122 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:05:05.122 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+09:05:05.191 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 1, encoche à 4 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[232,862][310,940], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=232, y=862, width=78, height=78))
+09:05:06.386 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:05:06.386 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (271, 901) using hierarchy based logic for wait
+09:05:07.558 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:05:07.559 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+09:05:07.559 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+09:05:07.628 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 2, encoche à 3 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[232,1681][310,1760], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=232, y=1681, width=78, height=79))
+09:05:09.341 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:05:09.342 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (271, 1720) using hierarchy based logic for wait
+09:05:10.555 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:05:10.556 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+09:05:10.556 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+09:05:10.628 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 2, encoche à 2 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[232,1681][310,1760], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=232, y=1681, width=78, height=79))
+09:05:11.837 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:05:11.837 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (271, 1720) using hierarchy based logic for wait
+09:05:13.083 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:05:13.083 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+09:05:13.083 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-1 RUNNING
+09:05:13.147 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 2, encoche à 1 cran du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-1, clickable=false, bounds=[232,1681][310,1760], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=232, y=1681, width=78, height=79))
+09:05:14.343 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+09:05:14.344 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (271, 1720) using hierarchy based logic for wait
+09:05:19.713 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+09:05:19.713 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-1 COMPLETED
+09:05:19.713 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: suivante is visible RUNNING
+09:05:19.886 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: suivante is visible COMPLETED
+09:05:19.886 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 4000 ms RUNNING
+09:05:19.887 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 4000
+09:05:19.887 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:05:19.887 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:20.893 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:05:20.894 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:22.048 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 4000 ms COMPLETED
+09:05:22.048 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 03-porte-ouverte RUNNING
+09:05:22.048 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:05:22.048 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:22.979 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 03-porte-ouverte COMPLETED
+09:05:22.979 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+09:05:22.980 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://porte/6 RUNNING
+09:05:22.980 [ INFO] maestro.Maestro.openLink: Opening link laporte://porte/6 for app: com.stevesaul.laporte with autoVerify config as false
+09:05:24.847 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://porte/6 COMPLETED
+09:05:24.847 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+09:05:31.949 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:31.949 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+09:05:31.949 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+09:05:32.164 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:32.164 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+09:05:32.164 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Abrir" is visible RUNNING
+09:05:32.334 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:32.335 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Abrir" is visible SKIPPED
+09:05:32.335 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "開く" is visible RUNNING
+09:05:32.540 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:32.540 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "開く" is visible SKIPPED
+09:05:32.540 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "열기" is visible RUNNING
+09:05:32.752 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:32.752 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "열기" is visible SKIPPED
+09:05:32.752 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-2 is visible RUNNING
+09:05:32.850 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-2 is visible COMPLETED
+09:05:32.850 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+09:05:32.850 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 3000 ms RUNNING
+09:05:32.850 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 3000
+09:05:32.850 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:05:32.850 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:33.707 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:05:33.707 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:34.680 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 3000 ms COMPLETED
+09:05:34.680 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 02-porte6-en-jeu RUNNING
+09:05:34.681 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:05:34.681 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:35.519 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 02-porte6-en-jeu COMPLETED
+09:05:35.519 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+09:05:35.519 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://portes RUNNING
+09:05:35.519 [ INFO] maestro.Maestro.openLink: Opening link laporte://portes for app: com.stevesaul.laporte with autoVerify config as false
+09:05:36.588 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://portes COMPLETED
+09:05:36.588 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+09:05:43.703 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:43.703 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+09:05:43.703 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+09:05:43.834 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:43.834 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+09:05:43.834 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Abrir" is visible RUNNING
+09:05:43.994 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:43.994 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Abrir" is visible SKIPPED
+09:05:43.994 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "開く" is visible RUNNING
+09:05:44.140 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:44.140 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "開く" is visible SKIPPED
+09:05:44.140 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "열기" is visible RUNNING
+09:05:44.274 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+09:05:44.274 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "열기" is visible SKIPPED
+09:05:44.274 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: porte-4 is visible RUNNING
+09:05:44.341 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: porte-4 is visible COMPLETED
+09:05:44.341 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+09:05:44.341 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 2000 ms RUNNING
+09:05:44.341 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 2000
+09:05:44.342 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:05:44.342 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:44.525 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+09:05:44.525 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:44.812 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 2000 ms COMPLETED
+09:05:44.813 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 05-les-portes RUNNING
+09:05:44.813 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+09:05:44.813 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+09:05:44.964 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 05-les-portes COMPLETED
