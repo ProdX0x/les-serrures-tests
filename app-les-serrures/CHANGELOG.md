@@ -1,5 +1,10 @@
 # Versions
 
+## v1.0.3 (22/12, envoyée sur TestFlight avec l'accord de Stéphane)
+
+- Construite avec Xcode 27.3 (SDK iOS 27, exigé par Apple à partir d'avril 2027) ; scénarios complets verts sur iPhone simulé.
+- Carnet des souvenirs : mini-animations peintes avec les dalles, le cube et la porte du plateau.
+
 ## v1.0.2 (21/12, validée par Stéphane, envoyée sur TestFlight)
 
 - Plateau : ligne d'étoiles retirée (elles ne bougeaient pas en jeu et doublonnaient l'écran de victoire) ; « n / 3 serrures » retiré (la plaque des formes le montre déjà).
