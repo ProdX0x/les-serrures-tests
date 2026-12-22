@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PanResponder, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -39,10 +39,10 @@ const EASE = Easing.out(Easing.cubic);
 type Nom = 'interieur' | 'exterieur';
 const nomDe = (k: number): Nom => (k === 0 ? 'interieur' : 'exterieur');
 
-function Icone({ name, size, color }: { name: string; size: number; color: string }) {
+function Icone({ name, size, color }: { name: SymbolViewProps['name']; size: number; color: string }) {
   return (
     <SymbolView
-      name={name as never}
+      name={name}
       size={size}
       tintColor={color}
       fallback={<View style={{ width: size, height: size }} />}
@@ -597,7 +597,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
             accessibilityLabel={t('retour')}
             onPress={() => router.back()}
             style={[styles.rond, { top: ins.top + 6 }]}>
-            <Icone name="arrow.left" size={18} color={colors.titre} />
+            <Icone name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }} size={18} color={colors.titre} />
           </Pressable>
         )}
         {scene ? (

@@ -1,4 +1,8 @@
+import { MaterialSymbols_400Regular_Filled } from '@expo-google-fonts/material-symbols/400Regular_Filled';
 import { SymbolView } from 'expo-symbols';
+
+// Sur Android, la main pleine vient des Material Symbols « remplis ».
+const PLEIN = { name: 'MaterialSymbols_400Regular_Filled', font: MaterialSymbols_400Regular_Filled };
 import { useEffect } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -75,7 +79,7 @@ export function MainGuide({
           { left: cx + rf * Math.cos(am) - 20, top: cy + rf * Math.sin(am) - 20 },
         ]}>
         <SymbolView
-          name={dir === -1 ? 'arrow.clockwise' : 'arrow.counterclockwise'}
+          name={dir === -1 ? { ios: 'arrow.clockwise', android: 'rotate_right', web: 'rotate_right' } : { ios: 'arrow.counterclockwise', android: 'rotate_left', web: 'rotate_left' }}
           size={34}
           tintColor={jeu.lueur}
           fallback={<View style={styles.flecheWeb} />}
@@ -86,7 +90,8 @@ export function MainGuide({
         <View style={styles.appui} />
         <View style={[styles.main, { width: TAILLE, height: TAILLE }]}>
           <SymbolView
-            name="hand.point.up.left.fill"
+            name={{ ios: 'hand.point.up.left.fill', android: 'pan_tool_alt', web: 'pan_tool_alt' }}
+            weight={{ ios: 'regular', android: PLEIN }}
             size={TAILLE}
             tintColor={colors.ivoireClair}
             fallback={<View style={styles.mainWeb} />}

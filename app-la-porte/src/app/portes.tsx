@@ -37,7 +37,7 @@ export default function Portes() {
             accessibilityLabel={t('retour')}
             onPress={() => router.back()}
             style={styles.rond}>
-            <SymbolView name="arrow.left" size={18} tintColor={colors.titre} fallback={<View />} />
+            <SymbolView name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }} size={18} tintColor={colors.titre} fallback={<View />} />
           </Pressable>
           <Text style={styles.titre} accessibilityRole="header" maxFontSizeMultiplier={1.3}>
             {t('lesPortes')}
@@ -82,7 +82,7 @@ export default function Portes() {
                       <Image source={embleme} style={styles.emblemeImage} contentFit="contain" />
                     </View>
                   ) : !libre ? (
-                    <SymbolView name="lock.fill" size={18} tintColor={colors.or} fallback={<View />} />
+                    <SymbolView name={{ ios: 'lock.fill', android: 'lock', web: 'lock' }} size={18} tintColor={colors.or} fallback={<View />} />
                   ) : null}
                 </View>
                 <Text style={styles.nom} numberOfLines={2} maxFontSizeMultiplier={1.3}>
