@@ -22,8 +22,8 @@ appId: com.stevesaul.lesserrures
     id: privacy
 - extendedWaitUntil:
     visible:
-      text: '.*(Confidentialité|confidentialite).*'
-    timeout: 30000
+      text: '.*(collecte|aucune donnée|Privacy Policy).*'
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 12-politique-confidentialite

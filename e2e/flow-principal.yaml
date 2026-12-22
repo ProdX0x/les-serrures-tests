@@ -20,9 +20,18 @@ appId: com.stevesaul.lesserrures
       id: switch-dpad
     timeout: 10000
 - waitForAnimationToEnd
-- tapOn:
-    id: switch-dpad
-    retryTapIfNoChange: false
+# La feuille des Réglages peut encore glisser : on retape tant que l'interrupteur reste à 0 (au plus 3 fois)
+- repeat:
+    times: 3
+    while:
+      visible:
+        id: switch-dpad
+        text: '0'
+    commands:
+      - waitForAnimationToEnd
+      - tapOn:
+          id: switch-dpad
+          retryTapIfNoChange: false
 - tapOn:
     id: switch-sound
     retryTapIfNoChange: false
