@@ -13,7 +13,13 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleLocalizations": ["fr", "en", "es", "ja", "ko"],
+        "CFBundleLocalizations": [
+          "fr",
+          "en",
+          "es",
+          "ja",
+          "ko"
+        ],
         "CFBundleDevelopmentRegion": "fr"
       }
     },
@@ -32,7 +38,18 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-localization",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "fr",
+            "en",
+            "es",
+            "ja",
+            "ko"
+          ]
+        }
+      ],
       [
         "expo-splash-screen",
         {

@@ -25,13 +25,31 @@ appId: com.stevesaul.laporte
     id: "anneau-0"
 - assertNotVisible:
     id: "entrer"
-- swipe:
-    start: 1%, 60%
-    end: 90%, 60%
-    duration: 900
-- waitForAnimationToEnd
-- takeScreenshot: porte1-apres-glisser-bord
-- assertVisible:
-    id: "anneau-0"
-- assertNotVisible:
-    id: "entrer"
+# Depuis le bord gauche : sur iPhone le geste retour est coupé sur l'écran de jeu ;
+# sur Android c'est le geste « retour » du système, qui doit ramener proprement à l'accueil.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          start: 1%, 60%
+          end: 90%, 60%
+          duration: 900
+      - waitForAnimationToEnd
+      - takeScreenshot: porte1-apres-glisser-bord
+      - assertVisible:
+          id: "anneau-0"
+      - assertNotVisible:
+          id: "entrer"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - swipe:
+          start: 1%, 60%
+          end: 90%, 60%
+          duration: 900
+      - waitForAnimationToEnd
+      - takeScreenshot: porte1-retour-android
+      - assertVisible:
+          id: "entrer"
