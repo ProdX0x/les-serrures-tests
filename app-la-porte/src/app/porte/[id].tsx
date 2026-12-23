@@ -76,7 +76,7 @@ function AnneauJeu({ nom, deg, k }: { nom: Nom; deg: SharedValue<number>; k: num
   );
 }
 
-const MAX_ANNEAUX = 6;
+const MAX_ANNEAUX = 8; // 4 serrures × 2 anneaux (portes 15 et 16)
 const MAX_SERRURES = 4;
 
 type Point = { x: number; y: number };
@@ -285,7 +285,9 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   const d3 = useSharedValue(-(L.start[3] ?? 0) * STEP);
   const d4 = useSharedValue(-(L.start[4] ?? 0) * STEP);
   const d5 = useSharedValue(-(L.start[5] ?? 0) * STEP);
-  const degs = [d0, d1, d2, d3, d4, d5].slice(0, MAX_ANNEAUX);
+  const d6 = useSharedValue(-(L.start[6] ?? 0) * STEP);
+  const d7 = useSharedValue(-(L.start[7] ?? 0) * STEP);
+  const degs = [d0, d1, d2, d3, d4, d5, d6, d7].slice(0, MAX_ANNEAUX);
   // Angle visé par chaque anneau, tenu côté JS : on ne part jamais de la valeur animée en cours,
   // sinon des gestes rapides laissent l'anneau entre deux crans alors que le jeu le croit en place.
   const cibles = useRef(L.rings.map((_, i) => -(L.start[i] ?? 0) * STEP));
