@@ -259,7 +259,7 @@ jobs:
         run: |
           cp app.apk "${{ inputs.publier_apk }}.apk"
           gh release delete "${{ inputs.publier_apk }}" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
-          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.apk" -R "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "APK de test (installation directe, hors Play Store)."
+          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.apk" -R "${{ github.repository }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "APK de test (installation directe, hors Play Store)."
   android_aab:
     # Fichier de publication Android (AAB signé, clé gardée chez Expo), construit sur Linux, jamais envoyé.
     if: inputs.aab != ''
@@ -312,7 +312,13 @@ jobs:
         run: |
           cp app.aab "${{ inputs.publier_apk }}.aab"
           gh release delete "${{ inputs.publier_apk }}" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
-          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.aab" -R "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "Fichier de publication Android (AAB signé) à envoyer dans la Play Console."
+          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.aab" -R "${{ github.repository }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "Fichier de publication Android (AAB signé) à envoyer dans la Play Console." || {
+            echo "Publication GitHub refusée : AAB déposé sur la branche fichiers${{ inputs.suffixe }}"
+            mkdir -p /tmp/f && cp app.aab "/tmp/f/${{ inputs.publier_apk }}.aab" && cd /tmp/f && git init -q && git checkout -qb fichiers${{ inputs.suffixe }}
+            git config user.email "captures-bot@users.noreply.github.com" && git config user.name captures-bot
+            git add -A && git commit -qm "AAB (run ${{ github.run_id }})"
+            git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fichiers${{ inputs.suffixe }}
+          }
   testflight:
     # Build iOS signé (identifiants stockés chez Expo), construit sur le Mac de GitHub, sans quota Expo.
     if: inputs.testflight != ''
