@@ -11,7 +11,7 @@ import Animated, {
   withTiming,
   ZoomIn,
 } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { LevelData } from '@/domain/engine';
 import { AppText } from '@/components/ui/AppText';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -53,13 +53,16 @@ export function WinOverlay({ level, steps, stars, record, revealedKey, total, on
         ? t('win.recordNew')
         : t('win.recordHint', { min: level.min });
   const delay = (ms: number) => (reduce ? 0 : ms);
+  // Marges du système lues par le hook : le composant SafeAreaView, mesuré pendant le fondu d'entrée,
+  // renvoyait 0 sur Android (titre sous la barre d'état).
+  const insets = useSafeAreaInsets();
 
   return (
     <Animated.View
       entering={reduce ? undefined : FadeIn.duration(motion.normal)}
       style={styles.root}
       accessibilityViewIsModal>
-      <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <View style={[styles.safe, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <Animated.View entering={reduce ? undefined : FadeInUp.delay(delay(300))}>
           <Title text={t('win.title')} lines={1} />
         </Animated.View>
@@ -115,7 +118,7 @@ export function WinOverlay({ level, steps, stars, record, revealedKey, total, on
             </View>
           </Animated.View>
         </View>
-      </SafeAreaView>
+      </View>
     </Animated.View>
   );
 }

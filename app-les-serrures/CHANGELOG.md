@@ -5,6 +5,7 @@
 - Nouveau monde 6 « Le Seuil » : 8 portes expertes sur plateaux 7×7, toutes les règles à la fois (formes, rouges qui refusent, poussée). Records de 36 à 56 pas (le monde 5 culminait à 36). Ouvert après 4 portes du monde 5.
 - Chaque porte est vérifiée par le solveur du jeu (solution exacte au nombre de pas du record) ; générateur reproductible : tools/generer-monde.ts.
 - Textes FR/EN du monde 6 : nom, consigne, règle et clé du Carnet des souvenirs. L'accueil compte désormais 6 mondes et 40 portes.
+- Android : sur l'écran « Porte ouverte ! », le titre passait sous la barre d'état (heure, batterie) ; marges du système désormais appliquées (défaut présent depuis la 1.0.4).
 
 ## v1.0.5 (23/12, lot de finitions Android demandé par Stéphane)
 
