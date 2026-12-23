@@ -1,0 +1,41 @@
+00:56:21.743 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+00:56:21.749 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+00:56:21.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+00:56:21.750 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+00:56:21.751 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.stevesaul.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) RUNNING
+00:56:21.753 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.lesserrures
+00:56:23.836 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.lesserrures
+00:56:23.837 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.lesserrures app during launch
+00:56:24.585 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.stevesaul.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) COMPLETED
+00:56:24.588 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: play is visible RUNNING
+00:56:37.170 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: play is visible COMPLETED
+00:56:37.171 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: settings RUNNING
+00:56:43.653 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Réglages, hintText=, ignoreBoundsFiltering=false, resource-id=settings, clickable=true, bounds=[891,147][1017,273], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[891,147][1017,273], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[891,147][1017,273], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[929,185][979,234], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[929,185][979,234], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=891, y=147, width=126, height=126))
+00:56:50.175 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+00:56:50.183 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (954, 210) using hierarchy based logic for wait
+00:57:36.374 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+00:57:36.383 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: settings COMPLETED
+00:57:36.384 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: privacy is visible RUNNING
+00:57:47.056 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: privacy is visible COMPLETED
+00:57:47.057 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:57:47.060 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:57:47.074 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:57:47.074 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:57:50.210 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:57:50.211 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:57:54.315 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:57:54.316 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 11-reglages-confidentialite RUNNING
+00:57:54.318 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:57:54.325 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:57:56.219 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 11-reglages-confidentialite COMPLETED
+00:57:56.220 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: privacy RUNNING
+00:58:03.236 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Confidentialité, hintText=, ignoreBoundsFiltering=false, resource-id=privacy, clickable=true, bounds=[63,1897][1017,2044], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.View, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[63,1897][1017,2044], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=Confidentialité, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[391,1939][688,2002], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=63, y=1897, width=954, height=147))
+00:58:09.680 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+00:58:09.682 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 1970) using hierarchy based logic for wait
+00:58:20.280 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+00:58:20.280 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: privacy COMPLETED
+00:58:20.281 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that ".*(collecte|aucune donnée|Privacy Policy).*" is visible RUNNING
+00:59:20.371 [ERROR] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandFailed: Assertion is false: ".*(collecte|aucune donnée|Privacy Policy).*" is visible
+00:59:20.505 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:59:20.505 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:59:20.627 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that ".*(collecte|aucune donnée|Privacy Policy).*" is visible FAILED

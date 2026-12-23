@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="2" failures="2" time="342.117" timestamp="2026-12-23T00:56:20">
+    <testcase id="confidentialite" name="confidentialite" classname="confidentialite" file="e2e/serrures/confidentialite.yaml" time="180.383" timestamp="2026-12-23T00:56:20" status="ERROR">
+      <failure>Assertion is false: ".*(collecte|aucune donnée|Privacy Policy).*" is visible</failure>
+    </testcase>
+    <testcase id="flow-principal" name="flow-principal" classname="flow-principal" file="e2e/flow-principal.yaml" time="161.703" timestamp="2026-12-23T00:59:21" status="ERROR">
+      <failure>Assertion is false: id: dpad-right is visible</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
