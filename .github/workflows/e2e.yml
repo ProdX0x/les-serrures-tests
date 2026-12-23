@@ -50,6 +50,10 @@ on:
         description: "Dossier de l'app à construire en APK sur la machine Linux (remplace android_url), vide = rien"
         required: false
         default: ''
+      publier_apk:
+        description: "Nom de la publication GitHub (release) où déposer l'APK construit, vide = rien"
+        required: false
+        default: ''
       android_api:
         description: "Niveau d'API de l'émulateur Android (ex. 30 = Android 11), vide = 36 si construit, sinon 34"
         required: false
@@ -244,6 +248,14 @@ jobs:
         with:
           name: apk${{ inputs.suffixe }}
           path: app.apk
+      - name: Publier l'APK (lien direct, pour installer sur un téléphone)
+        if: inputs.publier_apk != '' && inputs.construire_android != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app.apk "${{ inputs.publier_apk }}.apk"
+          gh release delete "${{ inputs.publier_apk }}" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
+          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.apk" -R "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "APK de test (installation directe, hors Play Store)."
   testflight:
     # Build iOS signé (identifiants stockés chez Expo), construit sur le Mac de GitHub, sans quota Expo.
     if: inputs.testflight != ''
