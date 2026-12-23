@@ -92,3 +92,62 @@ export function hint(L: Level, s: number[], d: Int8Array): { i: number; dir: 1 |
     }
   return null;
 }
+
+/**
+ * Inverse, modulo K, de la matrice des gestes (colonne i = effet d'un cran de l'anneau i),
+ * ou null si elle n'est pas inversible. Les gestes s'additionnent et commutent :
+ * quand la matrice est inversible, il existe un seul nombre de crans (modulo K) par anneau
+ * qui ouvre la porte, et la solution la plus courte s'en déduit sans exploration.
+ */
+function inverseModK(L: Level): number[][] | null {
+  const n = L.rings.length;
+  const K = L.K;
+  const m = (x: number) => ((x % K) + K) % K;
+  // A[j][i] = moves[i][j], augmentée de l'identité.
+  const A = Array.from({ length: n }, (_, j) => [
+    ...L.moves.map((v) => m(v[j])),
+    ...Array.from({ length: n }, (_, c) => (c === j ? 1 : 0)),
+  ]);
+  const inv = (a: number) => {
+    for (let x = 1; x < K; x++) if ((a * x) % K === 1) return x;
+    return -1;
+  };
+  for (let col = 0; col < n; col++) {
+    let p = -1;
+    for (let r = col; r < n; r++) if (inv(A[r][col]) > 0) { p = r; break; }
+    if (p < 0) return null;
+    [A[col], A[p]] = [A[p], A[col]];
+    const f = inv(A[col][col]);
+    A[col] = A[col].map((x) => m(x * f));
+    for (let r = 0; r < n; r++)
+      if (r !== col && A[r][col]) {
+        const g = A[r][col];
+        A[r] = A[r].map((x, c) => m(x - g * A[col][c]));
+      }
+  }
+  return A.map((row) => row.slice(n));
+}
+
+/**
+ * Solveur du prochain bon geste. Grandes portes : calcul direct (instantané).
+ * Petites portes dont la matrice n'est pas inversible : exploration complète (rapide, peu d'états).
+ */
+export function solveur(L: Level): (s: number[]) => { i: number; dir: 1 | -1 } | null {
+  const Ainv = inverseModK(L);
+  if (Ainv) {
+    const K = L.K;
+    return (s) => {
+      // c = A⁻¹ · (−s) : nombre de crans (sens +1) à donner à chaque anneau.
+      for (let i = 0; i < Ainv.length; i++) {
+        const c = ((Ainv[i].reduce((a, x, j) => a - x * s[j], 0) % K) + K) % K;
+        if (c) return { i, dir: c <= K / 2 ? 1 : -1 };
+      }
+      return null;
+    };
+  }
+  let d: Int8Array | null = null;
+  return (s) => {
+    if (!d) d = bfs(L);
+    return hint(L, s, d);
+  };
+}

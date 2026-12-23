@@ -22,7 +22,7 @@ import levels from '@/data/levels.json';
 import { MainGuide } from '@/components/MainGuide';
 import { enregistrerPorte } from '@/services/preferences';
 import { disposer } from '@/domain/disposition';
-import { apply, bfs, hint, type LevelData, openLocks, prep } from '@/domain/engine';
+import { apply, type LevelData, openLocks, prep, solveur } from '@/domain/engine';
 import { colors, fonts, jeu } from '@/theme';
 
 const IMG = {
@@ -276,7 +276,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   const [gestes, setGestes] = useState(0);
   const [gagne, setGagne] = useState(false);
   const [aide, setAide] = useState<{ i: number; dir: 1 | -1 } | null>(null);
-  const dist = useRef<Int8Array | null>(null);
+  const conseil = useRef<ReturnType<typeof solveur> | null>(null);
 
   // Angles affichés (sens horaire, en degrés), continus pour que l'anneau tourne toujours par le plus court.
   const d0 = useSharedValue(-(L.start[0] ?? 0) * STEP);
@@ -453,8 +453,8 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   // La main montre le prochain bon geste (calculé par le solveur) et reste jusqu'au geste suivant.
   const montrerGeste = () => {
     if (etat.current.gagne) return;
-    if (!dist.current) dist.current = bfs(L);
-    setAide(hint(L, etat.current.s, dist.current));
+    if (!conseil.current) conseil.current = solveur(L);
+    setAide(conseil.current(etat.current.s));
   };
   const demanderIndice = montrerGeste;
 
@@ -471,12 +471,12 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   // Intro : la main fait elle-même les bons gestes, la légende explique, puis on enchaîne.
   useEffect(() => {
     if (!scene) return;
-    if (!dist.current) dist.current = bfs(L);
+    if (!conseil.current) conseil.current = solveur(L);
     const minuteries: ReturnType<typeof setTimeout>[] = [];
     let ms = 700;
     let etatDemo = L.start.slice();
     while (!openLocks(L, etatDemo).every(Boolean)) {
-      const h = hint(L, etatDemo, dist.current);
+      const h = conseil.current(etatDemo);
       if (!h) break;
       minuteries.push(setTimeout(() => setAide(h), ms));
       minuteries.push(setTimeout(() => tourner(h.i, h.dir), ms + 1150));

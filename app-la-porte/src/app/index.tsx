@@ -187,7 +187,7 @@ export default function Accueil() {
         <View style={styles.ligne}>
           <View style={styles.tiret} />
           <Text style={styles.sousTitre} maxFontSizeMultiplier={1.4}>
-            {ouvertes === 0 ? t('sousTitre') : t('ouvertes', { n: ouvertes, total })}
+            {ouvertes === 0 ? t('sousTitre', { n: total }) : t('ouvertes', { n: ouvertes, total })}
           </Text>
           <View style={styles.tiret} />
         </View>

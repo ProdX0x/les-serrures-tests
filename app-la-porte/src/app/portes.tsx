@@ -12,7 +12,7 @@ import { colors, fonts, jeu } from '@/theme';
 
 const embleme = require('../../assets/accueil/anneau-interieur.png');
 
-/** Les 8 portes : rejouer une porte ouverte, ouvrir la suivante. Les autres restent fermées. */
+/** Les portes : rejouer une porte ouverte, ouvrir la suivante. Les autres restent fermées. */
 export default function Portes() {
   const { t } = useTranslation();
   const ins = useSafeAreaInsets();
