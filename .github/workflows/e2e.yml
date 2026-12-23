@@ -50,6 +50,10 @@ on:
         description: "Dossier de l'app à construire en APK sur la machine Linux (remplace android_url), vide = rien"
         required: false
         default: ''
+      aab:
+        description: "Dossier de l'app à construire en AAB de publication (jamais envoyé), vide = rien"
+        required: false
+        default: ''
       publier_apk:
         description: "Nom de la publication GitHub (release) où déposer l'APK construit, vide = rien"
         required: false
@@ -256,6 +260,59 @@ jobs:
           cp app.apk "${{ inputs.publier_apk }}.apk"
           gh release delete "${{ inputs.publier_apk }}" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
           gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.apk" -R "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "APK de test (installation directe, hors Play Store)."
+  android_aab:
+    # Fichier de publication Android (AAB signé, clé gardée chez Expo), construit sur Linux, jamais envoyé.
+    if: inputs.aab != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Libérer de la place
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY/CodeQL" || true; df -h /
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build AAB (local, profil production)
+        working-directory: ${{ inputs.aab }}
+        run: |
+          npm ci
+          npx -y eas-cli@latest build --local -p android --profile production --non-interactive --output "$GITHUB_WORKSPACE/app.aab"
+      - name: Lire les versions Android de l'AAB
+        run: |
+          mkdir -p out
+          curl -sL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar dump manifest --bundle app.aab > out/manifest.xml
+          grep -E "package=|versionCode|versionName|uses-sdk|compileSdk" out/manifest.xml | tee out/aab-versions.txt
+          ls -la app.aab | tee -a out/aab-versions.txt
+      - name: Publier l'AAB (branche aab)
+        if: always()
+        run: |
+          mkdir -p out && cd out
+          git init -q -b aab${{ inputs.suffixe }}
+          git config user.name "captures-bot"
+          git config user.email "captures-bot@users.noreply.github.com"
+          git add -A && git commit -qm "AAB (run ${{ github.run_id }})" || exit 0
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aab${{ inputs.suffixe }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab${{ inputs.suffixe }}
+          path: app.aab
+          retention-days: 90
+      - name: Publier l'AAB (lien direct pour la Play Console)
+        if: inputs.publier_apk != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app.aab "${{ inputs.publier_apk }}.aab"
+          gh release delete "${{ inputs.publier_apk }}" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
+          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.aab" -R "${{ github.repository }}" --target "${{ github.sha }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "Fichier de publication Android (AAB signé) à envoyer dans la Play Console."
   testflight:
     # Build iOS signé (identifiants stockés chez Expo), construit sur le Mac de GitHub, sans quota Expo.
     if: inputs.testflight != ''
