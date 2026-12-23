@@ -5,7 +5,7 @@ import levelsJson from './levels.json';
 export const LEVELS = levelsJson as LevelData[];
 const DAILY = dailyJson as LevelData[];
 
-export const WORLD_IDS = [1, 2, 3, 4, 5] as const;
+export const WORLD_IDS = [1, 2, 3, 4, 5, 6] as const;
 
 export function getLevel(id: string): LevelData | undefined {
   if (id.startsWith('daily-')) return getDaily(id.slice(6));

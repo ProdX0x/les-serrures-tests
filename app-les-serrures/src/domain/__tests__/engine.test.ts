@@ -70,7 +70,7 @@ describe('moteur', () => {
 
 describe('niveaux', () => {
   it.each(LEVELS.map((l) => [l.id, l] as const))('%s est soluble en exactement son record', (_id, l) => {
-    const r = solve(parseLevel(l));
+    const r = solve(parseLevel(l), 1_000_000);
     expect(r.path?.length).toBe(l.min);
   });
 

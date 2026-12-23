@@ -13,7 +13,7 @@ import { EMBLEMS, StarPlate } from '@/components/ui/Painted';
 import { Pressy } from '@/components/ui/Pressy';
 import { RoundButton } from '@/components/ui/RoundButton';
 import { Title } from '@/components/ui/Title';
-import { LEVELS } from '@/data';
+import { LEVELS, WORLD_IDS } from '@/data';
 import { currentStreak, localDateString, nextLevelId, totalStars } from '@/domain/progress';
 import { playSound } from '@/services/sound';
 import { useProgress } from '@/state/store';
@@ -83,7 +83,7 @@ export default function Home() {
             testID="play"
           />
           <AppText variant="label" color="title" align="center">
-            {t('home.summary', { worlds: 5, levels: LEVELS.length })}
+            {t('home.summary', { worlds: WORLD_IDS.length, levels: LEVELS.length })}
           </AppText>
           <View style={styles.row}>
             <Chip
