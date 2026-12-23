@@ -1,4 +1,5 @@
 import { SymbolView } from 'expo-symbols';
+import { Platform } from 'react-native';
 import type { ComponentProps } from 'react';
 import { colors } from '@/theme';
 
@@ -35,6 +36,17 @@ export const ICONS = {
 
 export type IconName = keyof typeof ICONS;
 
+/**
+ * Les triangles Material (arrow_drop_*, arrow_left/right) n'occupent qu'un tiers de leur boîte,
+ * alors que les triangles SF Symbols la remplissent : on les agrandit sur Android pour garder le même poids visuel.
+ */
+const ANDROID_SCALE: Partial<Record<IconName, number>> = {
+  triUp: 2,
+  triDown: 2,
+  triLeft: 2,
+  triRight: 2,
+};
+
 export function Icon({
   name,
   size = 22,
@@ -44,5 +56,6 @@ export function Icon({
   size?: number;
   color?: keyof typeof colors;
 }) {
-  return <SymbolView name={ICONS[name]} size={size} tintColor={colors[color]} />;
+  const scale = Platform.OS === 'android' ? (ANDROID_SCALE[name] ?? 1) : 1;
+  return <SymbolView name={ICONS[name]} size={size * scale} tintColor={colors[color]} />;
 }

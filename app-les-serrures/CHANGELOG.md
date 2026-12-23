@@ -1,5 +1,10 @@
 # Versions
 
+## v1.0.5 (23/12, lot de finitions Android demandé par Stéphane)
+
+- Android : flèches de la croix de direction agrandies (les triangles Material n'occupaient qu'un tiers de leur case).
+- Android : réglage `edgeToEdgeEnabled` retiré d'app.json (Android 16 impose le plein écran, Expo le signalait comme obsolète).
+
 ## v1.0.4 (22/12, accord TestFlight de Stéphane)
 
 - Réglages : ligne « Confidentialité » qui ouvre la politique de confidentialité dans un navigateur intégré (règle Apple 5.1.1), lisible par VoiceOver (rôle lien + indice).
