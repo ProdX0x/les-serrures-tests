@@ -153,7 +153,7 @@ jobs:
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
         run: |
           mkdir -p shots
-          maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
+          maestro test -e APP_ID=com.stevesaul.laporte ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
       - name: Captures
         if: always()
         run: find shots ~/.maestro/tests \( -name "*.png" -o -name "*.mp4" \) -exec cp {} shots/ \; 2>/dev/null; cp ./*.mp4 shots/ 2>/dev/null || true; cp xcode-version.txt shots/ 2>/dev/null || true; xcrun simctl list devices booted > shots/simulateur.txt || true
@@ -228,7 +228,7 @@ jobs:
             adb install -r app.apk
             adb shell cmd locale set-app-locales $PAQUET --locales ${{ inputs.langue || 'fr-FR' }} || true
             mkdir -p shots
-            maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
+            maestro test -e APP_ID=net.steves.laporte ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
       - name: Captures
         if: always()
         run: find shots ~/.maestro/tests \( -name "*.png" -o -name "*.mp4" \) -exec cp {} shots/ \; 2>/dev/null || true; cp ./*.mp4 shots/ 2>/dev/null || true
