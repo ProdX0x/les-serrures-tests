@@ -35,24 +35,46 @@ appId: com.stevesaul.lesserrures
     timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: 02-monde-6-liste
-- openLink: lesserrures://play/6-8
-- tapOn:
-    text: "Ouvrir|Open"
-    optional: true
-- extendedWaitUntil:
-    visible:
-      id: board
-    timeout: 15000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "lesserrures://play/6-8"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: board
+          timeout: 10000
 - waitForAnimationToEnd
 - takeScreenshot: 03-porte-6-8
-- openLink: lesserrures://play/6-1
-- tapOn:
-    text: "Ouvrir|Open"
-    optional: true
-- extendedWaitUntil:
-    visible:
-      id: board
-    timeout: 15000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "lesserrures://play/6-1"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: board
+          timeout: 10000
 - waitForAnimationToEnd
 - takeScreenshot: 04-porte-6-1
 - tapOn:
