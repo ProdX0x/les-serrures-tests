@@ -27,14 +27,14 @@ appId: com.stevesaul.lesserrures
     commands:
       - extendedWaitUntil:
           visible:
-            text: '.*(sans compte|without an account|No thanks|Non merci|collecte|aucune donnée).*'
+            text: '.*(sans compte|without an account|No thanks|Non merci|Accepter et continuer|Accept & continue|collecte|aucune donnée).*'
           timeout: 20000
           optional: true
       - tapOn:
-          text: '.*(sans compte|without an account|No thanks|Non merci).*'
+          text: '.*(sans compte|without an account|No thanks|Non merci|Accepter et continuer|Accept & continue).*'
           optional: true
       - tapOn:
-          text: '.*(sans compte|without an account|No thanks|Non merci).*'
+          text: '.*(sans compte|without an account|No thanks|Non merci|Accepter et continuer|Accept & continue).*'
           optional: true
 - extendedWaitUntil:
     visible:
