@@ -236,6 +236,14 @@ jobs:
           git config user.email "captures-bot@users.noreply.github.com"
           git add -A && git commit -qm "AAB (run ${{ github.run_id }})" || exit 0
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aab${{ inputs.suffixe }}
+      - name: Joindre l'AAB à une version GitHub (téléchargeable pour l'envoi sur Play Console)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "aab${{ inputs.suffixe }}" -y --cleanup-tag -R "${{ github.repository }}" || true
+          cp app.aab "les-serrures${{ inputs.suffixe }}.aab"
+          gh release create "aab${{ inputs.suffixe }}" "les-serrures${{ inputs.suffixe }}.aab" --prerelease --target "${{ github.sha }}" \
+            -t "AAB${{ inputs.suffixe }}" -n "Build Android de test (run ${{ github.run_id }})" -R "${{ github.repository }}"
       - uses: actions/upload-artifact@v4
         # L'AAB (> 100 Mo) ne passe pas dans git : il est gardé 90 jours en artefact du run.
         with:
