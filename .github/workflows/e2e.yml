@@ -226,7 +226,6 @@ jobs:
           java -jar bundletool.jar dump manifest --bundle app.aab > out/manifest.xml
           grep -E "package=|versionCode|versionName|uses-sdk|compileSdk" out/manifest.xml | tee out/aab-versions.txt
           ls -la app.aab | tee -a out/aab-versions.txt
-          cp app.aab out/les-serrures.aab
       - name: Publier l'AAB (branche aab)
         if: always()
         run: |
@@ -236,6 +235,12 @@ jobs:
           git config user.email "captures-bot@users.noreply.github.com"
           git add -A && git commit -qm "AAB (run ${{ github.run_id }})" || exit 0
           git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" aab${{ inputs.suffixe }}
+      - uses: actions/upload-artifact@v4
+        # L'AAB (> 100 Mo) ne passe pas dans git : il est gardé 90 jours en artefact du run.
+        with:
+          name: les-serrures-aab${{ inputs.suffixe }}
+          path: app.aab
+          retention-days: 90
   testflight:
     # Build iOS signé (identifiants stockés chez Expo), construit sur le Mac de GitHub, sans quota Expo.
     if: inputs.testflight != ''
