@@ -169,7 +169,7 @@ jobs:
           script: |
             L="${{ inputs.langue || 'fr-FR' }}"; adb root || true; sleep 3; adb shell setprop persist.sys.locale "$L" || true; adb shell setprop ctl.restart zygote || true; sleep 15; adb wait-for-device; for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done; adb shell getprop persist.sys.locale
             adb install -r app.apk
-            grep -rl 'com.stevesaul.lesserrures' e2e | xargs -r sed -i "s/com\.stevesaul\.lesserrures/$PAQUET/g"
+            grep -rl 'com.stevesaul.lesserrures' e2e app-*/e2e | xargs -r sed -i "s/com\.stevesaul\.lesserrures/$PAQUET/g"
             adb shell cmd locale set-app-locales $PAQUET --locales ${{ inputs.langue || 'fr-FR' }} || true
             mkdir -p shots
             maestro test ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
