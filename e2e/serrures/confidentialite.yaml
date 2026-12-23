@@ -20,6 +20,22 @@ appId: com.stevesaul.lesserrures
 - takeScreenshot: 11-reglages-confidentialite
 - tapOn:
     id: privacy
+# Android : premier lancement de Chrome sur un émulateur neuf (écran d'accueil de Chrome, pas de l'app)
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - extendedWaitUntil:
+          visible:
+            text: '.*(sans compte|without an account|No thanks|Non merci|collecte|aucune donnée).*'
+          timeout: 20000
+          optional: true
+      - tapOn:
+          text: '.*(sans compte|without an account|No thanks|Non merci).*'
+          optional: true
+      - tapOn:
+          text: '.*(sans compte|without an account|No thanks|Non merci).*'
+          optional: true
 - extendedWaitUntil:
     visible:
       text: '.*(collecte|aucune donnée|Privacy Policy).*'

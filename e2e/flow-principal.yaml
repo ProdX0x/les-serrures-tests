@@ -20,15 +20,26 @@ appId: com.stevesaul.lesserrures
       id: switch-dpad
     timeout: 10000
 - waitForAnimationToEnd
-# La feuille des Réglages peut encore glisser : on retape tant que l'interrupteur reste à 0 (au plus 3 fois)
-- repeat:
-    times: 3
-    while:
-      visible:
-        id: switch-dpad
-        text: '0'
+# La feuille des Réglages peut encore glisser (iOS) : on retape tant que l'interrupteur reste à 0 (au plus 3 fois)
+- runFlow:
+    when:
+      platform: iOS
     commands:
-      - waitForAnimationToEnd
+      - repeat:
+          times: 3
+          while:
+            visible:
+              id: switch-dpad
+              text: '0'
+          commands:
+            - waitForAnimationToEnd
+            - tapOn:
+                id: switch-dpad
+                retryTapIfNoChange: false
+- runFlow:
+    when:
+      platform: Android
+    commands:
       - tapOn:
           id: switch-dpad
           retryTapIfNoChange: false
