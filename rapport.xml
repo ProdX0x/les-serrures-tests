@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="12" failures="10" time="606.88" timestamp="2026-12-22T23:57:55">
+    <testcase id="fiche" name="fiche" classname="fiche" file="e2e/la-porte/fiche.yaml" time="158.222" timestamp="2026-12-22T23:57:55" status="SUCCESS"/>
+    <testcase id="battants" name="battants" classname="battants" file="e2e/la-porte/battants.yaml" time="44.126" timestamp="2026-12-23T00:00:34" status="SUCCESS"/>
+    <testcase id="portes-3-8" name="portes-3-8" classname="portes-3-8" file="e2e/la-porte/portes-3-8.yaml" time="404.283" timestamp="2026-12-23T00:01:18" status="ERROR">
+      <failure>Device server died during 'viewHierarchy' on emulator-5554 (762ms since last byte, connection age 610155ms): StatusRuntimeException: UNAVAILABLE</failure>
+    </testcase>
+    <testcase id="a-propos" name="a-propos" classname="a-propos" file="e2e/la-porte/a-propos.yaml" time="0.055" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="progression" name="progression" classname="progression" file="e2e/la-porte/progression.yaml" time="0.018" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="accueil-preuve" name="accueil-preuve" classname="accueil-preuve" file="e2e/la-porte/accueil-preuve.yaml" time="0.012" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="accueil-anneaux" name="accueil-anneaux" classname="accueil-anneaux" file="e2e/la-porte/accueil-anneaux.yaml" time="0.011" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="jeu-porte2" name="jeu-porte2" classname="jeu-porte2" file="e2e/la-porte/jeu-porte2.yaml" time="0.014" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="accueil-retouche" name="accueil-retouche" classname="accueil-retouche" file="e2e/la-porte/accueil-retouche.yaml" time="0.013" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="glisser-droite" name="glisser-droite" classname="glisser-droite" file="e2e/la-porte/glisser-droite.yaml" time="0.011" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="intro-guide" name="intro-guide" classname="intro-guide" file="e2e/la-porte/intro-guide.yaml" time="0.015" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+    <testcase id="icone" name="icone" classname="icone" file="e2e/la-porte/icone.yaml" time="0.015" timestamp="2026-12-23T00:08:02" status="ERROR">
+      <failure>Unknown error</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,54 @@
+00:00:34.055 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+00:00:34.055 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+00:00:34.055 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+00:00:34.055 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+00:00:34.056 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "com.stevesaul.laporte" with clear state RUNNING
+00:00:34.056 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.laporte
+00:00:35.466 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.laporte
+00:00:35.466 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.laporte app during launch
+00:00:35.514 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "com.stevesaul.laporte" with clear state COMPLETED
+00:00:35.515 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: entrer is visible RUNNING
+00:00:38.274 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: entrer is visible COMPLETED
+00:00:38.274 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://porte/1 RUNNING
+00:00:38.274 [ INFO] maestro.Maestro.openLink: Opening link laporte://porte/1 for app: com.stevesaul.laporte with autoVerify config as false
+00:00:42.356 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://porte/1 COMPLETED
+00:00:42.357 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+00:00:50.539 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+00:00:50.540 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+00:00:50.540 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-0 is visible RUNNING
+00:00:51.913 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-0 is visible COMPLETED
+00:00:51.914 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Start recording ouverture-battants RUNNING
+00:00:51.927 [ INFO] maestro.Maestro.startScreenRecording: Starting screen recording
+00:00:51.927 [ INFO] maestro.Maestro.startScreenRecording: Starting screen recording
+00:00:52.628 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Start recording ouverture-battants COMPLETED
+00:00:52.629 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://ouverte/2?g=5 RUNNING
+00:00:52.629 [ INFO] maestro.Maestro.openLink: Opening link laporte://ouverte/2?g=5 for app: com.stevesaul.laporte with autoVerify config as false
+00:00:59.234 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://ouverte/2?g=5 COMPLETED
+00:00:59.234 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+00:01:06.383 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandSkipped: null
+00:01:06.384 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+00:01:06.384 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-debut RUNNING
+00:01:06.385 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:01:06.385 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:01:07.349 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-debut COMPLETED
+00:01:07.349 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: suivante is visible RUNNING
+00:01:07.477 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: suivante is visible COMPLETED
+00:01:07.477 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 02-mi-course RUNNING
+00:01:07.478 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:01:07.478 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:01:08.448 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 02-mi-course COMPLETED
+00:01:08.448 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:01:08.448 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:01:08.448 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:01:08.448 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:01:09.560 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:01:09.560 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:01:10.797 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:01:10.798 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Stop recording RUNNING
+00:01:10.798 [ INFO] maestro.Maestro.close: Stopping screen recording
+00:01:14.031 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Stop recording COMPLETED
+00:01:14.031 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 03-porte-ouverte RUNNING
+00:01:14.032 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:01:14.032 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:01:15.039 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 03-porte-ouverte COMPLETED
+00:01:15.040 [ INFO] maestro.Maestro.close: Stopping screen recording
