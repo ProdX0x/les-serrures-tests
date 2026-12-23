@@ -3,6 +3,7 @@
 ## v1.0.5 (23/12, lot de finitions Android demandé par Stéphane)
 
 - Android : flèches de la croix de direction agrandies (les triangles Material n'occupaient qu'un tiers de leur case).
+- Identifiant d'app : net.steves.lesserrures sur iPhone et Android (décision de Stéphane du 23/12, tiré de steve-s.net, comme La porte) ; nouvelle fiche App Store.
 - Android : réglage `edgeToEdgeEnabled` retiré d'app.json (Android 16 impose le plein écran, Expo le signalait comme obsolète).
 
 ## v1.0.4 (22/12, accord TestFlight de Stéphane)
