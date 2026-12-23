@@ -41,10 +41,10 @@ export type IconName = keyof typeof ICONS;
  * alors que les triangles SF Symbols la remplissent : on les agrandit sur Android pour garder le même poids visuel.
  */
 const ANDROID_SCALE: Partial<Record<IconName, number>> = {
-  triUp: 2,
-  triDown: 2,
-  triLeft: 2,
-  triRight: 2,
+  triUp: 2.8,
+  triDown: 2.8,
+  triLeft: 2.8,
+  triRight: 2.8,
 };
 
 export function Icon({
