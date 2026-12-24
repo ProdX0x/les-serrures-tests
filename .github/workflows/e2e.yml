@@ -38,6 +38,10 @@ on:
         description: "Dossier de l'app à construire pour le simulateur iOS sur ce Mac, puis tester (ex. app-les-serrures)"
         required: false
         default: ''
+      appareil:
+        description: "Simulateur iOS (nom ou début du nom, ex. iPad Pro 13), vide = iPhone"
+        required: false
+        default: ''
       construire_android:
         description: "Dossier de l'app à construire en APK (Linux) puis tester sur émulateur, vide = rien"
         required: false
@@ -313,6 +317,7 @@ jobs:
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Démarrer un iPhone
         run: |
+          export APPAREIL="${{ inputs.appareil }}"
           UDID=$(xcrun simctl list devices available -j | python3 "$GITHUB_WORKSPACE/e2e/choisir-iphone.py")
           echo "UDID=$UDID" >> $GITHUB_ENV
           PREF="$HOME/Library/Developer/CoreSimulator/Devices/$UDID/data/Library/Preferences/.GlobalPreferences.plist"

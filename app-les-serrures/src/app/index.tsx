@@ -17,7 +17,7 @@ import { LEVELS, WORLD_IDS } from '@/data';
 import { currentStreak, localDateString, nextLevelId, totalStars } from '@/domain/progress';
 import { playSound } from '@/services/sound';
 import { useProgress } from '@/state/store';
-import { colors, fonts, spacing, touch } from '@/theme';
+import { colors, fonts, spacing, touch, column } from '@/theme';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -144,7 +144,7 @@ function Chip({
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
-  safe: { flex: 1, paddingHorizontal: spacing.xl },
+  safe: { flex: 1, paddingHorizontal: spacing.xl, ...column },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.xs },
   starsChip: { alignSelf: 'center' },
   starsInner: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

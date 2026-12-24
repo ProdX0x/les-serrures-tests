@@ -21,7 +21,7 @@ import { litCount, type Dir, type LevelData } from '@/domain/engine';
 import { learnRules, levelAfter, recordDaily, recordWin, type WinOutcome } from '@/domain/progress';
 import { getProgress, setProgress, updateSettings, useProgress, useSettings } from '@/state/store';
 import { useGame } from '@/state/useGame';
-import { colors, fonts, spacing, touch } from '@/theme';
+import { colors, fonts, spacing, touch, column } from '@/theme';
 
 const FLICK = 14;
 const dirOf = (dx: number, dy: number): Dir =>
@@ -336,7 +336,7 @@ const PLATE_H = 52;
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
-  safe: { flex: 1, paddingHorizontal: spacing.lg },
+  safe: { flex: 1, paddingHorizontal: spacing.lg, ...column },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.xl, padding: spacing.xxl },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.xs },
   titlePill: { flex: 1, alignItems: 'center', paddingHorizontal: spacing.xl },

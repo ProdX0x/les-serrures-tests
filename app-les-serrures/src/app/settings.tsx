@@ -5,7 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Pressy } from '@/components/ui/Pressy';
 import { openPrivacyPolicy } from '@/services/links';
 import { resetProgress, updateSettings, useSettings, type Settings } from '@/state/store';
-import { colors, palette, radii, spacing, touch } from '@/theme';
+import { colors, column, palette, radii, spacing, touch } from '@/theme';
 
 export default function SettingsSheet() {
   const { t } = useTranslation();
@@ -77,7 +77,7 @@ export default function SettingsSheet() {
 
 const styles = StyleSheet.create({
   sheet: { backgroundColor: colors.surface },
-  content: { padding: spacing.xl, gap: spacing.lg },
+  content: { padding: spacing.xl, gap: spacing.lg, ...column },
   group: { borderRadius: radii.lg, backgroundColor: colors.surfaceRaised, paddingHorizontal: spacing.lg },
   row: {
     flexDirection: 'row',

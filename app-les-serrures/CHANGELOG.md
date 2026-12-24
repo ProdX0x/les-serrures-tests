@@ -1,5 +1,10 @@
 # Versions
 
+## v1.0.7 (24/12, demandé par Stéphane : « développer l'application sur iPad »)
+
+- iPad (et tablettes Android) : l'app s'installe comme une vraie app iPad. Le décor occupe tout l'écran, le contenu reste dans une colonne centrée (760 pt au plus) pour que le plateau, les boutons et les cadres gardent leurs proportions ; textes 15 % plus grands sur grand écran.
+- Orientation portrait conservée sur iPad, en plein écran (requireFullScreen, exigé par Apple pour une app iPad qui ne tourne pas).
+
 ## v1.0.6 (23/12, demandé par Stéphane : « plusieurs niveaux en plus, monter en difficulté »)
 
 - Nouveau monde 6 « Le Seuil » : 8 portes expertes sur plateaux 7×7, toutes les règles à la fois (formes, rouges qui refusent, poussée). Records de 36 à 56 pas (le monde 5 culminait à 36). Ouvert après 4 portes du monde 5.

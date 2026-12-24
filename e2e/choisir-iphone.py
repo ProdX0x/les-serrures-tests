@@ -8,7 +8,7 @@ def ver(r):
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 runtimes = sorted((r for r in d if "iOS" in r and d[r]), key=ver, reverse=True)
 if a:
-    choix = [x for r in runtimes for x in d[r] if x["name"] == a]
+    choix = [x for r in runtimes for x in d[r] if x["name"] == a] or [x for r in runtimes for x in d[r] if x["name"].startswith(a)]
 else:
     rt = runtimes[0]
     iphones = [x for x in d[rt] if x["name"].startswith("iPhone")]

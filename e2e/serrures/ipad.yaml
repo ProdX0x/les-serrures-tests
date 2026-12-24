@@ -1,0 +1,68 @@
+# Lot 1.0.7 : captures sur grand écran (iPad) : accueil, mondes, plateau, carnet en volet, réglages, porte 6-8.
+appId: com.stevesaul.lesserrures
+---
+- launchApp:
+    clearState: true
+    arguments:
+      AppleLanguages: '(fr)'
+      AppleLocale: fr_FR
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 01-accueil
+- tapOn:
+    id: worlds
+- waitForAnimationToEnd
+- takeScreenshot: 02-mondes
+- tapOn:
+    id: back
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: play
+    timeout: 10000
+- tapOn:
+    id: settings
+- waitForAnimationToEnd
+- takeScreenshot: 03-reglages
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
+    id: play
+- extendedWaitUntil:
+    visible:
+      id: board
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 04-plateau-1-1
+- tapOn:
+    id: memories
+- waitForAnimationToEnd
+- takeScreenshot: 05-carnet
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "lesserrures://play/6-8"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            text: ".*Porte 8.*"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 06-porte-6-8

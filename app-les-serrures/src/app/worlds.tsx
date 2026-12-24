@@ -10,7 +10,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { LEVELS, WORLD_IDS } from '@/data';
 import { isLevelOpen, isWorldOpen, levelsOfWorld } from '@/domain/progress';
 import { useProgress } from '@/state/store';
-import { colors, radii, spacing, touch } from '@/theme';
+import { colors, radii, spacing, touch, column } from '@/theme';
 
 export default function Worlds() {
   const { t } = useTranslation();
@@ -84,7 +84,7 @@ export default function Worlds() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
-  safe: { flex: 1, paddingHorizontal: spacing.lg },
+  safe: { flex: 1, paddingHorizontal: spacing.lg, ...column },
   list: { gap: spacing.md, paddingBottom: spacing.xxl },
   card: {
     borderRadius: radii.lg,

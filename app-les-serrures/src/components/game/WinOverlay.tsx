@@ -19,7 +19,7 @@ import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { KeyFrame, PlateButton } from '@/components/ui/Painted';
 import { StarImage } from '@/components/ui/Stars';
 import { Title } from '@/components/ui/Title';
-import { colors, fonts, motion, spacing, touch } from '@/theme';
+import { colors, fonts, motion, spacing, touch, column } from '@/theme';
 import { WinDoorScene } from './WinDoorScene';
 
 interface Props {
@@ -150,7 +150,7 @@ function SmallKey({
 
 const styles = StyleSheet.create({
   root: { ...StyleSheet.absoluteFill, backgroundColor: colors.backgroundDeep },
-  safe: { flex: 1, paddingHorizontal: spacing.xl },
+  safe: { flex: 1, paddingHorizontal: spacing.xl, ...column },
   door: { flex: 1, marginHorizontal: -spacing.xl, minHeight: 160 },
   bottom: { gap: spacing.md, paddingBottom: spacing.md },
   stars: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: spacing.md },

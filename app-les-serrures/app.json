@@ -2,14 +2,14 @@
   "expo": {
     "name": "Les Serrures",
     "slug": "les-serrures",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "lesserrures",
     "userInterfaceStyle": "dark",
     "ios": {
       "bundleIdentifier": "com.stevesaul.lesserrures",
-      "supportsTablet": false,
+      "supportsTablet": true,
       "icon": "./assets/images/icon.png",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
@@ -21,7 +21,8 @@
       },
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "requireFullScreen": true
     },
     "android": {
       "package": "net.steves.lesserrures",
