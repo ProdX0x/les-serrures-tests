@@ -85,7 +85,7 @@ export default function APropos() {
 
 const styles = StyleSheet.create({
   racine: { flex: 1, backgroundColor: colors.nuit },
-  contenu: { paddingHorizontal: 24, flexGrow: 1 },
+  contenu: { paddingHorizontal: 24, flexGrow: 1, width: '100%', maxWidth: 620, alignSelf: 'center' },
   rond: {
     width: 44,
     height: 44,

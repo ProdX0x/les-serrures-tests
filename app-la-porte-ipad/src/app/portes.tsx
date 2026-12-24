@@ -102,7 +102,7 @@ export default function Portes() {
 
 const styles = StyleSheet.create({
   racine: { flex: 1, backgroundColor: colors.nuit },
-  contenu: { paddingHorizontal: 18 },
+  contenu: { paddingHorizontal: 18, width: '100%', maxWidth: 680, alignSelf: 'center' },
   entete: { alignItems: 'center', marginBottom: 18 },
   rond: {
     position: 'absolute',
