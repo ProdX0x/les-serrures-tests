@@ -1,0 +1,400 @@
+00:14:40.777 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+00:14:40.781 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+00:14:40.782 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+00:14:40.782 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+00:14:40.783 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "net.steves.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) RUNNING
+00:14:40.786 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state net.steves.lesserrures
+00:14:44.565 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app net.steves.lesserrures
+00:14:44.566 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping net.steves.lesserrures app during launch
+00:14:45.124 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "net.steves.lesserrures" with clear state (launch arguments: {AppleLanguages=(fr), AppleLocale=fr_FR}) COMPLETED
+00:14:45.127 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: play is visible RUNNING
+00:15:02.710 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: play is visible COMPLETED
+00:15:02.711 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:15:02.722 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:15:02.727 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:15:02.727 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:15:43.049 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:15:43.049 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:05.458 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:16:05.460 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 01-accueil RUNNING
+00:16:05.462 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:16:05.465 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:13.880 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 01-accueil COMPLETED
+00:16:13.880 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: worlds RUNNING
+00:16:20.582 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Mondes, hintText=, ignoreBoundsFiltering=false, resource-id=worlds, clickable=true, bounds=[388,2127][692,2306], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[388,2127][692,2306], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[462,2132][618,2247], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Mondes, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[465,2252][615,2300], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=388, y=2127, width=304, height=179))
+00:16:26.972 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+00:16:26.987 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2216) using hierarchy based logic for wait
+00:16:39.631 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+00:16:39.631 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: worlds COMPLETED
+00:16:39.631 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:16:39.632 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:16:39.632 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:16:39.632 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:40.264 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:16:40.264 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:41.100 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:16:41.103 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Scrolling DOWN until ".*Le Seuil.*" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled RUNNING
+00:16:41.418 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Scrolling try count: 0, DeviceWidth: 1080, DeviceWidth: 2400
+00:16:41.419 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Element bounds: Bounds(x=76, y=1812, width=928, height=69)
+00:16:41.421 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Visibility Percent: 1.0
+00:16:41.451 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: Command centerElement: ScrollUntilVisibleCommand(selector=ElementSelector(textRegex=.*Le Seuil.*, idRegex=null, size=null, below=null, above=null, leftOf=null, rightOf=null, containsChild=null, containsDescendants=null, traits=null, index=null, enabled=null, optional=false, selected=null, checked=null, focused=null, childOf=null, css=null), direction=DOWN, scrollDuration=601, visibilityPercentage=100, timeout=15000, waitToSettleTimeoutMs=null, centerElement=false, originalSpeedValue=40, label=null, optional=false).centerElement
+00:16:41.452 [ INFO] maestro.orchestra.Orchestra.scrollUntilVisible: visibilityPercentageNormalized: 1.0
+00:16:41.452 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Scrolling DOWN until ".*Le Seuil.*" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled COMPLETED
+00:16:41.452 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:16:41.454 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:16:41.455 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:16:41.455 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:42.265 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:16:42.266 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:43.408 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:16:43.409 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 02-monde-6-liste RUNNING
+00:16:43.409 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:16:43.410 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:43.942 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 02-monde-6-liste COMPLETED
+00:16:43.947 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+00:16:43.950 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open lesserrures://play/6-8 RUNNING
+00:16:43.958 [ INFO] maestro.Maestro.openLink: Opening link lesserrures://play/6-8 for app: net.steves.lesserrures with autoVerify config as false
+00:16:49.336 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open lesserrures://play/6-8 COMPLETED
+00:16:49.336 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:16:49.338 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:16:49.338 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:16:49.338 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:51.605 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:16:51.606 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:16:53.376 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:16:53.377 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+00:17:00.505 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+00:17:00.506 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+00:17:00.506 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+00:17:00.659 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+00:17:00.659 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+00:17:00.660 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: board is visible RUNNING
+00:17:00.735 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: board is visible COMPLETED
+00:17:00.735 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+00:17:00.735 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:17:00.736 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:17:00.736 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:17:00.736 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:17:01.447 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:17:01.447 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:17:02.342 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:17:02.342 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 03-porte-6-8 RUNNING
+00:17:02.343 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:17:02.344 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:17:02.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 03-porte-6-8 COMPLETED
+00:17:02.944 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+00:17:02.945 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open lesserrures://play/6-1 RUNNING
+00:17:02.945 [ INFO] maestro.Maestro.openLink: Opening link lesserrures://play/6-1 for app: net.steves.lesserrures with autoVerify config as false
+00:17:34.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open lesserrures://play/6-1 COMPLETED
+00:17:34.584 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:17:34.585 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:17:34.585 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:17:34.585 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:17:38.984 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:17:38.984 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:17:42.093 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:17:42.094 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+00:17:58.529 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+00:17:58.529 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+00:17:58.529 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+00:18:17.027 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+00:18:17.029 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+00:18:17.030 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: board is visible RUNNING
+00:18:25.148 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: board is visible COMPLETED
+00:18:25.148 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+00:18:25.148 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:18:25.163 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:18:25.163 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:18:25.163 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:18:28.561 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:18:28.562 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:18:31.801 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:18:31.801 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 04-porte-6-1 RUNNING
+00:18:31.802 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:18:31.802 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:18:33.800 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 04-porte-6-1 COMPLETED
+00:18:33.806 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:18:48.508 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:18:48.510 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:19:10.501 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:19:18.869 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:19:18.869 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:19:21.467 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:19:21.468 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:19:44.075 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:19:44.075 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:20:10.525 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:20:17.542 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:20:17.546 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:20:20.077 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:20:20.077 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:20:37.806 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:20:37.808 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:21:07.020 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:21:15.399 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:21:15.400 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:21:17.668 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:21:17.668 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:21:37.464 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:21:37.464 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:22:05.617 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:22:11.193 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:22:11.194 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:22:12.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:22:12.920 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:22:29.240 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:22:29.240 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:22:53.216 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:23:00.823 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:23:00.827 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:23:03.091 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:23:03.091 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:23:16.983 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:23:16.983 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:23:37.207 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:23:44.417 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:23:44.419 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:23:46.932 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:23:46.933 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:24:02.115 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:24:02.116 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:24:19.075 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:24:23.999 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:24:24.001 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:24:26.329 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:24:26.330 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:24:39.272 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:24:39.273 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:24:58.688 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:25:05.482 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:25:05.488 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:25:07.964 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:25:07.965 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:25:28.089 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:25:28.089 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:26:00.200 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:26:06.703 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:26:06.704 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:26:08.963 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:26:08.964 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: wait RUNNING
+00:26:13.878 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Attendre, hintText=, ignoreBoundsFiltering=false, resource-id=wait, clickable=true, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[400,2219][448,2266], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[400,2219][448,2266], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Attendre, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[468,2213][681,2271], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][509,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][509,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[508,2169][574,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[508,2169][574,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[572,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[572,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=385, y=2169, width=311, height=147))
+00:26:21.590 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+00:26:21.593 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2242) using hierarchy based logic for wait
+00:26:58.881 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+00:26:58.882 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: wait COMPLETED
+00:26:58.882 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:27:18.365 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:27:26.701 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:27:26.704 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:27:28.986 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:27:28.986 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:27:43.200 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:27:43.201 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:28:12.266 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:28:22.207 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:28:22.208 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:28:24.401 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:28:24.401 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:28:58.072 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:28:58.072 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:29:26.096 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:29:32.724 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:29:32.726 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:29:34.728 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:29:34.728 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:29:47.879 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:29:47.879 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:30:17.358 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:30:25.971 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:30:25.973 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:30:28.794 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:30:28.794 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: wait RUNNING
+00:30:35.802 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Attendre, hintText=, ignoreBoundsFiltering=false, resource-id=wait, clickable=true, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[400,2219][448,2266], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[400,2219][448,2266], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Attendre, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[468,2213][681,2271], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][509,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][509,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[508,2169][574,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[508,2169][574,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[572,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[572,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=385, y=2169, width=311, height=147))
+00:30:48.105 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+00:30:48.109 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2242) using hierarchy based logic for wait
+00:31:24.086 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+00:31:24.093 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: wait COMPLETED
+00:31:24.093 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:31:47.777 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:31:53.809 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:31:53.812 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:31:55.834 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:31:55.835 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:32:22.350 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:32:22.352 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:32:44.267 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:32:53.117 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:32:53.118 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:32:54.945 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:32:54.945 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:33:31.888 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:33:31.889 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:33:57.449 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:34:06.154 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:34:06.155 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:34:08.193 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:34:08.193 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:34:20.580 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:34:20.580 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:34:45.285 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:34:53.164 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:34:53.165 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:34:55.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:34:55.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:35:25.815 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:35:25.817 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:35:54.170 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:36:03.694 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:36:03.695 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:36:06.414 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:36:06.415 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:36:26.214 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:36:26.214 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:36:49.794 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:36:54.645 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:36:54.648 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:36:57.727 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:36:57.728 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: wait RUNNING
+00:37:05.398 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Attendre, hintText=, ignoreBoundsFiltering=false, resource-id=wait, clickable=true, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[400,2219][448,2266], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[400,2219][448,2266], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=Attendre, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[468,2213][681,2271], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][509,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[385,2169][509,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[508,2169][574,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[508,2169][574,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false), TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[572,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.view.ViewGroup, important-for-accessibility=false, error=}, children=[TreeNode(attributes={text=, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[572,2169][696,2316], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.ImageView, important-for-accessibility=false, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=385, y=2169, width=311, height=147))
+00:37:18.881 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+00:37:18.882 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (540, 2242) using hierarchy based logic for wait
+00:37:49.694 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+00:37:49.695 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: wait COMPLETED
+00:37:49.695 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:38:09.350 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:38:18.494 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:38:18.495 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:38:21.238 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:38:21.238 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:38:34.068 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:38:34.068 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:38:57.681 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:39:06.236 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:39:06.237 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:39:09.126 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:39:09.126 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:39:28.818 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:39:28.818 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:39:53.358 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:40:01.815 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:40:01.819 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:40:04.632 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:40:04.634 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:40:17.374 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:40:17.374 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:40:41.273 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:40:49.884 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:40:49.886 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:40:52.336 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:40:52.337 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:41:23.812 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:41:23.813 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:41:50.357 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:41:57.592 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:41:57.593 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:42:01.247 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:42:01.248 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (34%, 50%) in 400 ms RUNNING
+00:42:17.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (34%, 50%) in 400 ms COMPLETED
+00:42:17.129 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:42:41.702 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:42:48.617 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:42:48.618 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:42:51.019 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:42:51.019 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:43:06.837 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:43:06.837 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:43:35.260 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:43:44.329 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:43:44.330 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:43:46.817 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:43:46.818 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:44:03.590 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:44:03.590 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:44:28.014 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:44:36.512 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:44:36.513 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:44:37.885 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:44:37.885 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:44:58.070 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:44:58.070 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:45:20.154 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:45:24.610 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:45:24.611 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:45:26.845 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:45:26.845 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:45:43.640 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:45:43.640 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:46:09.906 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:46:18.753 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:46:18.755 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:46:20.476 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:46:20.477 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:46:35.511 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:46:35.512 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:47:05.487 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:47:10.689 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:47:10.691 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:47:12.608 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:47:12.609 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:47:27.250 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:47:27.251 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:47:56.003 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:48:02.541 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:48:02.545 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:48:04.447 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:48:04.447 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:48:21.412 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:48:21.413 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:48:47.924 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:48:57.779 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:48:57.782 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:49:01.048 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:49:01.048 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:49:19.938 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:49:19.938 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:49:38.685 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:49:45.049 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:49:45.050 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:49:47.107 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:49:47.108 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 62%) in 400 ms RUNNING
+00:50:04.826 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 62%) in 400 ms COMPLETED
+00:50:04.827 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:50:29.926 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:50:38.036 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:50:38.037 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:50:41.459 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:50:41.461 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (50%, 38%) in 400 ms RUNNING
+00:50:56.345 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (50%, 38%) in 400 ms COMPLETED
+00:50:56.345 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:51:22.389 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:51:27.648 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:51:27.649 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:51:30.228 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:51:30.229 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Swipe from (50%, 50%) to (66%, 50%) in 400 ms RUNNING
+00:52:05.305 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Swipe from (50%, 50%) to (66%, 50%) in 400 ms COMPLETED
+00:52:05.305 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that (Optional) id: pause is visible RUNNING
+00:52:46.221 [ INFO] maestro.orchestra.Orchestra.executeCommands: [Command execution] CommandWarned: Assertion is false: id: pause is visible
+00:53:00.330 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:53:00.332 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:01.912 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that (Optional) id: pause is visible WARNED
+00:53:01.912 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: again is visible RUNNING
+00:53:16.981 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: again is visible COMPLETED
+00:53:16.981 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+00:53:16.982 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+00:53:16.982 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:53:16.982 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:20.026 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:53:20.026 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:23.262 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:53:23.262 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:25.576 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:53:25.576 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:28.674 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:53:28.674 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:31.414 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+00:53:31.414 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:34.771 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+00:53:34.771 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot 05-porte-6-1-ouverte RUNNING
+00:53:34.772 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+00:53:34.772 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+00:53:36.956 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot 05-porte-6-1-ouverte COMPLETED
