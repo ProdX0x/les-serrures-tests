@@ -21,6 +21,16 @@ appId: com.stevesaul.lesserrures
 - waitForAnimationToEnd
 - tapOn:
     id: switch-dpad
+# iOS : la feuille bouge encore à son ouverture, le 1er toucher peut tomber à côté
+- repeat:
+    times: 3
+    while:
+      visible:
+        id: switch-dpad
+        text: '0'
+    commands:
+      - tapOn:
+          id: switch-dpad
 - swipe:
     direction: DOWN
 - waitForAnimationToEnd
