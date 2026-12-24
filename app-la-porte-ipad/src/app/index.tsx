@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import calage from '@/data/accueil-calage.json';
 import levels from '@/data/levels.json';
 import { nbOuvertes, prochainePorte, type Records } from '@/domain/progression';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, fs, tablette } from '@/theme';
 
 const porte = require('../../assets/accueil/porte-sans-anneaux.png');
 const IMAGES: Record<string, number> = {
@@ -81,7 +81,7 @@ export default function Accueil() {
 
   const k = W / calage.cadre.largeur; // échelle image -> écran
   const imgH = calage.cadre.hauteur * k;
-  const titreBas = ins.top + 8 + 14 + 64 + 14;
+  const titreBas = ins.top + 8 + 14 + fs(64) + 14;
   const imgTop = titreBas - calage.hautCleDeVoute * k + 4;
   const cote = calage.coteCarreAnneau * k;
   const carre = {
@@ -183,6 +183,15 @@ export default function Accueil() {
         />
       </Pressable>
 
+      {/* Tablette : la scène descend sous les textes du bas ; un voile les garde lisibles. */}
+      {tablette && (
+        <LinearGradient
+          pointerEvents="none"
+          colors={['transparent', calage.couleurBas, calage.couleurBas]}
+          locations={[0, 0.55, 1]}
+          style={[styles.fondu, { bottom: 0, height: Math.max(ins.bottom, 12) + fs(230) }]}
+        />
+      )}
       <View pointerEvents="box-none" style={[styles.bas, { paddingBottom: Math.max(ins.bottom, 12) + 18 }]}>
         <View style={styles.ligne}>
           <View style={styles.tiret} />
@@ -244,7 +253,7 @@ const styles = StyleSheet.create({
   info: { position: 'absolute', right: 10, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: 0.75 },
   fondu: { position: 'absolute', left: 0, right: 0 },
   haut: { position: 'absolute', left: 0, right: 0, top: 0, alignItems: 'center' },
-  titre: { fontFamily: fonts.titre, fontSize: 58, lineHeight: 64, color: colors.titre, textAlign: 'center' },
+  titre: { fontFamily: fonts.titre, fontSize: fs(58), lineHeight: fs(64), color: colors.titre, textAlign: 'center' },
   filet: { flexDirection: 'row', alignItems: 'center', height: 14 },
   trait: { flex: 1, height: 1, backgroundColor: colors.or, opacity: 0.8 },
   arc: {
@@ -260,9 +269,9 @@ const styles = StyleSheet.create({
   bas: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', gap: 22 },
   ligne: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 28 },
   tiret: { width: 36, height: 1, backgroundColor: colors.or, opacity: 0.7 },
-  sousTitre: { fontFamily: fonts.texte, fontSize: 24, color: colors.titre },
+  sousTitre: { fontFamily: fonts.texte, fontSize: fs(24), color: colors.titre },
   choisir: { minHeight: 44, justifyContent: 'center', marginTop: -10 },
-  choisirTexte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre, textDecorationLine: 'underline' },
+  choisirTexte: { fontFamily: fonts.texte, fontSize: fs(21), color: colors.titre, textDecorationLine: 'underline' },
   boutonOmbre: {
     borderRadius: 34,
     shadowColor: '#000',
@@ -280,5 +289,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 24,
   },
-  boutonTexte: { fontFamily: fonts.texte, fontSize: 34, color: colors.texteBouton },
+  boutonTexte: { fontFamily: fonts.texte, fontSize: fs(34), color: colors.texteBouton },
 });

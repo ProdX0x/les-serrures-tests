@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import liens from '@/data/liens.json';
-import { colors, fonts, jeu } from '@/theme';
+import { colors, fonts, jeu, fs } from '@/theme';
 
 const embleme = require('../../assets/accueil/anneau-interieur.png');
 
@@ -98,8 +98,8 @@ const styles = StyleSheet.create({
   },
   centre: { alignItems: 'center', marginTop: 24 },
   embleme: { width: 96, height: 96, opacity: 0.95 },
-  titre: { fontFamily: fonts.titre, fontSize: 44, color: colors.titre, marginTop: 10 },
-  version: { fontFamily: fonts.texte, fontSize: 18, color: colors.or, marginTop: 2 },
+  titre: { fontFamily: fonts.titre, fontSize: fs(44), color: colors.titre, marginTop: 10 },
+  version: { fontFamily: fonts.texte, fontSize: fs(18), color: colors.or, marginTop: 2 },
   filet: { flexDirection: 'row', alignItems: 'center', width: '56%', height: 14, marginVertical: 18 },
   trait: { flex: 1, height: 1, backgroundColor: colors.or, opacity: 0.8 },
   arc: {
@@ -112,11 +112,11 @@ const styles = StyleSheet.create({
     borderColor: colors.or,
     marginBottom: 10,
   },
-  texte: { fontFamily: fonts.texte, fontSize: 22, color: colors.titre, textAlign: 'center' },
+  texte: { fontFamily: fonts.texte, fontSize: fs(22), color: colors.titre, textAlign: 'center' },
   donnees: {
     fontFamily: fonts.citation,
-    fontSize: 19,
-    lineHeight: 26,
+    fontSize: fs(19),
+    lineHeight: fs(26),
     color: colors.titre,
     opacity: 0.85,
     textAlign: 'center',
@@ -135,6 +135,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  lienTexte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre },
-  droits: { fontFamily: fonts.texte, fontSize: 16, color: colors.titre, opacity: 0.7, textAlign: 'center', marginTop: 'auto', paddingTop: 28 },
+  lienTexte: { fontFamily: fonts.texte, fontSize: fs(21), color: colors.titre },
+  droits: { fontFamily: fonts.texte, fontSize: fs(16), color: colors.titre, opacity: 0.7, textAlign: 'center', marginTop: 'auto', paddingTop: 28 },
 });

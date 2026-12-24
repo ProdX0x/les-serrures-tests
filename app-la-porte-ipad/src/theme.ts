@@ -1,3 +1,5 @@
+import { Dimensions } from 'react-native';
+
 import { langue } from '@/i18n';
 
 export const colors = {
@@ -29,3 +31,11 @@ export const jeu = {
   ombre: '#000000',
   voile: 'rgba(4,10,24,0.72)',
 } as const;
+
+/** Tablette (iPad) : plus petit côté de l'écran ≥ 600 pt. L'app est en portrait plein écran, la taille ne change pas. */
+const cote = Math.min(Dimensions.get('window').width, Dimensions.get('window').height);
+export const tablette = cote >= 600;
+/** Échelle des textes : 1 sur téléphone (inchangé), jusqu'à 1,35 sur grand iPad. */
+export const echelle = tablette ? Math.min(1.35, cote / 600 * 0.95 + 0.05) : 1;
+/** Taille de texte adaptée à l'écran. */
+export const fs = (n: number) => Math.round(n * echelle);

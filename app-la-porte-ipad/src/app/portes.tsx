@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import levels from '@/data/levels.json';
 import { accessible, estOuverte, prochainePorte, type Records } from '@/domain/progression';
 import { lirePrefs } from '@/services/preferences';
-import { colors, fonts, jeu } from '@/theme';
+import { colors, fonts, jeu, fs } from '@/theme';
 
 const embleme = require('../../assets/accueil/anneau-interieur.png');
 
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titre: { fontFamily: fonts.titre, fontSize: 34, color: colors.titre, marginTop: 52 },
+  titre: { fontFamily: fonts.titre, fontSize: fs(34), color: colors.titre, marginTop: 52 },
   filet: { flexDirection: 'row', alignItems: 'center', width: '64%', height: 14, marginTop: 2 },
   trait: { flex: 1, height: 1, backgroundColor: colors.or, opacity: 0.8 },
   arc: {
@@ -145,10 +145,10 @@ const styles = StyleSheet.create({
   tuileProchaine: { borderColor: jeu.lueur, borderWidth: 1.5, backgroundColor: 'rgba(255,207,110,0.08)' },
   tuileFermee: { opacity: 0.45 },
   tuileHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  numero: { fontFamily: fonts.titre, fontSize: 40, lineHeight: 44, color: colors.titre },
+  numero: { fontFamily: fonts.titre, fontSize: fs(40), lineHeight: fs(44), color: colors.titre },
   // L'anneau intérieur occupe le centre de son image carrée : on l'agrandit dans une petite fenêtre.
   embleme: { width: 34, height: 34, overflow: 'hidden' },
   emblemeImage: { position: 'absolute', width: 122, height: 122, left: -44, top: -44 },
-  nom: { fontFamily: fonts.texte, fontSize: 19, lineHeight: 22, color: colors.titre },
-  etat: { fontFamily: fonts.texte, fontSize: 16, color: colors.or },
+  nom: { fontFamily: fonts.texte, fontSize: fs(19), lineHeight: fs(22), color: colors.titre },
+  etat: { fontFamily: fonts.texte, fontSize: fs(16), color: colors.or },
 });

@@ -23,7 +23,7 @@ import { MainGuide } from '@/components/MainGuide';
 import { enregistrerPorte } from '@/services/preferences';
 import { disposer } from '@/domain/disposition';
 import { apply, type LevelData, openLocks, prep, solveur } from '@/domain/engine';
-import { colors, fonts, jeu } from '@/theme';
+import { colors, fonts, jeu, fs } from '@/theme';
 
 const IMG = {
   fond: require('../../../assets/jeu/fond-serrure.jpg'),
@@ -656,7 +656,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  titre: { fontFamily: fonts.titre, fontSize: 30, color: colors.titre, marginTop: 52, paddingHorizontal: 20 },
+  titre: { fontFamily: fonts.titre, fontSize: fs(30), color: colors.titre, marginTop: 52, paddingHorizontal: 20 },
   filet: { flexDirection: 'row', alignItems: 'center', width: '64%', height: 14, marginTop: 2 },
   trait: { flex: 1, height: 1, backgroundColor: colors.or, opacity: 0.8 },
   arc: {
@@ -693,22 +693,22 @@ const styles = StyleSheet.create({
   bas: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, gap: 18 },
   ligne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   indice: { minHeight: 44, justifyContent: 'center' },
-  indiceTexte: { fontFamily: fonts.texte, fontSize: 22, color: colors.titre, textDecorationLine: 'underline' },
-  compteurTexte: { fontFamily: fonts.texte, fontSize: 19, color: colors.titre, opacity: 0.7 },
+  indiceTexte: { fontFamily: fonts.texte, fontSize: fs(22), color: colors.titre, textDecorationLine: 'underline' },
+  compteurTexte: { fontFamily: fonts.texte, fontSize: fs(19), color: colors.titre, opacity: 0.7 },
   passer: { position: 'absolute', right: 20, minHeight: 44, justifyContent: 'center', paddingHorizontal: 6 },
-  passerTexte: { fontFamily: fonts.texte, fontSize: 20, color: colors.titre, textDecorationLine: 'underline' },
+  passerTexte: { fontFamily: fonts.texte, fontSize: fs(20), color: colors.titre, textDecorationLine: 'underline' },
   legende: {
     fontFamily: fonts.titre,
-    fontSize: 28,
-    lineHeight: 34,
+    fontSize: fs(28),
+    lineHeight: fs(34),
     color: colors.titre,
     textAlign: 'center',
     marginTop: 64,
     paddingHorizontal: 28,
   },
   voile: { backgroundColor: jeu.voile, alignItems: 'center', justifyContent: 'center', gap: 18, padding: 28 },
-  grandTitre: { fontFamily: fonts.titre, fontSize: 48, color: colors.titre },
-  texte: { fontFamily: fonts.texte, fontSize: 21, color: colors.titre, textAlign: 'center' },
+  grandTitre: { fontFamily: fonts.titre, fontSize: fs(48), color: colors.titre },
+  texte: { fontFamily: fonts.texte, fontSize: fs(21), color: colors.titre, textAlign: 'center' },
   boutonOmbre: {
     borderRadius: 34,
     shadowColor: jeu.ombre,
@@ -726,5 +726,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 28,
   },
-  boutonTexte: { fontFamily: fonts.texte, fontSize: 30, color: colors.texteBouton },
+  boutonTexte: { fontFamily: fonts.texte, fontSize: fs(30), color: colors.texteBouton },
 });

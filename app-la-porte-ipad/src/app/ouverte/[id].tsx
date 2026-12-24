@@ -17,7 +17,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import cal from '@/data/ouverte-calage.json';
 import levels from '@/data/levels.json';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, fs, tablette } from '@/theme';
 import { BattantPerspective } from '@/components/BattantPerspective';
 
 const IMG = {
@@ -183,6 +183,14 @@ export default function PorteOuverte() {
         </Animated.View>
       </View>
 
+      {tablette && (
+        <LinearGradient
+          pointerEvents="none"
+          colors={['transparent', cal.couleurBas, cal.couleurBas]}
+          locations={[0, 0.55, 1]}
+          style={[styles.fondu, { bottom: 0, height: Math.max(ins.bottom, 12) + fs(210) }]}
+        />
+      )}
       <Animated.View
         pointerEvents="box-none"
         style={[styles.bas, { paddingBottom: Math.max(ins.bottom, 12) + 18 }, stBas]}>
@@ -221,7 +229,7 @@ const styles = StyleSheet.create({
   fondu: { position: 'absolute', left: 0, right: 0 },
   haut: { position: 'absolute', left: 0, right: 0, top: 0, alignItems: 'center', paddingBottom: 8 },
   centre: { alignItems: 'center' },
-  titre: { fontFamily: fonts.titre, fontSize: 52, lineHeight: 60, color: colors.titre, textAlign: 'center' },
+  titre: { fontFamily: fonts.titre, fontSize: fs(52), lineHeight: fs(60), color: colors.titre, textAlign: 'center' },
   filet: { flexDirection: 'row', alignItems: 'center', height: 14, marginTop: 2, marginBottom: 12 },
   trait: { flex: 1, height: 1, backgroundColor: colors.or, opacity: 0.8 },
   arc: {
@@ -234,10 +242,10 @@ const styles = StyleSheet.create({
     borderColor: colors.or,
     marginBottom: 10,
   },
-  citation: { fontFamily: fonts.citation, fontSize: 23, lineHeight: 29, color: colors.titre, textAlign: 'center' },
+  citation: { fontFamily: fonts.citation, fontSize: fs(23), lineHeight: fs(29), color: colors.titre, textAlign: 'center' },
   source: {
     fontFamily: fonts.texte,
-    fontSize: 13,
+    fontSize: fs(13),
     letterSpacing: 1.5,
     color: colors.or,
     opacity: 0.85,
@@ -245,7 +253,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   bas: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center', gap: 14 },
-  gestes: { fontFamily: fonts.texte, fontSize: 17, color: colors.titre, opacity: 0.9, textAlign: 'center' },
+  gestes: { fontFamily: fonts.texte, fontSize: fs(17), color: colors.titre, opacity: 0.9, textAlign: 'center' },
   boutonOmbre: {
     borderRadius: 34,
     shadowColor: '#000',
@@ -255,5 +263,5 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   bouton: { minHeight: 64, borderRadius: 34, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
-  boutonTexte: { fontFamily: fonts.texte, fontSize: 30, color: colors.texteBouton },
+  boutonTexte: { fontFamily: fonts.texte, fontSize: fs(30), color: colors.texteBouton },
 });
