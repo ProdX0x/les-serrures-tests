@@ -1,0 +1,77 @@
+21:58:33.359 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+21:58:33.360 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+21:58:33.428 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+21:58:33.430 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+21:58:33.430 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "${APP_ID}" with clear state RUNNING
+21:58:33.431 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state com.stevesaul.laporte
+21:58:52.125 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app com.stevesaul.laporte
+21:58:52.153 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping com.stevesaul.laporte app during launch
+21:58:54.341 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "${APP_ID}" with clear state COMPLETED
+21:58:54.536 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: entrer is visible RUNNING
+21:58:59.886 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: entrer is visible COMPLETED
+21:58:59.934 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+21:58:59.944 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+21:58:59.945 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:58:59.945 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:02.617 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:02.622 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:17.242 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+21:59:17.261 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot a-propos-01-accueil-bouton RUNNING
+21:59:17.268 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:59:17.270 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:18.065 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot a-propos-01-accueil-bouton COMPLETED
+21:59:18.066 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: a-propos RUNNING
+21:59:18.880 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=À propos, title=, value=, text=, hintText=, resource-id=a-propos, bounds=[978,36][1022,80], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=978, y=36, width=44, height=44))
+21:59:19.886 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:59:19.890 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (1000, 58) using hierarchy based logic for wait
+21:59:19.891 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:19.891 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:22.307 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:59:22.308 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: a-propos COMPLETED
+21:59:22.309 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: a-propos-titre is visible RUNNING
+21:59:22.554 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: a-propos-titre is visible COMPLETED
+21:59:22.556 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: lien-confidentialite is visible RUNNING
+21:59:22.792 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: lien-confidentialite is visible COMPLETED
+21:59:22.792 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: lien-assistance is visible RUNNING
+21:59:23.003 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: lien-assistance is visible COMPLETED
+21:59:23.004 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot a-propos-02-ecran RUNNING
+21:59:23.005 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:59:23.006 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:23.265 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot a-propos-02-ecran COMPLETED
+21:59:23.265 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: retour RUNNING
+21:59:23.567 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Retour, title=, value=, text=, hintText=, resource-id=retour, bounds=[230,38][274,82], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=38, width=44, height=44))
+21:59:24.086 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:59:24.087 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (252, 60) using hierarchy based logic for wait
+21:59:24.087 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:24.087 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:26.877 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:59:26.878 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: retour COMPLETED
+21:59:26.878 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: entrer is visible RUNNING
+21:59:27.080 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: entrer is visible COMPLETED
+21:59:27.080 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: a-propos RUNNING
+21:59:27.321 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=À propos, title=, value=, text=, hintText=, resource-id=a-propos, bounds=[978,36][1022,80], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=978, y=36, width=44, height=44))
+21:59:28.239 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:59:28.240 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (1000, 58) using hierarchy based logic for wait
+21:59:28.241 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:28.241 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:30.815 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:59:30.815 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: a-propos COMPLETED
+21:59:30.815 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: lien-confidentialite RUNNING
+21:59:31.186 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={accessibilityText=Confidentialité, title=, value=, text=, hintText=, resource-id=lien-confidentialite, bounds=[230,520][802,574], enabled=true, focused=false, selected=false, checked=false}, children=[], clickable=null, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=230, y=520, width=572, height=54))
+21:59:31.612 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via trusted pre-wait hierarchy (null settle, no recent scroll)
+21:59:31.612 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Try tapping at (516, 547) using hierarchy based logic for wait
+21:59:31.614 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:31.614 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:51.324 [ INFO] maestro.Maestro.screenshotBasedTap-ogj28Uc: Something have changed in the UI judging by view hierarchy. Proceed.
+21:59:51.345 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: lien-confidentialite COMPLETED
+21:59:51.345 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end within 6000 ms RUNNING
+21:59:51.350 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 6000
+21:59:51.351 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:51.351 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:52.031 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+21:59:52.031 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:54.153 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end within 6000 ms COMPLETED
+21:59:54.153 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot a-propos-03-lien-confidentialite RUNNING
+21:59:54.155 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+21:59:54.156 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+21:59:54.545 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot a-propos-03-lien-confidentialite COMPLETED
