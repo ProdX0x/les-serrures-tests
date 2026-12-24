@@ -13,6 +13,18 @@ appId: com.stevesaul.lesserrures
 - waitForAnimationToEnd
 - takeScreenshot: 01-accueil
 - tapOn:
+    id: settings
+- extendedWaitUntil:
+    visible:
+      id: switch-dpad
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: switch-dpad
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+- tapOn:
     id: worlds
 - waitForAnimationToEnd
 - scrollUntilVisible:
@@ -63,83 +75,69 @@ appId: com.stevesaul.lesserrures
             id: board
           timeout: 10000
 - waitForAnimationToEnd
+- extendedWaitUntil:
+    visible:
+      id: dpad-up
+    timeout: 5000
 - takeScreenshot: 04-porte-6-1
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
@@ -152,28 +150,22 @@ appId: com.stevesaul.lesserrures
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
@@ -186,46 +178,36 @@ appId: com.stevesaul.lesserrures
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
@@ -238,145 +220,113 @@ appId: com.stevesaul.lesserrures
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 34%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-left
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 62%
-    duration: 400
+- tapOn:
+    id: dpad-down
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 50%, 38%
-    duration: 400
+- tapOn:
+    id: dpad-up
 - extendedWaitUntil:
     visible:
       id: pause
     timeout: 450
     optional: true
-- swipe:
-    start: 50%, 50%
-    end: 66%, 50%
-    duration: 400
+- tapOn:
+    id: dpad-right
 - extendedWaitUntil:
     visible:
       id: pause
