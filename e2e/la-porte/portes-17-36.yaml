@@ -1,0 +1,431 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/17"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte17-depart
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- takeScreenshot: porte17-ouverte
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/27"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte27-depart
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- takeScreenshot: porte27-ouverte
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/36"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: porte36-depart
+- tapOn: "Indice"
+- waitForAnimationToEnd
+- takeScreenshot: porte36-indice
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-0"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-1"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-2"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-3"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-4"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-5"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-6"
+- tapOn:
+    id: "anneau-7"
+- tapOn:
+    id: "anneau-7"
+- tapOn:
+    id: "anneau-7"
+- tapOn:
+    id: "anneau-7"
+- tapOn:
+    id: "anneau-7"
+- extendedWaitUntil:
+    visible:
+      id: "suivante"
+    timeout: 20000
+- takeScreenshot: porte36-ouverte

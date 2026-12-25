@@ -315,6 +315,8 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
 
   // Courroies : une poulie sur chaque anneau relié, tournée vers l'autre serrure.
   const courroies = useMemo<Courroie[]>(() => {
+    // Portes à courroies cachées : les anneaux restent liés, mais rien ne le montre.
+    if (L.cachees) return [];
     const vus: Record<string, number> = {};
     const decal = [0, 0.4, -0.4, 0.8, -0.8];
     return L.links.map(([a, b, m]) => {

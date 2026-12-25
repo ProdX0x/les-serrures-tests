@@ -10,6 +10,8 @@ export interface LevelData {
   links: [number, number, number][];
   start: number[];
   min: number;
+  /** Courroies cachées : les liens existent mais ne sont pas dessinés (portes 17 et plus). */
+  cachees?: boolean;
 }
 export interface Ring {
   lock: number;
