@@ -133,7 +133,14 @@ function Chip({
           style={{ height: 52, width: (52 * EMBLEMS[emblem].w) / EMBLEMS[emblem].h }}
           resizeMode="contain"
         />
-        <AppText variant="caption" color="title" align="center" numberOfLines={2} style={styles.chipText}>
+        <AppText
+          variant="caption"
+          color="title"
+          align="center"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.8}
+          style={styles.chipText}>
           {label}
         </AppText>
         {sub ? (
