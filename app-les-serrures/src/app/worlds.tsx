@@ -101,7 +101,8 @@ const styles = StyleSheet.create({
   locked: { backgroundColor: colors.backgroundDeep },
   cardHead: { gap: spacing.xs },
   count: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  // au plus 4 tuiles par ligne, aussi sur iPad (4 × 120 + 3 × 12)
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md, maxWidth: 4 * 120 + 3 * spacing.md },
   // 4 portes par ligne : 2 lignes égales pour 8 portes, cibles bien plus grandes que 44 pt
   levelOuter: { width: '22%', minWidth: touch.comfortable, maxWidth: 120, aspectRatio: 1 },
   level: {
