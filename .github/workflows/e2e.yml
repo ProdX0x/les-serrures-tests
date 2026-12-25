@@ -311,8 +311,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app.aab "${{ inputs.publier_apk }}.aab"
-          gh release delete "${{ inputs.publier_apk }}" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
-          gh release create "${{ inputs.publier_apk }}" "${{ inputs.publier_apk }}.aab" -R "${{ github.repository }}" --prerelease --title "${{ inputs.publier_apk }}" --notes "Fichier de publication Android (AAB signé) à envoyer dans la Play Console." || {
+          gh release delete "${{ inputs.publier_apk }}-aab" -R "${{ github.repository }}" -y --cleanup-tag 2>/dev/null || true
+          gh release create "${{ inputs.publier_apk }}-aab" "${{ inputs.publier_apk }}.aab" -R "${{ github.repository }}" --prerelease --title "${{ inputs.publier_apk }}-aab" --notes "Fichier de publication Android (AAB signé) à envoyer dans la Play Console." || {
             echo "Publication GitHub refusée : AAB déposé sur la branche fichiers${{ inputs.suffixe }}"
             mkdir -p /tmp/f && cp app.aab "/tmp/f/${{ inputs.publier_apk }}.aab" && cd /tmp/f && git init -q && git checkout -qb fichiers${{ inputs.suffixe }}
             git config user.email "captures-bot@users.noreply.github.com" && git config user.name captures-bot
