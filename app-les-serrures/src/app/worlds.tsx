@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Pressy } from '@/components/ui/Pressy';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { LEVELS, WORLD_IDS } from '@/data';
-import { isLevelOpen, isWorldOpen, levelsOfWorld } from '@/domain/progress';
+import { isLevelOpen, isWorldOpen, levelsOfWorld, WORLD_UNLOCK_COUNT } from '@/domain/progress';
 import { useProgress } from '@/state/store';
 import { colors, radii, spacing, touch, column } from '@/theme';
 
@@ -26,16 +26,20 @@ export default function Worlds() {
             const open = isWorldOpen(LEVELS, progress, w);
             const ls = levelsOfWorld(LEVELS, w);
             const got = ls.reduce((a, l) => a + (progress.levels[l.id]?.stars ?? 0), 0);
+            // portes encore à ouvrir dans le monde d'avant pour entrer dans celui-ci
+            const prev = levelsOfWorld(LEVELS, w - 1);
+            const prevDone = prev.filter((l) => (progress.levels[l.id]?.stars ?? 0) > 0).length;
+            const left = Math.max(1, Math.min(WORLD_UNLOCK_COUNT, prev.length) - prevDone);
             return (
               <View key={w} style={[styles.card, !open && styles.locked]}>
                 <View style={styles.cardHead}>
-                  <AppText variant="heading" color={open ? 'title' : 'textFaint'}>
+                  <AppText variant="heading" color={open ? 'title' : 'textMuted'}>
                     {t('worlds.world', { n: w })} · {t(`world.${w}.name`)}
                   </AppText>
                   <View style={styles.count}>
-                    <Icon name={open ? 'star' : 'lock'} size={14} color={open ? 'star' : 'textFaint'} />
-                    <AppText variant="caption" color={open ? 'text' : 'textFaint'}>
-                      {open ? t('worlds.stars', { got, max: ls.length * 3 }) : t('worlds.locked')}
+                    <Icon name={open ? 'star' : 'lock'} size={open ? 14 : 16} color={open ? 'star' : 'accent'} />
+                    <AppText variant={open ? 'caption' : 'label'} color={open ? 'text' : 'textMuted'}>
+                      {open ? t('worlds.stars', { got, max: ls.length * 3 }) : t('worlds.locked', { count: left })}
                     </AppText>
                   </View>
                 </View>
@@ -57,11 +61,11 @@ export default function Worlds() {
                           }
                           testID={`level-${l.id}`}>
                           {lo ? (
-                            <AppText variant="bodyStrong" color={st > 0 ? 'title' : 'text'}>
+                            <AppText variant="heading" color={st > 0 ? 'title' : 'text'}>
                               {i + 1}
                             </AppText>
                           ) : (
-                            <Icon name="lock" size={16} color="textFaint" />
+                            <Icon name="lock" size={18} color="textMuted" />
                           )}
                           <View style={styles.mini}>
                             {[0, 1, 2].map((k) => (
@@ -94,11 +98,12 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.md,
   },
-  locked: { opacity: 0.6 },
+  locked: { backgroundColor: colors.backgroundDeep },
   cardHead: { gap: spacing.xs },
   count: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  levelOuter: { width: '14.5%', minWidth: touch.min, aspectRatio: 1 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  // 4 portes par ligne : 2 lignes égales pour 8 portes, cibles bien plus grandes que 44 pt
+  levelOuter: { width: '22%', minWidth: touch.comfortable, maxWidth: 120, aspectRatio: 1 },
   level: {
     flex: 1,
     borderRadius: radii.md,
@@ -111,6 +116,6 @@ const styles = StyleSheet.create({
   },
   levelDone: { borderColor: colors.accent },
   mini: { flexDirection: 'row', gap: 3 },
-  dot: { width: 5, height: 5, borderRadius: 3, backgroundColor: colors.starEmpty },
+  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.starEmpty },
   dotOn: { backgroundColor: colors.star },
 });

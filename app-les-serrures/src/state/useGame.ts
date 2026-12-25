@@ -10,7 +10,7 @@ import {
   type MoveEvent,
 } from '@/domain/engine';
 import { learnRules } from '@/domain/progress';
-import { solve, solveSteps } from '@/domain/solver';
+import { hintFromSolution, solveSteps } from '@/domain/solver';
 import { haptic } from '@/services/haptics';
 import { playSound } from '@/services/sound';
 import { getProgress, setProgress } from '@/state/store';
@@ -23,7 +23,7 @@ interface GameModel {
   message: MoveEvent | null;
   canUndo: boolean;
   hint: Move | null;
-  hintState: 'idle' | 'thinking' | 'none';
+  hintState: 'idle' | 'thinking' | 'none' | 'far';
   /** Plus aucun chemin ne mène à la porte depuis cette position. */
   dead: boolean;
   /** Ce geste vient d'écrire une règle dans le carnet des souvenirs. */
@@ -36,6 +36,13 @@ interface GameModel {
 
 /** Plafond d'états pour la vérification d'impasse (assez bas pour rester invisible). */
 export const DEAD_CHECK_LIMIT = 60_000;
+/** Plafond de la recherche d'indice hors du chemin enregistré. */
+export const HINT_LIMIT = 150_000;
+/**
+ * Taille d'une tranche de calcul en arrière-plan : petite, pour que chaque tranche reste
+ * bien sous une image (16 ms) même sur un téléphone d'entrée de gamme, et ne fasse jamais saccader le jeu.
+ */
+export const SLICE = 200;
 
 /**
  * La règle qu'un geste fait vraiment vivre, pour l'écrire dans le carnet des souvenirs.
@@ -97,7 +104,8 @@ export function useGame(level: LevelData): GameModel {
   const [event, setEvent] = useState<BoardEvent>({ kind: 'move', nonce: 0, shape: -1, dir: null });
   const [message, setMessage] = useState<MoveEvent | null>(null);
   const [hint, setHint] = useState<Move | null>(null);
-  const [hintState, setHintState] = useState<'idle' | 'thinking' | 'none'>('idle');
+  const [hintState, setHintState] = useState<'idle' | 'thinking' | 'none' | 'far'>('idle');
+  const hintTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const nonce = useRef(0);
   const current = useRef(state);
   // la position reconnue sans issue ; l'alerte s'efface d'elle-même dès qu'on la quitte
@@ -114,7 +122,7 @@ export function useGame(level: LevelData): GameModel {
     let it: ReturnType<typeof solveSteps> | null = null;
     const tick = () => {
       if (current.current !== s) return;
-      it ??= solveSteps(s, DEAD_CHECK_LIMIT, 1_500);
+      it ??= solveSteps(s, DEAD_CHECK_LIMIT, SLICE);
       const r = it.next();
       if (!r.done) {
         // tranche suivante au prochain tour, pour ne jamais figer l'écran
@@ -194,16 +202,32 @@ export function useGame(level: LevelData): GameModel {
   const askHint = useCallback(() => {
     const s = current.current;
     if (s.status !== 'play') return;
+    // 1) sur le chemin enregistré : réponse immédiate, sans calcul
+    const known = hintFromSolution(initial, level.sol, s);
+    if (known) {
+      setHint(known);
+      setHintState('idle');
+      return;
+    }
+    // 2) ailleurs : recherche découpée en petites tranches, l'écran reste fluide
     setHintState('thinking');
-    // laisse l'écran afficher « Je cherche… » avant le calcul
-    setTimeout(() => {
-      const r = solve(s, 250_000);
+    clearTimeout(hintTimer.current);
+    const it = solveSteps(s, HINT_LIMIT, SLICE);
+    const tick = () => {
       if (current.current !== s) return;
-      const first = r.path?.[0] ?? null;
+      const r = it.next();
+      if (!r.done) {
+        hintTimer.current = setTimeout(tick, 0);
+        return;
+      }
+      const first = r.value.path?.[0] ?? null;
       setHint(first);
-      setHintState(first ? 'idle' : 'none');
-    }, 30);
-  }, []);
+      setHintState(first ? 'idle' : r.value.truncated ? 'far' : 'none');
+    };
+    hintTimer.current = setTimeout(tick, 30);
+  }, [initial, level.sol]);
+
+  useEffect(() => () => clearTimeout(hintTimer.current), []);
 
   return {
     state,

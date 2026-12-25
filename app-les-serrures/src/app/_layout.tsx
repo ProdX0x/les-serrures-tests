@@ -5,18 +5,20 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Backdrop } from '@/components/ui/Backdrop';
 import { AppText } from '@/components/ui/AppText';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, useIsTablet } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Cinzel_700Bold, Cinzel_600SemiBold });
   const ready = loaded || !!error; // sans la police, on garde la police système : jamais d'écran bloqué
+  // iPad : le carnet s'ouvre en grande feuille (pageSheet), le petit volet était trop étroit
+  const wideSheet = useIsTablet() && Platform.OS === 'ios';
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();
@@ -40,7 +42,7 @@ export default function RootLayout() {
         <Stack.Screen
           name="memories"
           options={{
-            presentation: 'formSheet',
+            presentation: wideSheet ? 'pageSheet' : 'formSheet',
             sheetAllowedDetents: [0.75, 1],
             sheetGrabberVisible: true,
             sheetCornerRadius: 28,
@@ -51,7 +53,7 @@ export default function RootLayout() {
           name="settings"
           options={{
             presentation: 'formSheet',
-            sheetAllowedDetents: [0.6, 1],
+            sheetAllowedDetents: 'fitToContents',
             sheetGrabberVisible: true,
             sheetCornerRadius: 28,
             contentStyle: { backgroundColor: colors.surface },

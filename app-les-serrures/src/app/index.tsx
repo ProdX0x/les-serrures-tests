@@ -14,7 +14,7 @@ import { Pressy } from '@/components/ui/Pressy';
 import { RoundButton } from '@/components/ui/RoundButton';
 import { Title } from '@/components/ui/Title';
 import { LEVELS, WORLD_IDS } from '@/data';
-import { currentStreak, localDateString, nextLevelId, totalStars } from '@/domain/progress';
+import { currentStreak, localDateString, nextLevelId } from '@/domain/progress';
 import { playSound } from '@/services/sound';
 import { useProgress } from '@/state/store';
 import { colors, fonts, spacing, touch, column } from '@/theme';
@@ -42,7 +42,7 @@ export default function Home() {
   const today = localDateString(new Date());
   const dailyDone = progress.daily.done.includes(today);
   const streak = currentStreak(progress, today);
-  const stars = totalStars(progress, LEVELS);
+  const opened = LEVELS.filter((l) => (progress.levels[l.id]?.stars ?? 0) > 0).length;
   const locks = useMemo(() => [0, 1, 2].map((i) => i < lit), [lit]);
 
   return (
@@ -51,10 +51,14 @@ export default function Home() {
       <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
         <View style={styles.topBar}>
           <StarPlate height={touch.min - 4} style={styles.starsChip}>
-            <View style={styles.starsInner} accessible accessibilityLabel={`${stars} ★`}>
-              <Icon name="star" size={16} color="star" />
+            <View
+              style={styles.starsInner}
+              accessible
+              accessibilityLabel={t('home.opened', { count: opened, total: LEVELS.length })}
+              testID="opened">
+              <Icon name="key" size={16} color="star" />
               <AppText variant="label" color="title" style={styles.starsText}>
-                {stars}
+                {opened} / {LEVELS.length}
               </AppText>
             </View>
           </StarPlate>
@@ -126,7 +130,7 @@ function Chip({
         testID={testID}>
         <Image
           source={EMBLEMS[emblem].src}
-          style={{ height: 44, width: (44 * EMBLEMS[emblem].w) / EMBLEMS[emblem].h }}
+          style={{ height: 52, width: (52 * EMBLEMS[emblem].w) / EMBLEMS[emblem].h }}
           resizeMode="contain"
         />
         <AppText variant="caption" color="title" align="center" numberOfLines={2} style={styles.chipText}>
@@ -154,7 +158,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.xs },
   flex: { flex: 1, flexBasis: 0, minWidth: 0 },
   grow: { flexGrow: 1 },
-  chipText: { fontFamily: fonts.titleRegular, fontSize: 13 },
+  chipText: { fontFamily: fonts.titleRegular, fontSize: 15, lineHeight: 19 },
   chip: {
     flex: 1,
     minHeight: touch.comfortable + 12,

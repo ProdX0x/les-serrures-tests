@@ -884,6 +884,10 @@ function HintMark({
   const x = (state.cube[0] + dx) * cell;
   const y = (state.cube[1] + dy) * cell;
   const op = useDerivedValue(() => 0.45 + breathe.value * 0.55);
+  const arrow = useMemo(
+    () => (hint === 'wait' ? null : hintArrow(x + cell / 2, y + cell / 2, dx, dy, cell)),
+    [hint, x, y, cell, dx, dy],
+  );
   return (
     <Group opacity={op}>
       <RoundedRect
@@ -897,6 +901,26 @@ function HintMark({
         strokeWidth={3}
       />
       <RoundedRect x={x + 4} y={y + 4} width={cell - 8} height={cell - 8} r={cell * 0.16} color={colors.tealHalo} />
+      {arrow ? (
+        <Group>
+          <Path path={arrow} color={colors.shadow} style="stroke" strokeWidth={cell * 0.07} strokeJoin="round" />
+          <Path path={arrow} color={colors.shapeOn} />
+        </Group>
+      ) : null}
     </Group>
   );
+}
+
+/** Flèche dorée au centre de la case conseillée, pointée dans le sens du pas (plus visible que la case seule). */
+function hintArrow(cx: number, cy: number, dx: number, dy: number, size: number) {
+  // pointe, puis les deux ailes, dans le repère du sens (dx, dy) ; (-dy, dx) = perpendiculaire
+  const tip = size * 0.32;
+  const back = size * 0.16;
+  const wing = size * 0.24;
+  return poly([
+    [cx + dx * tip, cy + dy * tip],
+    [cx - dx * back - dy * wing, cy - dy * back + dx * wing],
+    [cx - dx * back * 0.1, cy - dy * back * 0.1],
+    [cx - dx * back + dy * wing, cy - dy * back - dx * wing],
+  ]);
 }

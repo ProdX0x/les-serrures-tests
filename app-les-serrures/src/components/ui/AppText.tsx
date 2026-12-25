@@ -1,4 +1,4 @@
-import { Text, type TextProps, type TextStyle } from 'react-native';
+import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 import { colors, type as typo, TABLET_TEXT_SCALE, useIsTablet } from '@/theme';
 
 type Variant = keyof typeof typo;
@@ -14,14 +14,18 @@ export function AppText({ variant = 'body', color = 'text', align, style, maxFon
   const big = variant === 'hero' || variant === 'title';
   const tablet = useIsTablet();
   const base = typo[variant];
+  // Une taille donnée par le style de l'écran est agrandie elle aussi sur tablette.
+  const own = StyleSheet.flatten(style) as TextStyle | undefined;
+  const size = own?.fontSize ?? base.fontSize;
+  const line = own?.lineHeight ?? (own?.fontSize ? undefined : base.lineHeight);
   const scaled = tablet
-    ? { fontSize: base.fontSize * TABLET_TEXT_SCALE, lineHeight: base.lineHeight * TABLET_TEXT_SCALE }
+    ? { fontSize: size * TABLET_TEXT_SCALE, lineHeight: line ? line * TABLET_TEXT_SCALE : undefined }
     : null;
   return (
     <Text
       {...rest}
       maxFontSizeMultiplier={maxFontSizeMultiplier ?? (big ? 1.3 : 1.8)}
-      style={[base, scaled, { color: colors[color], textAlign: align }, style]}
+      style={[base, { color: colors[color], textAlign: align }, style, scaled]}
     />
   );
 }

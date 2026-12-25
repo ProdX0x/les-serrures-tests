@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Alert, StyleSheet, Switch, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Pressy } from '@/components/ui/Pressy';
 import { openPrivacyPolicy } from '@/services/links';
@@ -31,7 +31,8 @@ export default function SettingsSheet() {
     </View>
   );
   return (
-    <ScrollView contentContainerStyle={styles.content} style={styles.sheet}>
+    // volet à la hauteur de son contenu : plus de ligne coupée en bas (iPhone, iPad)
+    <View style={[styles.sheet, styles.content]}>
       <AppText variant="title" color="title">
         {t('settings.title')}
       </AppText>
@@ -71,7 +72,7 @@ export default function SettingsSheet() {
       <AppText variant="caption" color="textFaint" align="center">
         {t('settings.version', { v: Constants.expoConfig?.version ?? '1.0.0' })}
       </AppText>
-    </ScrollView>
+    </View>
   );
 }
 

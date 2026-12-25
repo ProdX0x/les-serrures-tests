@@ -321,7 +321,7 @@ export function StarPlate({ height, children, style }: { height: number; childre
 }
 
 const styles = StyleSheet.create({
-  keyFrame: { paddingHorizontal: 54, paddingVertical: 26, gap: 6 },
+  keyFrame: { paddingHorizontal: 44, paddingVertical: 26, gap: 6 },
   starPlate: { paddingHorizontal: 18, gap: 6, minWidth: 84 },
   content: {
     ...StyleSheet.absoluteFill,

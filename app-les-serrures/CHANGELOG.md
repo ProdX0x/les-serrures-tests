@@ -1,5 +1,18 @@
 # Versions
 
+## v1.0.8 (25/12, en cours : saccades et difficultés signalées par Stéphane)
+
+- Fluidité : la vérification d'impasse après chaque pas travaille par tranches 7 fois plus petites (200 états), pour ne jamais occuper le téléphone plus d'une image ; plus d'à-coups sur les grands plateaux du monde 6.
+- Indice instantané : chaque porte (et les 400 portes du jour) garde un plus court chemin calculé à l'avance (champ « sol », tools/solutions.ts). Sur ce chemin, l'indice répond tout de suite ; ailleurs, la recherche est découpée et ne fige plus l'écran (avant : jusqu'à plusieurs secondes figées sur le monde 6, sans réponse). Si la position est trop loin : « Trop loin du chemin : annule quelques pas ou recommence. »
+
+- Ordre des portes revu au solveur (choix de Stéphane, carte du 25/12) : plus de porte nettement plus facile que celle d'avant. Monde 2 : 2-1, 2-3, 2-2, 2-4, 2-6, 2-5 ; monde 3 : 3-1, 3-5, 3-4, 3-3, 3-2, 3-6 ; monde 4 : 4-3, 4-1, 4-2, 4-4, 4-5, 4-6 ; monde 6 : 6-7, 6-3, 6-5, 6-2, 6-4, 6-1, 6-6, 6-8. Les portes elles-mêmes, leurs records et la progression ne changent pas.
+- Accueil : libellés Porte du jour / Mondes / Souvenirs plus grands (15 pt, emblèmes 52 pt) ; la pastille « ★ 0 » devient « 🔑 n / 40 » (portes ouvertes).
+- Mondes : mondes fermés lisibles (texte clair, cadenas doré, « Ouvre encore N portes du monde précédent », tutoiement comme partout) ; 4 portes par ligne, tuiles plus grandes.
+- Plateau : message en texte simple sans cadre (on le prenait pour un bouton) ; indice = flèche dorée dans la case conseillée ; sur iPad, en-tête et touches 30 % plus grands.
+- Porte ouverte : texte de la clé en 15 pt crème (au lieu de 13 pt gris).
+- Réglages : volet à la hauteur de son contenu (plus de ligne coupée). Carnet sur iPad : grande feuille au lieu du petit volet.
+- Textes : sur tablette, les tailles propres à un écran sont aussi agrandies de 15 %.
+
 ## v1.0.7 (24/12, demandé par Stéphane : « développer l'application sur iPad »)
 
 - iPad (et tablettes Android) : l'app s'installe comme une vraie app iPad. Le décor occupe tout l'écran, le contenu reste dans une colonne centrée (760 pt au plus) pour que le plateau, les boutons et les cadres gardent leurs proportions ; textes 15 % plus grands sur grand écran.

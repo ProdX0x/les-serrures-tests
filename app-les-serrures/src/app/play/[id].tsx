@@ -21,7 +21,7 @@ import { litCount, type Dir, type LevelData } from '@/domain/engine';
 import { learnRules, levelAfter, recordDaily, recordWin, type WinOutcome } from '@/domain/progress';
 import { getProgress, setProgress, updateSettings, useProgress, useSettings } from '@/state/store';
 import { useGame } from '@/state/useGame';
-import { colors, fonts, spacing, touch, column } from '@/theme';
+import { colors, fonts, spacing, touch, column, useIsTablet } from '@/theme';
 
 const FLICK = 14;
 const dirOf = (dx: number, dy: number): Dir =>
@@ -56,6 +56,10 @@ function Game({ level }: { level: LevelData }) {
   const [plateW, setPlateW] = useState(0);
   const [outcome, setOutcome] = useState<(WinOutcome & { steps: number; next: string | null }) | null>(null);
   const isDaily = level.id.startsWith('daily-');
+  // tablette : en-tête et touches agrandis, sinon ils restent à taille de téléphone dans un grand écran
+  const tablet = useIsTablet();
+  const headSize = Math.round((touch.min + 4) * (tablet ? TABLET_UI_SCALE : 1));
+  const keyHeight = Math.round(touch.comfortable * (tablet ? TABLET_UI_SCALE : 1));
   const worldLevels = LEVELS.filter((l) => l.world === level.world);
   const n = worldLevels.findIndex((l) => l.id === level.id) + 1;
   const hasRefusers = g.state.shapes.some((f) => f.refuser);
@@ -150,14 +154,8 @@ function Game({ level }: { level: LevelData }) {
       <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
         {/* en-tête */}
         <View style={styles.header}>
-          <RoundButton
-            icon="back"
-            label={t('play.back')}
-            onPress={() => router.back()}
-            size={touch.min + 4}
-            testID="back"
-          />
-          <Cartouche height={touch.min + 4} style={styles.titlePill}>
+          <RoundButton icon="back" label={t('play.back')} onPress={() => router.back()} size={headSize} testID="back" />
+          <Cartouche height={headSize} style={styles.titlePill}>
             <AppText
               variant="label"
               color="title"
@@ -172,14 +170,14 @@ function Game({ level }: { level: LevelData }) {
             icon="book"
             label={t('memories.open')}
             onPress={() => router.push('/memories')}
-            size={touch.min + 4}
+            size={headSize}
             testID="memories"
           />
           <RoundButton
             icon={settings.sound ? 'speakerOn' : 'speakerOff'}
             label={t('settings.sound')}
             onPress={() => updateSettings({ sound: !settings.sound })}
-            size={touch.min + 4}
+            size={headSize}
             testID="sound"
           />
         </View>
@@ -225,15 +223,22 @@ function Game({ level }: { level: LevelData }) {
 
         {/* message */}
         <Animated.View key={goal} entering={reduce ? undefined : FadeIn.duration(220)}>
-          <Cartouche height={touch.min + 4} style={styles.message}>
+          {/* texte simple, sans cadre : un cadre doré le faisait prendre pour un bouton */}
+          <View style={styles.message}>
             <AppText
               variant="label"
               align="center"
               numberOfLines={3}
               color={g.message === 'hurt' || g.dead ? 'danger' : 'text'}>
-              {g.hintState === 'thinking' ? t('play.thinking') : g.hintState === 'none' ? t('play.noHint') : goal}
+              {g.hintState === 'thinking'
+                ? t('play.thinking')
+                : g.hintState === 'none'
+                  ? t('play.noHint')
+                  : g.hintState === 'far'
+                    ? t('play.farHint')
+                    : goal}
             </AppText>
-          </Cartouche>
+          </View>
         </Animated.View>
 
         {settings.dpad ? <DPad onMove={step} /> : null}
@@ -246,6 +251,7 @@ function Game({ level }: { level: LevelData }) {
             onPress={g.undo}
             disabled={!g.canUndo}
             tone={g.dead ? 'teal' : 'slate'}
+            height={keyHeight}
             testID="undo"
           />
           {hasRefusers ? (
@@ -254,13 +260,28 @@ function Game({ level }: { level: LevelData }) {
               label={t('play.wait')}
               onPress={() => g.move('wait')}
               tone={g.hint === 'wait' ? 'teal' : 'slate'}
+              height={keyHeight}
               testID="wait"
             />
           ) : null}
           {g.state.status === 'hurt' || g.dead ? (
-            <ActionKey icon="restart" label={t('play.restart')} onPress={g.restart} tone="slate" testID="restart" />
+            <ActionKey
+              icon="restart"
+              label={t('play.restart')}
+              onPress={g.restart}
+              tone="slate"
+              height={keyHeight}
+              testID="restart"
+            />
           ) : (
-            <ActionKey icon="hint" label={t('play.hint')} onPress={g.askHint} tone="teal" testID="hint" />
+            <ActionKey
+              icon="hint"
+              label={t('play.hint')}
+              onPress={g.askHint}
+              tone="teal"
+              height={keyHeight}
+              testID="hint"
+            />
           )}
         </View>
       </SafeAreaView>
@@ -295,6 +316,7 @@ function ActionKey({
   onPress,
   disabled,
   tone,
+  height,
   testID,
 }: {
   icon: IconName;
@@ -302,19 +324,20 @@ function ActionKey({
   onPress: () => void;
   disabled?: boolean;
   tone: 'teal' | 'slate';
+  height: number;
   testID: string;
 }) {
   return (
     <PlateButton
       tone={tone === 'teal' ? 'court' : 'sombre'}
-      height={touch.comfortable}
+      height={height}
       icon={icon}
       text={label}
       label={label}
       onPress={onPress}
       disabled={disabled}
       testID={testID}
-      style={styles.actionKey}
+      style={[styles.actionKey, { maxWidth: (190 * height) / touch.comfortable }]}
     />
   );
 }
@@ -333,6 +356,8 @@ function messageFor(ev: ReturnType<typeof useGame>['message'], t: (k: string) =>
 }
 
 const PLATE_H = 52;
+/** Agrandissement de l'en-tête et des touches sur tablette. */
+const TABLET_UI_SCALE = 1.3;
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
@@ -344,7 +369,7 @@ const styles = StyleSheet.create({
   status: { alignItems: 'center', gap: spacing.sm, marginTop: spacing.md },
   plate: { alignSelf: 'stretch', height: PLATE_H },
   board: { flex: 1, marginVertical: spacing.sm },
-  message: { paddingHorizontal: spacing.xl, paddingVertical: spacing.sm },
+  message: { minHeight: touch.min + 4, justifyContent: 'center', paddingHorizontal: spacing.lg },
   actions: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -352,6 +377,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
     marginBottom: spacing.sm,
   },
-  actionKey: { flex: 1, maxWidth: 190 },
+  actionKey: { flex: 1 },
   actionLabel: { fontSize: 18, lineHeight: 24 },
 });

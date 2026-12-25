@@ -1,5 +1,5 @@
 import { applyMove, parseLevel, refuses, starsFor, type LevelData } from '../engine';
-import { solve } from '../solver';
+import { decodeSolution, hintFromSolution, solve } from '../solver';
 import { LEVELS, getDaily } from '@/data';
 
 const lvl = (map: string[], extra: Partial<LevelData> = {}): LevelData => ({
@@ -91,5 +91,27 @@ describe('niveaux', () => {
     expect(getDaily('2026-12-19').id).toBe('daily-2026-12-19');
     expect(getDaily('2031-05-02').id).toBe('daily-2031-05-02');
     expect(solve(parseLevel(getDaily('2027-03-10'))).path?.length).toBe(getDaily('2027-03-10').min);
+  });
+});
+
+describe('chemins enregistrés (indice instantané)', () => {
+  it.each(LEVELS.map((l) => [l.id, l] as const))('%s : le chemin enregistré ouvre la porte en exactement son record', (_id, l) => {
+    expect(l.sol).toBeDefined();
+    const s = parseLevel(l);
+    const moves = decodeSolution(l.sol as string);
+    expect(moves).toHaveLength(l.min);
+    for (const m of moves) applyMove(s, m);
+    expect(s.status).toBe('win');
+  });
+
+  it("l'indice suit le chemin enregistré, aussi après une annulation", () => {
+    const l = LEVELS.find((x) => x.id === '6-8') as LevelData;
+    const start = parseLevel(l);
+    const moves = decodeSolution(l.sol as string);
+    expect(hintFromSolution(start, l.sol, start)).toBe(moves[0]);
+    const s = parseLevel(l);
+    applyMove(s, moves[0]);
+    applyMove(s, moves[1]);
+    expect(hintFromSolution(start, l.sol, s)).toBe(moves[2]);
   });
 });

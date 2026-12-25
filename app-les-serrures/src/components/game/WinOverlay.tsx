@@ -99,7 +99,7 @@ export function WinOverlay({ level, steps, stars, record, revealedKey, total, on
                 <AppText variant="label" color="title" align="center" style={styles.keyTitle}>
                   {t(`key.${revealedKey}.title`)}
                 </AppText>
-                <AppText variant="caption" color="textMuted" align="center">
+                <AppText variant="caption" color="text" align="center" style={styles.keyText}>
                   {t(`key.${revealedKey}.text`)}
                 </AppText>
               </KeyFrame>
@@ -156,6 +156,8 @@ const styles = StyleSheet.create({
   stars: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: spacing.md },
   keyHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
   keyTitle: { fontFamily: fonts.title },
+  // texte de la clé lisible : 15 pt (au lieu de 13) et crème plein au lieu de gris
+  keyText: { fontSize: 15, lineHeight: 21 },
   buttons: { gap: spacing.md },
   row: { flexDirection: 'row', justifyContent: 'center', gap: spacing.md },
   small: { flex: 1, maxWidth: 170 },

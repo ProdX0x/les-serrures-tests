@@ -33,6 +33,8 @@ export interface LevelData {
   ph?: number[];
   /** Nombre minimal de pas, calculé par le solveur. */
   min: number;
+  /** Un plus court chemin (U, D, L, R, W = attendre), calculé hors ligne : l'indice est instantané. */
+  sol?: string;
 }
 
 export interface Shape {
