@@ -1,0 +1,97 @@
+[ {
+  "command" : {
+    "defineVariablesCommand" : {
+      "env" : {
+        "MAESTRO_DRIVER_STARTUP_TIMEOUT" : "300000",
+        "MAESTRO_FILENAME" : "flow-principal",
+        "MAESTRO_DEVICE_UDID" : "841ABD24-B6C9-421B-A1DA-AF75DFD7C874",
+        "MAESTRO_SHARD_ID" : "1",
+        "MAESTRO_SHARD_INDEX" : "0"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798224691801,
+    "duration" : 2,
+    "sequenceNumber" : 0,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "defineVariablesCommand" : {
+        "env" : {
+          "MAESTRO_DRIVER_STARTUP_TIMEOUT" : "300000",
+          "MAESTRO_FILENAME" : "flow-principal",
+          "MAESTRO_DEVICE_UDID" : "841ABD24-B6C9-421B-A1DA-AF75DFD7C874",
+          "MAESTRO_SHARD_ID" : "1",
+          "MAESTRO_SHARD_INDEX" : "0"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "applyConfigurationCommand" : {
+      "config" : {
+        "appId" : "com.stevesaul.lesserrures"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "COMPLETED",
+    "timestamp" : 1798224691805,
+    "duration" : 2,
+    "sequenceNumber" : 1,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "applyConfigurationCommand" : {
+        "config" : {
+          "appId" : "com.stevesaul.lesserrures"
+        },
+        "optional" : false
+      }
+    }
+  }
+}, {
+  "command" : {
+    "launchAppCommand" : {
+      "appId" : "com.stevesaul.lesserrures",
+      "clearState" : true,
+      "launchArguments" : {
+        "AppleLanguages" : "(fr)",
+        "AppleLocale" : "fr_FR"
+      },
+      "optional" : false
+    }
+  },
+  "metadata" : {
+    "status" : "FAILED",
+    "timestamp" : 1798224691807,
+    "duration" : 13158,
+    "error" : {
+      "message" : "App com.stevesaul.lesserrures did not stop in time"
+    },
+    "sequenceNumber" : 2,
+    "depth" : 0,
+    "evaluatedCommand" : {
+      "launchAppCommand" : {
+        "appId" : "com.stevesaul.lesserrures",
+        "clearState" : true,
+        "launchArguments" : {
+          "AppleLanguages" : "(fr)",
+          "AppleLocale" : "fr_FR"
+        },
+        "optional" : false
+      }
+    },
+    "artifacts" : [ {
+      "type" : "SCREEN_HIERARCHY",
+      "path" : "screen-hierarchy/step-003-launchApp-com.stevesaul.lesserrures.json"
+    }, {
+      "type" : "SCREENSHOT",
+      "path" : "screenshots/step-003-launchApp-com.stevesaul.lesserrures.png"
+    } ]
+  }
+} ]
