@@ -10,7 +10,7 @@ runtimes = sorted((r for r in d if "iOS" in r and d[r]), key=ver, reverse=True)
 if a:
     choix = [x for r in runtimes for x in d[r] if x["name"] == a]
     if not choix:  # nom partiel (ex. « iPad Pro 13 ») : premier appareil du runtime le plus récent qui commence ainsi
-        choix = [x for x in d[runtimes[0]] if x["name"].startswith(a)]
+        choix = [x for x in d[runtimes[0]] if x["name"].startswith(a)] or [x for x in d[runtimes[0]] if a in x["name"]]
 else:
     rt = runtimes[0]
     iphones = [x for x in d[rt] if x["name"].startswith("iPhone")]

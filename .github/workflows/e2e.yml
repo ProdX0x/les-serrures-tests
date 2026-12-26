@@ -58,6 +58,10 @@ on:
         description: "Nom de la publication GitHub (release) où déposer l'APK construit, vide = rien"
         required: false
         default: ''
+      fiche:
+        description: "Captures de fiche : appareils séparés par | puis ; puis langues (ex. Pro Max|iPad Pro 13;fr-FR en-US), vide = rien"
+        required: false
+        default: ''
       android_api:
         description: "Niveau d'API de l'émulateur Android (ex. 30 = Android 11), vide = 36 si construit, sinon 34"
         required: false
@@ -149,13 +153,51 @@ jobs:
           kill -INT $REC; wait $REC || true
           sleep 3; xcrun simctl terminate "$UDID" "$BID" || true
       - name: Scénarios
+        if: inputs.fiche == ''
         env:
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
         run: |
           mkdir -p shots
           maestro test -e APP_ID=com.stevesaul.laporte ${{ inputs.scenarios }} --test-output-dir=shots --format junit --output shots/rapport.xml
+      - name: Captures de fiche (plusieurs appareils et langues)
+        if: inputs.fiche != ''
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000'
+          FICHE: ${{ inputs.fiche }}
+        run: |
+          mkdir -p shots
+          APP="$(find app -name '*.app' -maxdepth 2 | head -1)"
+          xcrun simctl shutdown all || true
+          APPAREILS="${FICHE%%;*}"; LANGUES="${FICHE#*;}"
+          ECHECS=0
+          IFS='|' read -ra LISTE <<< "$APPAREILS"
+          for AP in "${LISTE[@]}"; do
+            export APPAREIL="$AP"
+            U=$(xcrun simctl list devices available -j | python3 "$GITHUB_WORKSPACE/e2e/choisir-iphone.py")
+            NOM=$(xcrun simctl list devices -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['name'] for r in d for x in d[r] if x['udid']=='$U'][0])" | tr ' ' '-' | tr -d '()')
+            for L in $LANGUES; do
+              echo "=== $NOM / $L ==="
+              xcrun simctl shutdown "$U" || true
+              PREF="$HOME/Library/Developer/CoreSimulator/Devices/$U/data/Library/Preferences/.GlobalPreferences.plist"
+              mkdir -p "$(dirname "$PREF")"; [ -f "$PREF" ] || plutil -create xml1 "$PREF"
+              plutil -replace AppleLanguages -json "[\"$L\"]" "$PREF"
+              plutil -replace AppleLocale -string "${L/-/_}" "$PREF"
+              xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b
+              xcrun simctl status_bar "$U" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 --wifiBars 3 || true
+              xcrun simctl uninstall "$U" com.stevesaul.laporte || true
+              xcrun simctl install "$U" "$APP"
+              D="shots/$NOM/$L"; mkdir -p "$D"
+              maestro --device "$U" test -e APP_ID=com.stevesaul.laporte ${{ inputs.scenarios }} --test-output-dir="$D" || maestro --device "$U" test -e APP_ID=com.stevesaul.laporte ${{ inputs.scenarios }} --test-output-dir="$D" || ECHECS=$((ECHECS+1))
+              mv ./*.png "$D/" 2>/dev/null || true
+              find "$D" -mindepth 2 -name "*.png" -exec mv {} "$D/" \; 2>/dev/null || true
+              find "$D" -mindepth 1 -type d -exec rm -rf {} + 2>/dev/null || true
+              ls "$D"
+            done
+            xcrun simctl shutdown "$U" || true
+          done
+          echo "Échecs : $ECHECS"; [ "$ECHECS" = 0 ]
       - name: Captures
-        if: always()
+        if: always() && inputs.fiche == ''
         run: find shots ~/.maestro/tests \( -name "*.png" -o -name "*.mp4" \) -exec cp {} shots/ \; 2>/dev/null; cp ./*.mp4 shots/ 2>/dev/null || true; cp xcode-version.txt shots/ 2>/dev/null || true; xcrun simctl list devices booted > shots/simulateur.txt || true
       - name: Publier les captures (branche captures-ios)
         if: always()
