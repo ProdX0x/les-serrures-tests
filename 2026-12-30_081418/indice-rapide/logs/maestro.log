@@ -1,0 +1,150 @@
+08:14:53.256 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Define variables RUNNING
+08:14:53.264 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Define variables COMPLETED
+08:14:55.196 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Apply configuration RUNNING
+08:14:55.205 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Apply configuration COMPLETED
+08:14:55.206 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Launch app "${APP_ID}" with clear state RUNNING
+08:14:55.215 [ INFO] maestro.Maestro.clearAppState$lambda$9: Clearing app state net.steves.laporte
+08:14:57.465 [ INFO] maestro.Maestro.launchApp$lambda$6: Launching app net.steves.laporte
+08:14:57.465 [ INFO] maestro.Maestro.launchApp$lambda$6: Stopping net.steves.laporte app during launch
+08:14:58.448 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Launch app "${APP_ID}" with clear state COMPLETED
+08:14:58.452 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: entrer is visible RUNNING
+08:15:06.952 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: entrer is visible COMPLETED
+08:15:06.960 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+08:15:06.965 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://porte/13 RUNNING
+08:15:06.977 [ INFO] maestro.Maestro.openLink: Opening link laporte://porte/13 for app: net.steves.laporte with autoVerify config as false
+08:15:15.221 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://porte/13 COMPLETED
+08:15:15.222 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:15:15.230 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:15:15.232 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:15:15.233 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:15:18.904 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:15:18.904 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:15:23.360 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:15:23.361 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+08:15:34.522 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+08:15:34.522 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+08:15:34.523 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+08:15:36.523 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+08:15:36.524 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+08:15:36.524 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-0 is visible RUNNING
+08:15:38.016 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-0 is visible COMPLETED
+08:15:38.017 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+08:15:38.017 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:15:38.019 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:15:38.019 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:15:38.019 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:15:42.599 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:15:42.599 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:15:46.460 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:15:46.461 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:15:48.749 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:15:48.750 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:15:51.410 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:15:51.412 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: indice RUNNING
+08:15:51.827 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Indice, hintText=, ignoreBoundsFiltering=false, resource-id=indice, clickable=true, bounds=[58,2195][202,2311], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Indice, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[58,2216][202,2288], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=58, y=2195, width=144, height=116))
+08:15:53.398 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+08:15:53.412 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (130, 2253) using hierarchy based logic for wait
+08:16:31.680 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+08:16:31.681 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: indice COMPLETED
+08:16:31.681 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+08:16:36.189 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 1, encoche à 2 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[121,837][200,915], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=121, y=837, width=79, height=78))
+08:16:40.520 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+08:16:40.521 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (160, 876) using hierarchy based logic for wait
+08:16:42.227 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+08:16:42.228 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+08:16:42.228 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "1 geste" is visible RUNNING
+08:16:42.402 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "1 geste" is visible COMPLETED
+08:16:42.403 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot porte13-indice RUNNING
+08:16:42.405 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:16:42.406 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:16:43.212 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot porte13-indice COMPLETED
+08:16:43.213 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+08:16:43.213 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://porte/32 RUNNING
+08:16:43.217 [ INFO] maestro.Maestro.openLink: Opening link laporte://porte/32 for app: net.steves.laporte with autoVerify config as false
+08:16:45.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://porte/32 COMPLETED
+08:16:45.290 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:16:45.291 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:16:45.291 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:16:45.291 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:16:46.271 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:16:46.271 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:16:47.364 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:16:47.364 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+08:16:54.567 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+08:16:54.568 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+08:16:54.568 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+08:16:54.830 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+08:16:54.830 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+08:16:54.830 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-0 is visible RUNNING
+08:16:54.960 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-0 is visible COMPLETED
+08:16:54.960 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+08:16:54.960 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:16:54.961 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:16:54.961 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:16:54.961 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:16:55.922 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:16:55.923 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:16:56.961 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:16:56.961 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: indice RUNNING
+08:16:57.023 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Indice, hintText=, ignoreBoundsFiltering=false, resource-id=indice, clickable=true, bounds=[58,2195][202,2311], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Indice, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[58,2216][202,2288], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=58, y=2195, width=144, height=116))
+08:16:58.910 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+08:16:58.912 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (130, 2253) using hierarchy based logic for wait
+08:17:05.143 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+08:17:05.144 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: indice COMPLETED
+08:17:05.145 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+08:17:07.317 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 1, encoche à 2 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[121,837][200,915], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=121, y=837, width=79, height=78))
+08:17:10.199 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+08:17:10.201 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (160, 876) using hierarchy based logic for wait
+08:17:12.028 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+08:17:12.028 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+08:17:12.029 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "1 geste" is visible RUNNING
+08:17:12.221 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "1 geste" is visible COMPLETED
+08:17:12.222 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot porte32-indice RUNNING
+08:17:12.222 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:17:12.223 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:17:13.719 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot porte32-indice COMPLETED
+08:17:13.719 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Retry 3 times RUNNING
+08:17:13.720 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Open laporte://porte/34 RUNNING
+08:17:13.726 [ INFO] maestro.Maestro.openLink: Opening link laporte://porte/34 for app: net.steves.laporte with autoVerify config as false
+08:17:16.063 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Open laporte://porte/34 COMPLETED
+08:17:16.064 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:17:16.064 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:17:16.064 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:17:16.065 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:17:17.125 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:17:17.125 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:17:18.210 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:17:18.210 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Ouvrir" is visible RUNNING
+08:17:25.355 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+08:17:25.355 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Ouvrir" is visible SKIPPED
+08:17:25.355 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Run flow when "Open" is visible RUNNING
+08:17:25.622 [ INFO] maestro.orchestra.Orchestra.executeSubflowCommands: [Command execution subflow] CommandSkipped: null
+08:17:25.622 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Run flow when "Open" is visible SKIPPED
+08:17:25.622 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that id: anneau-0 is visible RUNNING
+08:17:25.742 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that id: anneau-0 is visible COMPLETED
+08:17:25.743 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Retry 3 times COMPLETED
+08:17:25.743 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Wait for animation to end RUNNING
+08:17:25.744 [ INFO] maestro.Maestro.waitForAnimationToEnd$lambda$54: Waiting for animation to end with timeout 15000
+08:17:25.744 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:17:25.744 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:17:26.653 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to byte array
+08:17:26.653 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:17:27.733 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Wait for animation to end COMPLETED
+08:17:27.733 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: indice RUNNING
+08:17:27.825 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Indice, hintText=, ignoreBoundsFiltering=false, resource-id=indice, clickable=true, bounds=[58,2195][202,2311], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.Button, important-for-accessibility=true, error=}, children=[TreeNode(attributes={text=Indice, accessibilityText=, hintText=, ignoreBoundsFiltering=false, resource-id=, clickable=false, bounds=[58,2216][202,2288], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.TextView, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false)], clickable=true, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=58, y=2195, width=144, height=116))
+08:17:29.054 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+08:17:29.055 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (130, 2253) using hierarchy based logic for wait
+08:17:35.338 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+08:17:35.338 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: indice COMPLETED
+08:17:35.341 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Tap on id: anneau-0 RUNNING
+08:17:37.596 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tapping on element:  UiElement(treeNode=TreeNode(attributes={text=, accessibilityText=Anneau intérieur, serrure 1, encoche à 4 crans du haut, hintText=, ignoreBoundsFiltering=false, resource-id=anneau-0, clickable=false, bounds=[121,837][200,915], enabled=true, focused=false, checked=false, scrollable=false, selected=false, class=android.widget.SeekBar, important-for-accessibility=true, error=}, children=[], clickable=false, enabled=true, focused=false, checked=false, selected=false), bounds=Bounds(x=121, y=837, width=79, height=78))
+08:17:39.724 [ INFO] maestro.Maestro.tap-HgV9Ck0: Tap aimed via settled hierarchy
+08:17:39.725 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Tapping at (160, 876) using hierarchy based logic for wait
+08:17:41.142 [ INFO] maestro.Maestro.hierarchyBasedTap-ogj28Uc: Something has changed in the UI judging by view hierarchy. Proceed.
+08:17:41.142 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Tap on id: anneau-0 COMPLETED
+08:17:41.142 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Assert that "1 geste" is visible RUNNING
+08:17:41.268 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Assert that "1 geste" is visible COMPLETED
+08:17:41.268 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandStart: Take screenshot porte34-indice RUNNING
+08:17:41.269 [ INFO] maestro.Maestro.takeScreenshot: Taking screenshot
+08:17:41.269 [TRACE] maestro.utils.ScreenshotUtils.takeScreenshot: Taking screenshot to output sink
+08:17:42.131 [ INFO] maestro.cli.runner.CliConsoleListener.onCommandFinished: Take screenshot porte34-indice COMPLETED
