@@ -37,7 +37,12 @@ export default function Portes() {
             accessibilityLabel={t('retour')}
             onPress={() => router.back()}
             style={styles.rond}>
-            <SymbolView name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }} size={18} tintColor={colors.titre} fallback={<View />} />
+            <SymbolView
+              name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }}
+              size={18}
+              tintColor={colors.titre}
+              fallback={<View />}
+            />
           </Pressable>
           <Text style={styles.titre} accessibilityRole="header" maxFontSizeMultiplier={1.3}>
             {t('lesPortes')}
@@ -82,7 +87,12 @@ export default function Portes() {
                       <Image source={embleme} style={styles.emblemeImage} contentFit="contain" />
                     </View>
                   ) : !libre ? (
-                    <SymbolView name={{ ios: 'lock.fill', android: 'lock', web: 'lock' }} size={18} tintColor={colors.or} fallback={<View />} />
+                    <SymbolView
+                      name={{ ios: 'lock.fill', android: 'lock', web: 'lock' }}
+                      size={18}
+                      tintColor={colors.or}
+                      fallback={<View />}
+                    />
                   ) : null}
                 </View>
                 <Text style={styles.nom} numberOfLines={2} maxFontSizeMultiplier={1.3}>
@@ -142,7 +152,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   tuileOuverte: { borderColor: colors.or },
-  tuileProchaine: { borderColor: jeu.lueur, borderWidth: 1.5, backgroundColor: 'rgba(255,207,110,0.08)' },
+  tuileProchaine: { borderColor: jeu.lueur, borderWidth: 1.5, backgroundColor: jeu.lueurTuile },
   tuileFermee: { opacity: 0.45 },
   tuileHaut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   numero: { fontFamily: fonts.titre, fontSize: fs(40), lineHeight: fs(44), color: colors.titre },

@@ -25,6 +25,7 @@ export const langue: Langue =
     .map((l) => l.languageCode)
     .find(estDisponible) ?? LANGUE_DE_SECOURS;
 
+// eslint-disable-next-line import/no-named-as-default-member -- i18n.use est l'API documentée d'i18next.
 void i18n.use(initReactI18next).init({
   resources: Object.fromEntries(Object.entries(LANGUES).map(([code, textes]) => [code, { translation: textes }])),
   lng: langue,

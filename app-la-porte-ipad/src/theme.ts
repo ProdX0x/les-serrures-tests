@@ -29,6 +29,13 @@ export const jeu = {
   bordVerre: 'rgba(217,178,122,0.35)',
   lueur: '#FFCF6E',
   ombre: '#000000',
+  ombreBrin: 'rgba(0,0,0,0.45)',
+  lueurTuile: 'rgba(255,207,110,0.08)',
+  lueurDouce: 'rgba(255,207,110,0.18)',
+  lueurForte: 'rgba(255,207,110,0.22)',
+  mainVoile: 'rgba(255,246,232,0.35)',
+  mainWeb: 'rgba(255,246,232,0.85)',
+  mainBord: 'rgba(255,246,232,0.9)',
   voile: 'rgba(4,10,24,0.72)',
 } as const;
 
@@ -36,6 +43,6 @@ export const jeu = {
 const cote = Math.min(Dimensions.get('window').width, Dimensions.get('window').height);
 export const tablette = cote >= 600;
 /** Échelle des textes : 1 sur téléphone (inchangé), jusqu'à 1,35 sur grand iPad. */
-export const echelle = tablette ? Math.min(1.35, cote / 600 * 0.95 + 0.05) : 1;
+export const echelle = tablette ? Math.min(1.35, (cote / 600) * 0.95 + 0.05) : 1;
 /** Taille de texte adaptée à l'écran. */
 export const fs = (n: number) => Math.round(n * echelle);

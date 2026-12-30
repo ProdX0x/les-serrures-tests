@@ -1,0 +1,60 @@
+# Surveillance des dépendances de La porte (Dependabot).
+# Dependabot ne lit ce fichier que sur la branche par défaut (main) : il s'active quand il y arrive.
+# Les versions d'Expo, React Native et des modules natifs sont liées au SDK Expo :
+# on ne propose pas de saut de version majeure automatiquement (montée de SDK = lot dédié, testé sur iPhone, iPad et Android).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /app-la-porte-ipad
+    target-branch: claude/project-thread-62s67s
+    schedule:
+      interval: weekly
+      day: monday
+      time: '07:00'
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    labels:
+      - dependances
+    groups:
+      expo-sdk:
+        patterns:
+          - 'expo'
+          - 'expo-*'
+          - '@expo/*'
+          - 'jest-expo'
+        update-types:
+          - minor
+          - patch
+      outils:
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: 'expo'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'expo-*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@expo/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'react-dom'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'react-native'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'react-native-*'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: '@shopify/react-native-skia'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: claude/project-thread-62s67s
+    schedule:
+      interval: monthly
+    labels:
+      - dependances

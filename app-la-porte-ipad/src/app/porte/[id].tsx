@@ -1,9 +1,8 @@
 import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PanResponder, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -41,12 +40,7 @@ const nomDe = (k: number): Nom => (k === 0 ? 'interieur' : 'exterieur');
 
 function Icone({ name, size, color }: { name: SymbolViewProps['name']; size: number; color: string }) {
   return (
-    <SymbolView
-      name={name}
-      size={size}
-      tintColor={color}
-      fallback={<View style={{ width: size, height: size }} />}
-    />
+    <SymbolView name={name} size={size} tintColor={color} fallback={<View style={{ width: size, height: size }} />} />
   );
 }
 
@@ -215,7 +209,7 @@ function PoulieVue({ p, r, angle }: { p: Point; r: number; angle: number }) {
       <Image
         source={IMG.poulie}
         style={[StyleSheet.absoluteFill, { opacity: 0.6, transform: [{ translateY: r * 0.12 }] }]}
-        tintColor="#000000"
+        tintColor={jeu.ombre}
         blurRadius={Math.max(2, r * 0.15)}
         contentFit="fill"
       />
@@ -344,7 +338,9 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
 
   const etat = useRef({ s, gagne });
   const nbGestes = useRef(0);
-  etat.current = { s, gagne };
+  useLayoutEffect(() => {
+    etat.current = { s, gagne };
+  });
 
   // Chaque serrure ouverte : son verrou remonte et son moyeu s'allume (et redescend si elle se referme).
   useEffect(() => {
@@ -404,6 +400,8 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
   };
 
   const geste = useRef<{ i: number; a0: number; acc: number; fait: boolean; c: Point } | null>(null);
+  // Les refs ne sont lues que dans les gestionnaires de geste, jamais pendant le rendu.
+  /* eslint-disable react-hooks/refs */
   const pan = useMemo(
     () =>
       PanResponder.create({
@@ -453,6 +451,7 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [W, H, k, dispo],
   );
+  /* eslint-enable react-hooks/refs */
 
   // La main montre le prochain bon geste (calculé par le solveur) et reste jusqu'au geste suivant.
   const montrerGeste = () => {
@@ -601,7 +600,11 @@ function Porte({ id, demo }: { id: string; demo?: string }) {
             accessibilityLabel={t('retour')}
             onPress={() => router.back()}
             style={[styles.rond, { top: ins.top + 6 }]}>
-            <Icone name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }} size={18} color={colors.titre} />
+            <Icone
+              name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }}
+              size={18}
+              color={colors.titre}
+            />
           </Pressable>
         )}
         {scene ? (
@@ -673,7 +676,7 @@ const styles = StyleSheet.create({
   },
   lueurMoyeu: {
     position: 'absolute',
-    backgroundColor: 'rgba(255,207,110,0.18)',
+    backgroundColor: jeu.lueurDouce,
     shadowColor: jeu.lueur,
     shadowOpacity: 1,
     shadowRadius: 24,
@@ -682,16 +685,16 @@ const styles = StyleSheet.create({
   encoche: {
     position: 'absolute',
     borderRadius: 7,
-    backgroundColor: 'rgba(255,207,110,0.22)',
+    backgroundColor: jeu.lueurForte,
     shadowColor: jeu.lueur,
     shadowOpacity: 0.9,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 0 },
   },
   brin: { position: 'absolute' },
-  ombreBrin: { position: 'absolute', left: 1, right: 1, bottom: -2, backgroundColor: 'rgba(0,0,0,0.45)' },
+  ombreBrin: { position: 'absolute', left: 1, right: 1, bottom: -2, backgroundColor: jeu.ombreBrin },
   poulie: { position: 'absolute' },
-  chevron: { position: 'absolute', height: 2.5, borderRadius: 1.5, backgroundColor: '#FFCF6E' },
+  chevron: { position: 'absolute', height: 2.5, borderRadius: 1.5, backgroundColor: jeu.lueur },
   bas: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 22, gap: 18 },
   ligne: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   indice: { minHeight: 44, justifyContent: 'center' },

@@ -116,7 +116,11 @@ function inverseModK(L: Level): number[][] | null {
   };
   for (let col = 0; col < n; col++) {
     let p = -1;
-    for (let r = col; r < n; r++) if (inv(A[r][col]) > 0) { p = r; break; }
+    for (let r = col; r < n; r++)
+      if (inv(A[r][col]) > 0) {
+        p = r;
+        break;
+      }
     if (p < 0) return null;
     [A[col], A[p]] = [A[p], A[col]];
     const f = inv(A[col][col]);

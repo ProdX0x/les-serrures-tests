@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import calage from '@/data/accueil-calage.json';
 import levels from '@/data/levels.json';
 import { nbOuvertes, prochainePorte, type Records } from '@/domain/progression';
-import { colors, fonts, fs, tablette } from '@/theme';
+import { colors, fonts, fs, jeu, tablette } from '@/theme';
 
 const porte = require('../../assets/accueil/porte-sans-anneaux.png');
 const IMAGES: Record<string, number> = {
@@ -50,7 +50,7 @@ function Anneau({ source, angle }: { source: number; angle: SharedValue<number> 
       <Image
         source={source}
         style={[StyleSheet.absoluteFill, { opacity: o.opacite, transform: [{ translateY: o.decalageY }] }]}
-        tintColor="#000000"
+        tintColor={jeu.ombre}
         blurRadius={o.flou}
         contentFit="fill"
       />
@@ -109,7 +109,6 @@ export default function Accueil() {
   useEffect(() => {
     const secours = setTimeout(surScene, 700);
     return () => clearTimeout(secours);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (scenePrete) aligner(calage.anneaux.map((an) => an.delai + FONDU_DEMARRAGE));
@@ -250,7 +249,15 @@ export default function Accueil() {
 
 const styles = StyleSheet.create({
   racine: { flex: 1, backgroundColor: colors.nuit },
-  info: { position: 'absolute', right: 10, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: 0.75 },
+  info: {
+    position: 'absolute',
+    right: 10,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    opacity: 0.75,
+  },
   fondu: { position: 'absolute', left: 0, right: 0 },
   haut: { position: 'absolute', left: 0, right: 0, top: 0, alignItems: 'center' },
   titre: { fontFamily: fonts.titre, fontSize: fs(58), lineHeight: fs(64), color: colors.titre, textAlign: 'center' },
@@ -274,7 +281,7 @@ const styles = StyleSheet.create({
   choisirTexte: { fontFamily: fonts.texte, fontSize: fs(21), color: colors.titre, textDecorationLine: 'underline' },
   boutonOmbre: {
     borderRadius: 34,
-    shadowColor: '#000',
+    shadowColor: jeu.ombre,
     shadowOpacity: 0.5,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },

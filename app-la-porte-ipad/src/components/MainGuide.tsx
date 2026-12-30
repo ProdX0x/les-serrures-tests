@@ -1,8 +1,6 @@
 import { MaterialSymbols_400Regular_Filled } from '@expo-google-fonts/material-symbols/400Regular_Filled';
 import { SymbolView } from 'expo-symbols';
 
-// Sur Android, la main pleine vient des Material Symbols « remplis ».
-const PLEIN = { name: 'MaterialSymbols_400Regular_Filled', font: MaterialSymbols_400Regular_Filled };
 import { useEffect } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
@@ -15,6 +13,9 @@ import Animated, {
   cancelAnimation,
 } from 'react-native-reanimated';
 import { colors, jeu } from '@/theme';
+
+// Sur Android, la main pleine vient des Material Symbols « remplis ».
+const PLEIN = { name: 'MaterialSymbols_400Regular_Filled', font: MaterialSymbols_400Regular_Filled };
 
 /**
  * Petite main qui montre le geste : le bout du doigt glisse le long de l'anneau,
@@ -57,11 +58,7 @@ export function MainGuide({
     const appui = v > 0.08 && v < 0.75 ? 0.9 : 1;
     return {
       opacity: op,
-      transform: [
-        { translateX: cx + r * Math.cos(a) },
-        { translateY: cy + r * Math.sin(a) },
-        { scale: appui },
-      ],
+      transform: [{ translateX: cx + r * Math.cos(a) }, { translateY: cy + r * Math.sin(a) }, { scale: appui }],
     };
   });
 
@@ -73,13 +70,13 @@ export function MainGuide({
   const rf = dehors > W - 24 || dehors < 24 ? r - 50 : r + 46;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      <View
-        style={[
-          styles.fleche,
-          { left: cx + rf * Math.cos(am) - 20, top: cy + rf * Math.sin(am) - 20 },
-        ]}>
+      <View style={[styles.fleche, { left: cx + rf * Math.cos(am) - 20, top: cy + rf * Math.sin(am) - 20 }]}>
         <SymbolView
-          name={dir === -1 ? { ios: 'arrow.clockwise', android: 'rotate_right', web: 'rotate_right' } : { ios: 'arrow.counterclockwise', android: 'rotate_left', web: 'rotate_left' }}
+          name={
+            dir === -1
+              ? { ios: 'arrow.clockwise', android: 'rotate_right', web: 'rotate_right' }
+              : { ios: 'arrow.counterclockwise', android: 'rotate_left', web: 'rotate_left' }
+          }
           size={34}
           tintColor={jeu.lueur}
           fallback={<View style={styles.flecheWeb} />}
@@ -111,21 +108,21 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: 'rgba(255,246,232,0.35)',
+    backgroundColor: jeu.mainVoile,
     borderWidth: 2,
-    borderColor: 'rgba(255,246,232,0.9)',
+    borderColor: jeu.mainBord,
   },
   // Le bout de l'index du symbole est en haut à gauche : on le pose sur le point d'appui.
   main: {
     position: 'absolute',
     left: -14,
     top: -6,
-    shadowColor: '#000',
+    shadowColor: jeu.ombre,
     shadowOpacity: 0.55,
     shadowRadius: 6,
     shadowOffset: { width: 2, height: 4 },
   },
-  mainWeb: { width: 40, height: 52, borderRadius: 18, backgroundColor: 'rgba(255,246,232,0.85)', marginLeft: 6 },
+  mainWeb: { width: 40, height: 52, borderRadius: 18, backgroundColor: jeu.mainWeb, marginLeft: 6 },
   fleche: { position: 'absolute', width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  flecheWeb: { width: 26, height: 26, borderRadius: 13, borderWidth: 3, borderColor: '#FFCF6E' },
+  flecheWeb: { width: 26, height: 26, borderRadius: 13, borderWidth: 3, borderColor: jeu.lueur },
 });

@@ -1,4 +1,4 @@
-import '@/i18n';
+import { langue } from '@/i18n';
 import {
   CormorantGaramond_500Medium,
   CormorantGaramond_500Medium_Italic,
@@ -8,7 +8,6 @@ import {
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { langue } from '@/i18n';
 import { preparerDemarrage, policesPretes } from '@/services/demarrage';
 import { colors } from '@/theme';
 

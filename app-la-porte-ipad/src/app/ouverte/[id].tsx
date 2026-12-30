@@ -17,7 +17,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import cal from '@/data/ouverte-calage.json';
 import levels from '@/data/levels.json';
-import { colors, fonts, fs, tablette } from '@/theme';
+import { colors, fonts, fs, jeu, tablette } from '@/theme';
 import { BattantPerspective } from '@/components/BattantPerspective';
 
 const IMG = {
@@ -242,7 +242,13 @@ const styles = StyleSheet.create({
     borderColor: colors.or,
     marginBottom: 10,
   },
-  citation: { fontFamily: fonts.citation, fontSize: fs(23), lineHeight: fs(29), color: colors.titre, textAlign: 'center' },
+  citation: {
+    fontFamily: fonts.citation,
+    fontSize: fs(23),
+    lineHeight: fs(29),
+    color: colors.titre,
+    textAlign: 'center',
+  },
   source: {
     fontFamily: fonts.texte,
     fontSize: fs(13),
@@ -256,7 +262,7 @@ const styles = StyleSheet.create({
   gestes: { fontFamily: fonts.texte, fontSize: fs(17), color: colors.titre, opacity: 0.9, textAlign: 'center' },
   boutonOmbre: {
     borderRadius: 34,
-    shadowColor: '#000',
+    shadowColor: jeu.ombre,
     shadowOpacity: 0.5,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },

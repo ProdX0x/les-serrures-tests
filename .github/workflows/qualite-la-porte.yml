@@ -1,0 +1,40 @@
+# Contrôle automatique de La porte à chaque envoi : règles de code, mise en forme, types, tests des règles du jeu.
+name: Qualité La porte
+
+on:
+  push:
+    paths:
+      - 'app-la-porte-ipad/**'
+      - '.github/workflows/qualite-la-porte.yml'
+  pull_request:
+    paths:
+      - 'app-la-porte-ipad/**'
+  workflow_dispatch:
+
+concurrency:
+  group: qualite-la-porte-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app-la-porte-ipad
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app-la-porte-ipad/package-lock.json
+      - run: npm ci
+      - name: Règles de code (ESLint)
+        run: npm run lint
+      - name: Mise en forme (Prettier)
+        run: npm run format:check
+      - name: Types (TypeScript strict)
+        run: npm run typecheck
+      - name: Règles du jeu (Jest)
+        run: npm test -- --ci

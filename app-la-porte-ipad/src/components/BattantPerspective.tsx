@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { StyleSheet } from 'react-native';
 import Animated, { type SharedValue, useAnimatedStyle } from 'react-native-reanimated';
+import { jeu } from '@/theme';
 
 /**
  * Battant qui pivote sur son gond en vraie perspective, sans 3D native (la rotation 3D ne
@@ -113,7 +114,7 @@ function Bande({
         contentFit="fill"
       />
       {/* Ombre et lueur : la même image teintée, pour ne toucher que le bois (pas le vide de l'arc). */}
-      {teinte('#000', stOmbre)}
+      {teinte(jeu.ombre, stOmbre)}
       {teinte(p.couleurChaleur, stChaleur)}
     </Animated.View>
   );

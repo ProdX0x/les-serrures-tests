@@ -11,12 +11,8 @@ import { colors, fonts, jeu, fs } from '@/theme';
 const embleme = require('../../assets/accueil/anneau-interieur.png');
 
 /** À propos : version, concepteur, droits, et liens vers la confidentialité et l'assistance (règle 5.1.1 d'Apple). */
-export default function APropos() {
-  const { t } = useTranslation();
-  const ins = useSafeAreaInsets();
-  const version = Constants.expoConfig?.version ?? '';
-
-  const Lien = ({ id, libelle, url }: { id: string; libelle: string; url: string }) => (
+function Lien({ id, libelle, url }: { id: string; libelle: string; url: string }) {
+  return (
     <Pressable
       testID={id}
       accessibilityRole="link"
@@ -34,6 +30,12 @@ export default function APropos() {
       />
     </Pressable>
   );
+}
+
+export default function APropos() {
+  const { t } = useTranslation();
+  const ins = useSafeAreaInsets();
+  const version = Constants.expoConfig?.version ?? '';
 
   return (
     <View style={styles.racine}>
@@ -46,7 +48,12 @@ export default function APropos() {
           accessibilityLabel={t('retour')}
           onPress={() => router.back()}
           style={styles.rond}>
-          <SymbolView name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }} size={18} tintColor={colors.titre} fallback={<View />} />
+          <SymbolView
+            name={{ ios: 'arrow.left', android: 'arrow_back', web: 'arrow_back' }}
+            size={18}
+            tintColor={colors.titre}
+            fallback={<View />}
+          />
         </Pressable>
 
         <View style={styles.centre}>
@@ -136,5 +143,13 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   lienTexte: { fontFamily: fonts.texte, fontSize: fs(21), color: colors.titre },
-  droits: { fontFamily: fonts.texte, fontSize: fs(16), color: colors.titre, opacity: 0.7, textAlign: 'center', marginTop: 'auto', paddingTop: 28 },
+  droits: {
+    fontFamily: fonts.texte,
+    fontSize: fs(16),
+    color: colors.titre,
+    opacity: 0.7,
+    textAlign: 'center',
+    marginTop: 'auto',
+    paddingTop: 28,
+  },
 });

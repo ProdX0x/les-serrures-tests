@@ -12,8 +12,7 @@ export function prochainePorte(r: Records, total: number): number | null {
 }
 
 /** Une porte se joue si elle est déjà ouverte ou si c'est la prochaine à ouvrir. */
-export const accessible = (r: Records, n: number, total: number) =>
-  estOuverte(r, n) || prochainePorte(r, total) === n;
+export const accessible = (r: Records, n: number, total: number) => estOuverte(r, n) || prochainePorte(r, total) === n;
 
 /** Garde le meilleur score (le plus petit nombre de gestes). */
 export function avecRecord(r: Records, n: number, gestes: number): Records {
