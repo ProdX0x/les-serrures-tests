@@ -1,0 +1,96 @@
+appId: ${APP_ID}
+---
+# Indice sur les portes dont les courroies ne sont pas réversibles (13, 32, 34) : réponse immédiate.
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "entrer"
+    timeout: 30000
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/13"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "indice"
+# L'écran doit répondre tout de suite après l'indice (avant : plusieurs secondes de blocage).
+- tapOn:
+    id: "anneau-0"
+- extendedWaitUntil:
+    visible: "1 geste"
+    timeout: 2500
+- takeScreenshot: porte13-indice
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/32"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "indice"
+# L'écran doit répondre tout de suite après l'indice (avant : plusieurs secondes de blocage).
+- tapOn:
+    id: "anneau-0"
+- extendedWaitUntil:
+    visible: "1 geste"
+    timeout: 2500
+- takeScreenshot: porte32-indice
+- retry:
+    maxRetries: 3
+    commands:
+      - openLink: "laporte://porte/34"
+      - waitForAnimationToEnd
+      - runFlow:
+          when:
+            visible: "Ouvrir"
+          commands:
+            - tapOn: "Ouvrir"
+      - runFlow:
+          when:
+            visible: "Open"
+          commands:
+            - tapOn: "Open"
+      - extendedWaitUntil:
+          visible:
+            id: "anneau-0"
+          timeout: 10000
+- waitForAnimationToEnd
+- tapOn:
+    id: "indice"
+# L'écran doit répondre tout de suite après l'indice (avant : plusieurs secondes de blocage).
+- tapOn:
+    id: "anneau-0"
+- extendedWaitUntil:
+    visible: "1 geste"
+    timeout: 2500
+- takeScreenshot: porte34-indice

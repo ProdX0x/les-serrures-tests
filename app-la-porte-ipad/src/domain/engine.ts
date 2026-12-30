@@ -134,14 +134,117 @@ function inverseModK(L: Level): number[][] | null {
   return A.map((row) => row.slice(n));
 }
 
+/** K = p^e (p premier) : renvoie p, sinon null. */
+function basePremiere(K: number): number | null {
+  let p = 2;
+  while (K % p) p++;
+  let k = K;
+  while (k % p === 0) k /= p;
+  return k === 1 ? p : null;
+}
+
 /**
- * Solveur du prochain bon geste. Grandes portes : calcul direct (instantané).
- * Petites portes dont la matrice n'est pas inversible : exploration complète (rapide, peu d'états).
+ * Plus courte solution quand la matrice des gestes n'est pas inversible (K puissance d'un premier).
+ * Les gestes commutent : ouvrir la porte = trouver c (crans par anneau) avec A·c ≡ −s (mod K),
+ * de coût Σ min(c, K − c) le plus petit. Échelonnement modulo K (pivot de plus petite valuation),
+ * puis énumération des seules solutions du système (peu nombreuses) : aucune exploration des états.
+ */
+function preparerSysteme(L: Level, p: number) {
+  const n = L.rings.length;
+  const K = L.K;
+  const m = (x: number) => ((x % K) + K) % K;
+  const val = (x: number) => {
+    let v = 0;
+    while (x % p === 0) {
+      x /= p;
+      v++;
+    }
+    return v;
+  };
+  const invUnite = (a: number) => {
+    for (let x = 1; x < K; x++) if ((a * x) % K === 1) return x;
+    return 1;
+  };
+  // Lignes = états des anneaux, colonnes = gestes ; T = transformation des lignes (appliquée au second membre).
+  const A: number[][] = Array.from({ length: n }, (_, j) => L.moves.map((v) => m(v[j])));
+  const T: number[][] = Array.from({ length: n }, (_, j) => Array.from({ length: n }, (_, c) => (c === j ? 1 : 0)));
+  const pivots: { ligne: number; col: number; pv: number }[] = [];
+  const libres = new Set(Array.from({ length: n }, (_, i) => i));
+  for (let ligne = 0; ligne < n; ligne++) {
+    let best: { r: number; c: number; v: number } | null = null;
+    for (let r = ligne; r < n; r++)
+      for (const c of libres)
+        if (A[r][c]) {
+          const v = val(A[r][c]);
+          if (!best || v < best.v) best = { r, c, v };
+        }
+    if (!best) break;
+    [A[ligne], A[best.r]] = [A[best.r], A[ligne]];
+    [T[ligne], T[best.r]] = [T[best.r], T[ligne]];
+    const pv = Math.pow(p, best.v);
+    const u = invUnite(A[ligne][best.c] / pv);
+    A[ligne] = A[ligne].map((x) => m(x * u));
+    T[ligne] = T[ligne].map((x) => m(x * u));
+    for (let r = ligne + 1; r < n; r++)
+      if (A[r][best.c]) {
+        const t = A[r][best.c] / pv;
+        A[r] = A[r].map((x, c) => m(x - t * A[ligne][c]));
+        T[r] = T[r].map((x, c) => m(x - t * T[ligne][c]));
+      }
+    pivots.push({ ligne, col: best.c, pv });
+    libres.delete(best.c);
+  }
+  return { n, K, m, A, T, pivots, libres: [...libres] };
+}
+
+function plusCourte(sys: ReturnType<typeof preparerSysteme>, s: number[]): number[] | null {
+  const { n, K, m, A, T, pivots, libres } = sys;
+  const b = T.map((row) => m(row.reduce((a, x, j) => a - x * s[j], 0)));
+  const cout = (x: number) => Math.min(x, K - x);
+  const c = new Array<number>(n).fill(0);
+  let meilleur: number[] | null = null;
+  let meilleurCout = Infinity;
+  const pivotsInverses = [...pivots].reverse();
+  const viaPivots = (k: number, acc: number) => {
+    if (acc >= meilleurCout) return;
+    if (k === pivotsInverses.length) {
+      meilleur = c.slice();
+      meilleurCout = acc;
+      return;
+    }
+    const { ligne, col, pv } = pivotsInverses[k];
+    let r = b[ligne];
+    for (let j = 0; j < n; j++) if (j !== col) r -= A[ligne][j] * c[j];
+    r = m(r);
+    if (r % pv) return;
+    for (let t = 0; t < pv; t++) {
+      c[col] = r / pv + t * (K / pv);
+      viaPivots(k + 1, acc + cout(c[col]));
+    }
+    c[col] = 0;
+  };
+  const viaLibres = (k: number, acc: number) => {
+    if (k === libres.length) return viaPivots(0, acc);
+    for (let x = 0; x < K; x++) {
+      c[libres[k]] = x;
+      viaLibres(k + 1, acc + cout(x));
+    }
+    c[libres[k]] = 0;
+  };
+  // Lignes sans pivot : le second membre doit y être nul (état atteignable).
+  for (let r = pivots.length; r < n; r++) if (b[r]) return null;
+  viaLibres(0, 0);
+  return meilleur;
+}
+
+/**
+ * Solveur du prochain bon geste, instantané sur toutes les portes.
+ * Matrice inversible : une seule solution, calcul direct. Sinon : plus courte solution du système (mod K).
  */
 export function solveur(L: Level): (s: number[]) => { i: number; dir: 1 | -1 } | null {
+  const K = L.K;
   const Ainv = inverseModK(L);
   if (Ainv) {
-    const K = L.K;
     return (s) => {
       // c = A⁻¹ · (−s) : nombre de crans (sens +1) à donner à chaque anneau.
       for (let i = 0; i < Ainv.length; i++) {
@@ -149,6 +252,16 @@ export function solveur(L: Level): (s: number[]) => { i: number; dir: 1 | -1 } |
         if (c) return { i, dir: c <= K / 2 ? 1 : -1 };
       }
       return null;
+    };
+  }
+  const p = basePremiere(K);
+  if (p) {
+    const sys = preparerSysteme(L, p);
+    return (s) => {
+      const c = plusCourte(sys, s);
+      if (!c) return null;
+      const i = c.findIndex((x) => x !== 0);
+      return i < 0 ? null : { i, dir: c[i] <= K / 2 ? 1 : -1 };
     };
   }
   let d: Int8Array | null = null;

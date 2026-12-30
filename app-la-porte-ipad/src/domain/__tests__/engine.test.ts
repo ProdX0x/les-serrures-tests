@@ -79,3 +79,33 @@ describe('les 36 portes', () => {
     },
   );
 });
+
+describe('indice', () => {
+  it.each(portes.map((d, i) => [i + 1, d] as const))('porte %i : l’indice est instantané (moins de 50 ms)', (_n, d) => {
+    const t0 = performance.now();
+    const coup = solveur(prep(d));
+    coup(d.start);
+    expect(performance.now() - t0).toBeLessThan(50);
+  });
+
+  it.each([12, 13])('porte %i (courroies non réversibles) : l’indice suit toujours le plus court chemin', (n) => {
+    const d = portes[n - 1];
+    const L = prep(d);
+    const dist = bfs(L);
+    const coup = solveur(L);
+    let graine = 7;
+    const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+    for (let k = 0; k < 60; k++) {
+      let s = d.start;
+      for (let g = 0; g < 25; g++) s = apply(L, s, Math.floor(hasard() * s.length), hasard() < 0.5 ? 1 : -1);
+      const attendu = dist[s.reduce((c, x) => c * d.K + x, 0)];
+      let gestes = 0;
+      for (let g = coup(s); g; g = coup(s)) {
+        s = apply(L, s, g.i, g.dir);
+        gestes++;
+      }
+      expect(ouverte(openLocks(L, s))).toBe(true);
+      expect(gestes).toBe(attendu);
+    }
+  });
+});
